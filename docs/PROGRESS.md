@@ -24,3 +24,28 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 * The kernel and launch are still unwritten. No GPU tests or benchmarks ran on the laptop.
 * Next, trace a small example by hand, including a partially used block. Then write `residual_add` v0, verify all 16 cases on NVIDIA and record the baseline.
 
+## 2026-12-27: Google TPU phase added to the plan
+
+**Done**
+
+* Added a TPU phase (JAX Pallas) after HIP, targeting weeks 5 and 6. Updated `AGENTS.md`, the plan, `DECISIONS.md` and the README. Nothing for TPU is built yet.
+* Renamed the GitHub repo from `gpu-kernels` to `Fused-GPU-Kernels`. The Python package name is unchanged.
+* Checked current docs first: the kernel API is now `jax.pallas` with `pl.kernel`, and FP8 is not in Pallas TPU's documented dtype list.
+
+**Results**
+
+* None. No kernels are written, and nothing has run on a GPU or TPU.
+
+**Problems**
+
+* Schedule: week 1 of the plan ends with all four v0 kernels still to write.
+
+**Next steps (in order)**
+
+1. Learn what `residual_add` needs: thread/block/grid indexing, coalescing, launch syntax, BF16 conversion.
+2. Write `residual_add` v0 (kernel and launch) on the laptop.
+3. Rent an RTX 4090 on vast.ai. Build, run `pytest tests -q`, and check that `ncu` works on that host.
+4. Pass all 16 `residual_add` cases, benchmark with `--label residual_add-v0-naive`, commit, tag `residual_add-v0`.
+5. Learn reductions, then `rmsnorm` v0. Then `fp8_quant` v0 and `kv_cache_write` v0.
+6. Run `python bench/bench.py --kernel all --label v0-baseline --compile`.
+7. Later, in order: optimize, fuse, port to HIP, then TPU.

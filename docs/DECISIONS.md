@@ -20,3 +20,20 @@ Newest at the bottom. Each entry: the decision, why, and what else was considere
 **Hardware.** NVIDIA GPUs rented on vast.ai: a cheaper card (RTX 4090/5090) for development, an H100 for final numbers. MI300X from another provider (vast.ai availability is unreliable), needed from week 3. Check that `ncu` can read performance counters on each new host.
 
 **Agents.** `AGENTS.md` is the shared instruction file (Claude Code via `CLAUDE.md`, Codex and Antigravity directly). I write every kernel body and launch configuration; agents explain, review, and build everything around the kernels.
+
+## 2026-12-27: Add a Google TPU phase after HIP
+
+**What.** After the CUDA and HIP work, redesign the kernels for Google TPUs in JAX Pallas. Order: CUDA, HIP, TPU. Target: end of January 2027.
+
+**Why.** It gives a resume line for Google next to the NVIDIA and AMD ones, and the same kernels on three kinds of hardware make a stronger write-up. Pallas is what vLLM's TPU backends use for their hand-tuned kernels, so the skill is used in practice.
+
+**Why last.** CUDA teaches the memory-bound thinking that carries over, and HIP reuses the CUDA code directly. TPU reuses neither the code nor the thread model. The NVIDIA and AMD project must be finished on its own first.
+
+**Considered.**
+- Plain JAX with `jax.jit`: the XLA compiler does the optimizing, so it shows no kernel work. Used as the baseline instead.
+- PyTorch on TPU: same issue, and custom kernels there are still written in Pallas.
+- INT8 instead of FP8 on TPU: better supported in Pallas, but FP8 keeps results comparable across the three vendors. Reconsider if the `uint8` route turns out too slow.
+
+**Separate `tpu/` folder.** The PyTorch CUDA/HIP extension cannot build for TPU, so the TPU kernels get their own reference, tests and benchmark. Results use the same CSV columns where they apply.
+
+**Risk.** XLA already fuses simple element-wise chains, so the Pallas kernels may only match `jax.jit`, or lose to it. That gets reported either way.

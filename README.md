@@ -1,8 +1,14 @@
-# CUDA and HIP Kernels
+# Fused GPU Kernels
 
-Hand-written GPU kernels for LLM inference, written in CUDA, ported to HIP for AMD GPUs, and measured against hardware memory bandwidth limits.
+Hand-written kernels for LLM inference on three kinds of hardware: CUDA for NVIDIA GPUs, HIP for AMD GPUs, and JAX Pallas for Google TPUs. The goal is to fuse several small steps into one kernel and measure the result against each chip's memory bandwidth limit.
 
 **Status:** in progress (winter 2026-27). Results will appear here as each kernel is optimized.
+
+| Stage | Hardware | Written in | Status |
+| --- | --- | --- | --- |
+| 1 | NVIDIA GPUs | CUDA C++ | In progress |
+| 2 | AMD MI300X | HIP, ported from the CUDA code | Planned |
+| 3 | Google TPUs | JAX Pallas, redesigned for TPU | Planned |
 
 ## Kernels
 
@@ -14,7 +20,13 @@ Hand-written GPU kernels for LLM inference, written in CUDA, ported to HIP for A
 | `kv_cache_write` | Writes each token's K and V into a paged KV cache through a slot mapping |
 | `fused_add_rmsnorm_quant` | Residual add + RMSNorm + FP8 quantize in one kernel |
 
-All five are memory-bound, so each is scored by achieved bandwidth as a percentage of the GPU's peak.
+All five are memory-bound, so each is scored by achieved bandwidth as a percentage of the chip's peak.
+
+## Google TPU version (planned)
+
+CUDA code can be converted to HIP, but not to TPU code. A TPU has no GPU-style threads: one or two cores per chip copy tiles of data into fast on-chip memory and compute on them with wide vector units. So the TPU kernels are a redesign of the same math, written in [Pallas](https://docs.jax.dev/en/latest/pallas/index.html), JAX's language for custom kernels.
+
+The plan covers `residual_add`, `rmsnorm`, `fp8_quant` and the fused kernel, with `kv_cache_write` as a stretch goal. The baseline is plain JAX compiled with `jax.jit`, which already fuses simple operations by itself.
 
 ## Build and test (Linux, NVIDIA or AMD GPU)
 
@@ -29,7 +41,7 @@ python bench/bench.py --kernel all --label baseline
 
 ## Results
 
-Coming soon: bandwidth vs token count for each optimization step, on NVIDIA and AMD.
+Coming soon: bandwidth vs token count for each optimization step on NVIDIA and AMD, then the TPU kernels against `jax.jit`.
 
 ## License
 

@@ -1,6 +1,10 @@
-# CUDA and HIP Kernels
+# Fused GPU Kernels
 
-Learning project: four LLM inference kernels (residual add, RMSNorm, FP8 quantize, paged KV cache write), plus a fused add + RMSNorm + FP8 quantize kernel. Written in CUDA, ported to HIP, built as a PyTorch extension, benchmarked against hardware limits. Public repo.
+GitHub repo: `Fused-GPU-Kernels`. The Python package is still `cuda_hip_kernels`, and the plan is still `docs/CUDA and HIP Kernels.md`.
+
+Learning project: four LLM inference kernels (residual add, RMSNorm, FP8 quantize, paged KV cache write), plus a fused add + RMSNorm + FP8 quantize kernel. Written in CUDA, ported to HIP, built as a PyTorch extension, benchmarked against hardware limits. Then redesigned for Google TPUs in JAX Pallas. Public repo.
+
+Order: CUDA (NVIDIA), then HIP (AMD), then TPU (Google). Do not start TPU kernels until the CUDA and HIP deliverables in the plan are done, unless I say so.
 
 Instructions for any coding agent (Claude Code reads this through CLAUDE.md; Codex and Antigravity read it directly).
 
@@ -20,6 +24,8 @@ Instructions for any coding agent (Claude Code reads this through CLAUDE.md; Cod
 
 I write the kernel code (`\_\_global\_\_` functions and their launch configuration) myself. That is the point of this project. Agents may: explain concepts with concrete examples, review my kernels, point out bugs or slow patterns, suggest what to try next, and write everything around the kernels (bindings, tests, benchmark, build, plots). Do not write or rewrite a kernel body unless I explicitly ask for that specific kernel.
 
+The same rule covers TPU kernels: I write the `pl.kernel` function, the pipeline body, and the choices that shape it (grid, `BlockSpec`s, buffering).
+
 ## Layout
 
 * `kernels/<kernel>.cu`: one file per kernel. Overwritten as it improves; git tags keep old versions.
@@ -27,6 +33,7 @@ I write the kernel code (`\_\_global\_\_` functions and their launch configurati
 * `cuda\_hip\_kernels/reference.py`: PyTorch reference for every kernel (ground truth for tests, baseline for benchmarks).
 * `tests/`: pytest, every kernel vs its reference.
 * `bench/bench.py`: shape sweep, appends results to `results/<gpu>/results.csv`.
+* `tpu/` (created when the TPU phase starts): `kernels/<kernel>.py`, plus its own JAX reference, tests and benchmark. Separate from the PyTorch extension, which TPUs cannot use.
 * `docs/`: plan, progress, decisions, `LEARNING.md` (what each optimization taught me).
 
 ## Kernel style
@@ -35,24 +42,34 @@ I write the kernel code (`\_\_global\_\_` functions and their launch configurati
 * Accumulate in FP32.
 * ROCm differences go behind `#ifdef USE\_ROCM`. On MI300X (gfx942), PyTorch's FP8 type is `float8\_e4m3fnuz`, not `float8\_e4m3fn`.
 
+TPU kernels (JAX Pallas):
+
+* Use the current API: `jax.pallas`, `pl.kernel`, `pltpu.emit_pipeline`. Many tutorials still show `jax.experimental.pallas` and `pallas_call`. The API changes often, so pin the JAX version and check the Pallas changelog before upgrading.
+* The last two block dimensions must be multiples of 8 and 128, or equal the full array dimension.
+* FP8 is not in Pallas TPU's documented dtype list (checked 2026-12-27). Plan to produce the FP8 E4M3 bits as `uint8`, and recheck when the phase starts.
+
 ## Each optimization step
 
 1. Change the kernel (overwrite the file).
 2. `pytest tests -q` must pass.
 3. `python bench/bench.py --kernel <name> --label <name>-v<N>-<short-desc>`
-4. Commit kernel and results together, then `git tag <name>-v<N>`.
+4. Commit kernel and results together, then `git tag <name>-v<N>` (`tpu-<name>-v<N>` for TPU kernels, which use the tests and benchmark in `tpu/`).
 5. Add a line to `docs/LEARNING.md`: what changed, before and after numbers, why it helped (or didn't).
 
 ## Environment
 
 * Laptop: Windows, no GPU. Shell commands for Windows cmd; quote paths (the folder name has spaces and `\&`). Locally, only read and edit code.
-* GPU machines: Linux, rented on vast.ai (NVIDIA) and an MI300X provider later. Clone to `\~/cuda-hip-kernels`.
+* GPU machines: Linux, rented on vast.ai (NVIDIA) and an MI300X provider later. Clone to `~/Fused-GPU-Kernels`.
 * Build: `pip install -r requirements-dev.txt` then `pip install -e . --no-build-isolation`. Set `TORCH\_CUDA\_ARCH\_LIST` (e.g. `9.0` for H100, `8.9` for RTX 4090) or `PYTORCH\_ROCM\_ARCH=gfx942` for MI300X to keep builds fast.
-* Profile: `ncu` (NVIDIA), `rocprofv3` or `rocprof-compute` (AMD).
+* TPU machines: free Colab TPU first, a Google Cloud TPU v5e or v6e if Colab is not enough. Pallas interpret mode (`interpret=pltpu.InterpretParams()`) runs TPU kernels on a CPU, for correctness only, never for timing.
+* Profile: `ncu` (NVIDIA), `rocprofv3` or `rocprof-compute` (AMD), XProf (TPU).
 
 ## Writing rules
 
 * Report results honestly, including null or negative ones. Never round up a speedup.
-* Explain with a concrete example first, then the general idea.
+* When teaching me something, use this order:
+  1. A broad, simple explanation of the idea, in plain words.
+  2. A concrete example with real numbers that I can follow step by step.
+  3. The deeper technical explanation: how the hardware does it, edge cases, and why it matters for performance.
 * Never use em dashes in anything written for me, in docs or in commit messages.
 
