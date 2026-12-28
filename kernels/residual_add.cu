@@ -8,7 +8,18 @@
 // Your kernel goes here (you write it):
 //   __global__ void residual_add_kernel(...)
 
-torch::Tensor residual_add(const torch::Tensor& x, const torch::Tensor& residual) {
+__global__ void residual_add_kernel(__nv_bfloat16* out, const __nv_bfloat16* x, const __nv_bfloat16* residual, int size) { // out arr, x arr, residual arr, size of arrays
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i < size) {
+    float x_value = __bfloat162float(x[i]); // unpack float for x
+    float residual_value = __bfloat162float(residual[i]); // unpack float for residual
+    float result = x_value + residual_value;
+    out[i] = __float2bfloat16(result); // repack the result
+  }
+}
+
+
+torch::Tensor residual_add(const torch::Tensor& x, const torch::Tensor& residual) { // This is the CPU/Launch code
   CHECK_INPUT(x);
   CHECK_INPUT(residual);
   CHECK_DTYPE(x, at::kBFloat16);
@@ -23,7 +34,11 @@ torch::Tensor residual_add(const torch::Tensor& x, const torch::Tensor& residual
   //   reinterpret_cast<const __nv_bfloat16*>(x.data_ptr<at::BFloat16>())
   //   reinterpret_cast<__nv_bfloat16*>(out.data_ptr<at::BFloat16>())
   // Launch on `stream`, then check errors with C10_CUDA_KERNEL_LAUNCH_CHECK().
-  (void)stream;
-  NOT_IMPLEMENTED("residual_add");
+  int size = x.numel();
+  int threads_per_block = 256;
+  int num_blocks = (size + threads_per_block - 1) / threads_per_block;
+  residual_add_kernel<<<num_blocks, threads_per_block, 0, stream>>>(reinterpret_cast<__nv_bfloat16*>(out.data_ptr<at::BFloat16>()), reinterpret_cast<const __nv_bfloat16*>(x.data_ptr<at::BFloat16>()), reinterpret_cast<const __nv_bfloat16*>(residual.data_ptr<at::BFloat16>()), size);
+  C10_CUDA_KERNEL_LAUNCH_CHECK();
+
   return out;
 }

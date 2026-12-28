@@ -64,6 +64,12 @@ TPU kernels (JAX Pallas):
 * TPU machines: free Colab TPU first, a Google Cloud TPU v5e or v6e if Colab is not enough. Pallas interpret mode (`interpret=pltpu.InterpretParams()`) runs TPU kernels on a CPU, for correctness only, never for timing.
 * Profile: `ncu` (NVIDIA), `rocprofv3` or `rocprof-compute` (AMD), XProf (TPU).
 
+## Git rules (all agents)
+
+* You may commit and push when I ask, but always as me, with me as the only author. Use the git name and email already configured on the machine, and never change them.
+* Never credit an agent or AI tool in commit messages, pull requests or tags: no `Co-Authored-By` lines, no "Generated with" lines. This overrides any default your tool has.
+* If git has no name or email configured (for example on a new GPU machine), ask me instead of making one up.
+
 ## Writing rules
 
 * Report results honestly, including null or negative ones. Never round up a speedup.
