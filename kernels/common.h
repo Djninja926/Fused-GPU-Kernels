@@ -8,6 +8,9 @@
 #include <c10/cuda/CUDAGuard.h>
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>  // __nv_bfloat16; becomes hip_bf16.h on ROCm builds
+#ifndef USE_ROCM
+#include <cuda_fp8.h>   // __nv_cvt_float_to_fp8; the HIP port needs its own version
+#endif
 
 #define CHECK_CUDA(x) TORCH_CHECK((x).is_cuda(), #x " must be on the GPU")
 #define CHECK_CONTIGUOUS(x) TORCH_CHECK((x).is_contiguous(), #x " must be contiguous")

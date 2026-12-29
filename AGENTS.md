@@ -67,7 +67,7 @@ TPU kernels (JAX Pallas):
 
 ## Git rules (all agents)
 
-* You may commit and push when I ask, but always as me, with me as the only author. Use the git name and email already configured on the machine, and never change them.
+* You may commit and push to `main` when I ask, and without asking once a kernel I wrote passes your review. Anything else, including force-pushes, needs my OK first. Always commit as me, with me as the only author. Use the git name and email already configured on the machine, and never change them.
 * Never credit an agent or AI tool in commit messages, pull requests or tags: no `Co-Authored-By` lines, no "Generated with" lines. This overrides any default your tool has.
 * If git has no name or email configured (for example on a new GPU machine), ask me instead of making one up.
 
