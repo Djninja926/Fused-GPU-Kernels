@@ -54,6 +54,13 @@ def test_rmsnorm(tokens, hidden):
     torch.testing.assert_close(out, ref.rmsnorm(x, w, 1e-6), atol=2e-2, rtol=2e-2)
 
 
+def test_rmsnorm_tiny_values():
+    """Mean square (about 1e-8) is far below eps (1e-6), so eps must be inside the square root."""
+    x, w = make((128, 4096)) * 1e-4, make((4096,))
+    out = run_or_skip(chk.rmsnorm, x, w, 1e-6)
+    torch.testing.assert_close(out, ref.rmsnorm(x, w, 1e-6), atol=0, rtol=2e-2)
+
+
 @pytest.mark.parametrize("tokens", TOKENS)
 @pytest.mark.parametrize("hidden", HIDDEN)
 def test_fp8_quant(tokens, hidden):

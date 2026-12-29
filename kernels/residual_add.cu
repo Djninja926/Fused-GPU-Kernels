@@ -15,7 +15,7 @@ __global__ void residual_add_kernel(__nv_bfloat16* out, const __nv_bfloat16* x, 
   }
 }
 
-
+// Working kernel - tested on Colab L4 GPU
 torch::Tensor residual_add(const torch::Tensor& x, const torch::Tensor& residual) { // This is the CPU/Launch code
   CHECK_INPUT(x);
   CHECK_INPUT(residual);
@@ -29,7 +29,7 @@ torch::Tensor residual_add(const torch::Tensor& x, const torch::Tensor& residual
 
   // Kernel Launch
   int size = x.numel();
-  int threads_per_block = 256;
+  int threads_per_block = 256; // 32 threads per warp -> 8 warps per block
   int num_blocks = (size + threads_per_block - 1) / threads_per_block;
   residual_add_kernel<<<num_blocks, threads_per_block, 0, stream>>>(reinterpret_cast<__nv_bfloat16*>(out.data_ptr<at::BFloat16>()), reinterpret_cast<const __nv_bfloat16*>(x.data_ptr<at::BFloat16>()), reinterpret_cast<const __nv_bfloat16*>(residual.data_ptr<at::BFloat16>()), size);
   C10_CUDA_KERNEL_LAUNCH_CHECK();

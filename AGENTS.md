@@ -61,6 +61,7 @@ TPU kernels (JAX Pallas):
 * Laptop: Windows, no GPU. Shell commands for Windows cmd; quote paths (the folder name has spaces and `\&`). Locally, only read and edit code.
 * GPU machines: Linux, rented on vast.ai (NVIDIA) and an MI300X provider later. Clone to `~/Fused-GPU-Kernels`.
 * Build: `pip install -r requirements-dev.txt` then `pip install -e . --no-build-isolation`. Set `TORCH\_CUDA\_ARCH\_LIST` (e.g. `9.0` for H100, `8.9` for RTX 4090) or `PYTORCH\_ROCM\_ARCH=gfx942` for MI300X to keep builds fast.
+* Colab (included in my Google AI Pro plan): use an L4 GPU with `TORCH_CUDA_ARCH_LIST="8.9"` to check that each new kernel builds and passes its tests. Benchmarks and `ncu` profiling happen on vast.ai, once the v0 kernels pass.
 * TPU machines: free Colab TPU first, a Google Cloud TPU v5e or v6e if Colab is not enough. Pallas interpret mode (`interpret=pltpu.InterpretParams()`) runs TPU kernels on a CPU, for correctness only, never for timing.
 * Profile: `ncu` (NVIDIA), `rocprofv3` or `rocprof-compute` (AMD), XProf (TPU).
 
@@ -77,5 +78,6 @@ TPU kernels (JAX Pallas):
   1. A broad, simple explanation of the idea, in plain words.
   2. A concrete example with real numbers that I can follow step by step.
   3. The deeper technical explanation: how the hardware does it, edge cases, and why it matters for performance.
+* When asking me a practice question, give units for every number (tokens, numbers per token, threads per block, bytes) and say what form the answer should take.
 * Never use em dashes in anything written for me, in docs or in commit messages.
 
