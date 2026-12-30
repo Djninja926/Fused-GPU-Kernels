@@ -6,11 +6,24 @@
 //   scale: FP32 tensor with one element
 //   out:   FP8 E4M3 (torch.float8_e4m3fn), same shape, FP8_MAX = 448
 //   Round to nearest. The MI300X version (FP8_MAX = 240) is in ../rocm/fp8_quant.hip.
+//   Loads 8 BF16 numbers (16 bytes) and stores 8 FP8 numbers (8 bytes) at a time, so the number of elements must be a multiple of 8.
 
-__global__ void fp8_quant_kernel(uint8_t* out, const __nv_bfloat16* x, const float* scale, int size) {
-  int i = blockIdx.x * blockDim.x + threadIdx.x;
-  if (i < size) {
-    out[i] = __nv_cvt_float_to_fp8(__bfloat162float(x[i]) / scale[0], __NV_SATFINITE, __NV_E4M3);
+__global__ void fp8_quant_kernel(uint8_t* out, const __nv_bfloat16* x, const float* scale, int num_groups) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x; // group index, one group per thread
+  uint2* out_groups = reinterpret_cast<uint2*>(out);
+  const uint4* x_groups = reinterpret_cast<const uint4*>(x);
+
+  if (i < num_groups) {
+    uint2 out_group;
+    uint4 x_group = x_groups[i];
+
+    uint8_t* out_nums = reinterpret_cast<uint8_t*>(&out_group);
+    __nv_bfloat16* x_nums = reinterpret_cast<__nv_bfloat16*>(&x_group);
+
+    for (int k = 0; k < 8; k++) {
+      out_nums[k] = __nv_cvt_float_to_fp8(__bfloat162float(x_nums[k]) / scale[0], __NV_SATFINITE, __NV_E4M3);
+    }
+    out_groups[i] = out_group;
   }
 }
 
@@ -19,6 +32,7 @@ torch::Tensor fp8_quant(const torch::Tensor& x, const torch::Tensor& scale, at::
   CHECK_INPUT(scale);
   CHECK_DTYPE(x, at::kBFloat16);
   CHECK_DTYPE(scale, at::kFloat);
+  TORCH_CHECK(x.numel() % 8 == 0, "the number of elements must be a multiple of 8");
   TORCH_CHECK(scale.numel() == 1, "scale must have one element");
   TORCH_CHECK(out_dtype == at::kFloat8_e4m3fn || out_dtype == at::kFloat8_e4m3fnuz, "out_dtype must be float8_e4m3fn or float8_e4m3fnuz");
 
@@ -27,10 +41,10 @@ torch::Tensor fp8_quant(const torch::Tensor& x, const torch::Tensor& scale, at::
   auto out = torch::empty(x.sizes(), x.options().dtype(out_dtype));
 
   // Kernel Launch
-  int size = x.numel();
+  int num_groups = x.numel() / 8; // groups of 8 numbers
   int threads_per_block = 256;
-  int num_blocks = (size + threads_per_block - 1) / threads_per_block;
-  fp8_quant_kernel<<<num_blocks, threads_per_block, 0, stream>>>(reinterpret_cast<uint8_t*>(out.data_ptr()), reinterpret_cast<__nv_bfloat16*>(x.data_ptr<at::BFloat16>()), scale.data_ptr<float>(), size);
+  int num_blocks = (num_groups + threads_per_block - 1) / threads_per_block;
+  fp8_quant_kernel<<<num_blocks, threads_per_block, 0, stream>>>(reinterpret_cast<uint8_t*>(out.data_ptr()), reinterpret_cast<__nv_bfloat16*>(x.data_ptr<at::BFloat16>()), scale.data_ptr<float>(), num_groups);
   C10_CUDA_KERNEL_LAUNCH_CHECK();
 
   return out;
