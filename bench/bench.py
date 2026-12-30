@@ -63,7 +63,7 @@ def gpu_peak_gbps(name: str, override: float | None) -> float | None:
 def git_commit() -> str:
     try:
         sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, text=True).strip()
-        dirty = subprocess.call(["git", "diff", "--quiet"], cwd=REPO) != 0
+        dirty = subprocess.call(["git", "diff", "--quiet", "HEAD", "--", ".", ":(exclude)results"], cwd=REPO) != 0
         return sha + ("-dirty" if dirty else "")
     except Exception:
         return "unknown"

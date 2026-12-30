@@ -64,6 +64,6 @@ Format:
 | 8192 | 858.11 | 877.57 | 0.97x (slower) | 78.2 to 76.5 |
 | 16384 | 1644.54 | 1738.75 | 0.94x (slower) | 81.6 to 77.2 |
 
-- Mixed result: faster in the middle sizes, slower at the largest ones. The slowdown is probably real, because PyTorch's times at those sizes moved by less than 1% between the runs, but each version has only been measured once.
+- Mixed result: faster in the middle sizes, slower at the largest ones. Three more runs of each version in one session confirmed the slowdown. Median v0 and v1 times: 856.1 and 877.6 us at 8192 tokens (2.5% more time), 1635.3 and 1733.6 us at 16384 tokens (6.0% more time).
 - Why: the middle sizes probably gain from launching 8 times fewer blocks, as in residual_add. The slowdown at large sizes is not explained yet.
 - Nsight Compute: not profiled yet.

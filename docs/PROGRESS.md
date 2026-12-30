@@ -146,10 +146,10 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 **Problems**
 
-* The slowdown at large sizes is unexplained. Both versions need repeat runs in the same session to confirm it.
+* The slowdown at large sizes is confirmed by three repeat runs of each version (6.0% more time at 16384 tokens) but still unexplained. Keeping v1, because it is faster up to 4096 tokens.
 
 **Next steps (in order)**
 
-1. Repeat `fp8_quant` v0 and v1 at 8192 and 16384 tokens. If the slowdown holds, profile both.
-2. `kv_cache_write-v1`: copy 8 BF16 numbers at a time.
+1. Test and benchmark `kv_cache_write-v1` (copies 8 BF16 numbers at a time).
+2. Try other block sizes for `fp8_quant` and `kv_cache_write`, and look for the cause of the FP8 slowdown.
 3. Come back to RMSNorm with a warp-shuffle reduction, then write the fused kernel.
