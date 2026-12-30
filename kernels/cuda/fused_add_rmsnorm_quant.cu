@@ -16,7 +16,7 @@
 
 __global__ void fused_add_rmsnorm_quant_kernel(uint8_t* out, const __nv_bfloat16* x, __nv_bfloat16* residual, const __nv_bfloat16* weight, const float* scale, int hidden, float eps) {
   const int warp_size = 32;
-  __shared__ float partial_sums[8]; // one slot per warp: 256 threads per block / 32
+  __shared__ float partial_sums[32]; // one slot per warp: 1024 threads per block / 32
   int num_groups = hidden / 8;
   int row_start = blockIdx.x * num_groups;
   float scale_value = scale[0];
@@ -98,7 +98,7 @@ torch::Tensor fused_add_rmsnorm_quant(const torch::Tensor& x, torch::Tensor& res
   // Kernel Launch
   const int64_t num_tokens = x.size(0);
   const int64_t hidden = x.size(1);
-  int threads_per_block = 256;
+  int threads_per_block = 1024;
 
   TORCH_CHECK(hidden % 8 == 0, "hidden must be a multiple of 8");
   fused_add_rmsnorm_quant_kernel<<<num_tokens, threads_per_block, 0, stream>>>(reinterpret_cast<uint8_t*>(out.data_ptr()), reinterpret_cast<const __nv_bfloat16*>(x.data_ptr<at::BFloat16>()), reinterpret_cast<__nv_bfloat16*>(residual.data_ptr<at::BFloat16>()), reinterpret_cast<const __nv_bfloat16*>(weight.data_ptr<at::BFloat16>()), scale.data_ptr<float>(), hidden, eps);
