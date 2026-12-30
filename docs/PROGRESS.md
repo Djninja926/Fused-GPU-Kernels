@@ -384,3 +384,18 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Write the HIP version of `fp8_quant`, which uses a different FP8 type on the MI300X.
 2. Write `kv_cache_write` and the fused kernel in HIP, then rent an MI300X to test them all.
+
+## 2026-12-30: HIP FP8 quantize written
+
+**Done**
+
+* Wrote the HIP version of `fp8_quant`, with the same algorithm as CUDA v1. It uses the MI300X's own FP8 format (`float8_e4m3fnuz`, largest number 240) and rejects any other output type.
+
+**Results**
+
+* None yet. Reviewed by reading only. Not compiled or run on an AMD GPU.
+
+**Next steps (in order)**
+
+1. Write `kv_cache_write` in HIP.
+2. Write the fused kernel in HIP, then rent an MI300X to test all five.
