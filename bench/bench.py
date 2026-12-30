@@ -141,7 +141,8 @@ def cases(kernel: str, tokens: int, hidden: int, use_compile: bool):
         # Minimum traffic: read x and residual, write residual and FP8 output.
         nbytes = 3 * tokens * hidden * BF16 + tokens * hidden + hidden * BF16
         yield "mine", lambda: chk.fused_add_rmsnorm_quant(x, r, w, s, EPS), nbytes
-        # Baseline: the three-kernel chain, scored against the same minimum traffic.
+        # Baselines: the three-kernel chain (mine, then PyTorch), scored against the same minimum traffic.
+        yield "mine unfused", lambda: chk.fp8_quant(chk.rmsnorm(chk.residual_add(x, r), w, EPS), s), nbytes
         yield "torch unfused", lambda: ref.unfused_chain(x, r, w, s, EPS, fp8), nbytes
         if maybe_compile:
             f = maybe_compile(ref.unfused_chain)
