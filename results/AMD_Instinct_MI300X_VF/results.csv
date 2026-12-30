@@ -1,0 +1,688 @@
+timestamp,commit,label,gpu,backend,torch,kernel,impl,tokens,hidden,time_us,gbps,pct_peak
+2026-12-30T22:59:57,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,128,4096,6.495,484.3,9.1
+2026-12-30T22:59:57,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,128,4096,7.136,440.8,8.3
+2026-12-30T23:00:01,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,128,4096,6.975,451.0,8.5
+2026-12-30T23:00:01,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,128,4096,7.858,267.9,5.1
+2026-12-30T23:00:01,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,128,4096,39.73,53.0,1.0
+2026-12-30T23:00:01,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,128,4096,7.136,295.0,5.6
+2026-12-30T23:00:01,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,128,4096,6.494,242.2,4.6
+2026-12-30T23:00:01,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,128,4096,23.614,66.6,1.3
+2026-12-30T23:00:02,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,128,4096,7.096,221.7,4.2
+2026-12-30T23:00:02,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,128,0,7.056,148.8,2.8
+2026-12-30T23:00:02,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,128,0,159.161,6.6,0.1
+2026-12-30T23:00:02,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,128,4096,9.061,405.9,7.7
+2026-12-30T23:00:02,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,128,4096,15.435,238.3,4.5
+2026-12-30T23:00:02,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,128,4096,59.976,61.3,1.2
+2026-12-30T23:00:03,6d19042,smoke,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,128,4096,7.417,495.9,9.4
+2026-12-30T23:00:38,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,1,4096,6.816,3.6,0.1
+2026-12-30T23:00:38,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,1,4096,6.815,3.6,0.1
+2026-12-30T23:00:41,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,1,4096,6.815,3.6,0.1
+2026-12-30T23:00:41,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,16,4096,6.455,60.9,1.1
+2026-12-30T23:00:41,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,16,4096,6.495,60.5,1.1
+2026-12-30T23:00:42,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,16,4096,6.815,57.7,1.1
+2026-12-30T23:00:42,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,128,4096,6.655,472.7,8.9
+2026-12-30T23:00:42,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,128,4096,6.535,481.4,9.1
+2026-12-30T23:00:42,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,128,4096,7.136,440.8,8.3
+2026-12-30T23:00:42,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,512,4096,9.101,1382.6,26.1
+2026-12-30T23:00:42,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,512,4096,7.337,1715.0,32.4
+2026-12-30T23:00:42,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,512,4096,9.422,1335.5,25.2
+2026-12-30T23:00:42,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,2048,4096,23.613,2131.5,40.2
+2026-12-30T23:00:42,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,2048,4096,16.598,3032.4,57.2
+2026-12-30T23:00:43,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,2048,4096,23.333,2157.1,40.7
+2026-12-30T23:00:43,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,4096,4096,42.497,2368.7,44.7
+2026-12-30T23:00:43,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,4096,4096,26.901,3742.0,70.6
+2026-12-30T23:00:43,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,4096,4096,42.496,2368.8,44.7
+2026-12-30T23:00:43,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,8192,4096,82.788,2431.8,45.9
+2026-12-30T23:00:43,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,8192,4096,50.033,4023.9,75.9
+2026-12-30T23:00:44,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,8192,4096,80.022,2515.9,47.5
+2026-12-30T23:00:44,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,16384,4096,142.083,2833.9,53.5
+2026-12-30T23:00:44,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,16384,4096,95.337,4223.5,79.7
+2026-12-30T23:00:45,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,16384,4096,139.717,2881.9,54.4
+2026-12-30T23:00:45,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,1,8192,6.535,7.5,0.1
+2026-12-30T23:00:45,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,1,8192,6.214,7.9,0.1
+2026-12-30T23:00:45,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,1,8192,6.895,7.1,0.1
+2026-12-30T23:00:45,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,16,8192,6.494,121.1,2.3
+2026-12-30T23:00:45,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,16,8192,6.415,122.6,2.3
+2026-12-30T23:00:46,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,16,8192,7.056,111.5,2.1
+2026-12-30T23:00:46,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,128,8192,7.257,866.9,16.4
+2026-12-30T23:00:46,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,128,8192,6.935,907.2,17.1
+2026-12-30T23:00:46,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,128,8192,7.538,834.6,15.7
+2026-12-30T23:00:46,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,512,8192,13.51,1862.8,35.1
+2026-12-30T23:00:46,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,512,8192,9.541,2637.7,49.8
+2026-12-30T23:00:47,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,512,8192,13.591,1851.7,34.9
+2026-12-30T23:00:47,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,2048,8192,42.457,2370.9,44.7
+2026-12-30T23:00:47,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,2048,8192,26.901,3742.0,70.6
+2026-12-30T23:00:47,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,2048,8192,43.058,2337.9,44.1
+2026-12-30T23:00:47,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,4096,8192,82.788,2431.8,45.9
+2026-12-30T23:00:47,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,4096,8192,50.033,4023.9,75.9
+2026-12-30T23:00:47,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,4096,8192,80.062,2514.6,47.4
+2026-12-30T23:00:48,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,8192,8192,142.323,2829.2,53.4
+2026-12-30T23:00:48,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,8192,8192,95.496,4216.4,79.6
+2026-12-30T23:00:48,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,8192,8192,140.399,2867.9,54.1
+2026-12-30T23:00:48,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,16384,8192,242.711,3318.0,62.6
+2026-12-30T23:00:48,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,16384,8192,191.515,4204.9,79.3
+2026-12-30T23:00:48,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,16384,8192,245.036,3286.5,62.0
+2026-12-30T23:00:48,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,1,4096,7.537,3.3,0.1
+2026-12-30T23:00:49,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,1,4096,29.948,0.8,0.0
+2026-12-30T23:00:49,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,1,4096,6.736,3.6,0.1
+2026-12-30T23:00:49,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,16,4096,7.577,35.7,0.7
+2026-12-30T23:00:49,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,16,4096,31.631,8.5,0.2
+2026-12-30T23:00:50,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,16,4096,6.775,39.9,0.8
+2026-12-30T23:00:50,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,128,4096,7.858,267.9,5.1
+2026-12-30T23:00:50,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,128,4096,38.407,54.8,1.0
+2026-12-30T23:00:50,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,128,4096,7.096,296.7,5.6
+2026-12-30T23:00:50,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,512,4096,10.102,831.2,15.7
+2026-12-30T23:00:50,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,512,4096,59.054,142.2,2.7
+2026-12-30T23:00:50,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,512,4096,8.139,1031.7,19.5
+2026-12-30T23:00:50,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,2048,4096,21.328,1573.6,29.7
+2026-12-30T23:00:50,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,2048,4096,116.866,287.2,5.4
+2026-12-30T23:00:51,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,2048,4096,17.801,1885.4,35.6
+2026-12-30T23:00:51,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,4096,4096,35.48,1891.7,35.7
+2026-12-30T23:00:51,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,4096,4096,197.609,339.6,6.4
+2026-12-30T23:00:51,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,4096,4096,29.226,2296.5,43.3
+2026-12-30T23:00:51,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,8192,4096,60.377,2223.1,41.9
+2026-12-30T23:00:51,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,8192,4096,371.563,361.2,6.8
+2026-12-30T23:00:51,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,8192,4096,53.12,2526.8,47.7
+2026-12-30T23:00:52,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,16384,4096,107.363,2500.3,47.2
+2026-12-30T23:00:52,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,16384,4096,681.387,394.0,7.4
+2026-12-30T23:00:52,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,16384,4096,98.664,2720.8,51.3
+2026-12-30T23:00:52,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,1,8192,10.344,4.8,0.1
+2026-12-30T23:00:52,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,1,8192,28.143,1.7,0.0
+2026-12-30T23:00:52,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,1,8192,6.815,7.2,0.1
+2026-12-30T23:00:52,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,16,8192,9.903,54.6,1.0
+2026-12-30T23:00:52,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,16,8192,30.669,17.6,0.3
+2026-12-30T23:00:53,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,16,8192,6.696,80.7,1.5
+2026-12-30T23:00:53,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,128,8192,10.865,387.5,7.3
+2026-12-30T23:00:53,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,128,8192,46.786,90.0,1.7
+2026-12-30T23:00:53,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,128,8192,7.337,573.9,10.8
+2026-12-30T23:00:53,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,512,8192,14.753,1138.3,21.5
+2026-12-30T23:00:53,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,512,8192,69.277,242.4,4.6
+2026-12-30T23:00:54,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,512,8192,11.827,1419.9,26.8
+2026-12-30T23:00:54,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,2048,8192,37.645,1783.1,33.6
+2026-12-30T23:00:54,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,2048,8192,208.553,321.9,6.1
+2026-12-30T23:00:54,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,2048,8192,30.91,2171.6,41.0
+2026-12-30T23:00:54,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,4096,8192,66.631,2014.6,38.0
+2026-12-30T23:00:54,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,4096,8192,378.459,354.7,6.7
+2026-12-30T23:00:55,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,4096,8192,54.965,2442.2,46.1
+2026-12-30T23:00:55,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,8192,8192,116.384,2306.6,43.5
+2026-12-30T23:00:55,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,8192,8192,698.465,384.3,7.3
+2026-12-30T23:00:55,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,8192,8192,101.03,2657.1,50.1
+2026-12-30T23:00:55,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,16384,8192,211.4,2539.7,47.9
+2026-12-30T23:00:56,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,16384,8192,1357.561,395.5,7.5
+2026-12-30T23:00:56,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,16384,8192,171.259,3134.9,59.1
+2026-12-30T23:00:56,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,1,4096,6.335,1.9,0.0
+2026-12-30T23:00:56,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,1,4096,18.802,0.7,0.0
+2026-12-30T23:00:57,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,1,4096,6.656,1.8,0.0
+2026-12-30T23:00:57,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,16,4096,6.494,30.3,0.6
+2026-12-30T23:00:57,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,16,4096,17.721,11.1,0.2
+2026-12-30T23:00:57,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,16,4096,7.136,27.6,0.5
+2026-12-30T23:00:57,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,128,4096,6.535,240.7,4.5
+2026-12-30T23:00:57,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,128,4096,21.329,73.7,1.4
+2026-12-30T23:00:57,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,128,4096,7.296,215.6,4.1
+2026-12-30T23:00:57,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,512,4096,7.858,800.6,15.1
+2026-12-30T23:00:57,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,512,4096,38.567,163.1,3.1
+2026-12-30T23:00:58,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,512,4096,8.94,703.7,13.3
+2026-12-30T23:00:58,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,2048,4096,14.673,1715.1,32.4
+2026-12-30T23:00:58,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,2048,4096,74.77,336.6,6.4
+2026-12-30T23:00:58,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,2048,4096,16.076,1565.4,29.5
+2026-12-30T23:00:58,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,4096,4096,24.376,2064.8,39.0
+2026-12-30T23:00:58,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,4096,4096,127.009,396.3,7.5
+2026-12-30T23:00:59,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,4096,4096,25.338,1986.4,37.5
+2026-12-30T23:00:59,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,8192,4096,44.261,2274.3,42.9
+2026-12-30T23:00:59,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,8192,4096,236.257,426.1,8.0
+2026-12-30T23:00:59,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,8192,4096,46.706,2155.3,40.7
+2026-12-30T23:00:59,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,16384,4096,81.224,2478.7,46.8
+2026-12-30T23:00:59,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,16384,4096,464.374,433.5,8.2
+2026-12-30T23:01:00,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,16384,4096,82.667,2435.4,46.0
+2026-12-30T23:01:00,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,1,8192,6.655,3.7,0.1
+2026-12-30T23:01:00,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,1,8192,17.279,1.4,0.0
+2026-12-30T23:01:00,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,1,8192,6.735,3.6,0.1
+2026-12-30T23:01:00,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,16,8192,6.615,59.4,1.1
+2026-12-30T23:01:00,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,16,8192,18.361,21.4,0.4
+2026-12-30T23:01:01,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,16,8192,6.936,56.7,1.1
+2026-12-30T23:01:01,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,128,8192,6.655,472.7,8.9
+2026-12-30T23:01:01,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,128,8192,28.184,111.6,2.1
+2026-12-30T23:01:01,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,128,8192,7.216,435.9,8.2
+2026-12-30T23:01:01,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,512,8192,9.582,1313.2,24.8
+2026-12-30T23:01:01,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,512,8192,58.333,215.7,4.1
+2026-12-30T23:01:02,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,512,8192,11.185,1125.0,21.2
+2026-12-30T23:01:02,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,2048,8192,24.335,2068.3,39.0
+2026-12-30T23:01:02,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,2048,8192,125.966,399.6,7.5
+2026-12-30T23:01:02,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,2048,8192,26.059,1931.4,36.4
+2026-12-30T23:01:02,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,4096,8192,44.06,2284.7,43.1
+2026-12-30T23:01:02,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,4096,8192,235.374,427.7,8.1
+2026-12-30T23:01:02,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,4096,8192,48.309,2083.7,39.3
+2026-12-30T23:01:02,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,8192,8192,81.705,2464.1,46.5
+2026-12-30T23:01:02,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,8192,8192,463.933,434.0,8.2
+2026-12-30T23:01:02,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,8192,8192,83.269,2417.8,45.6
+2026-12-30T23:01:02,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,16384,8192,142.724,2821.2,53.2
+2026-12-30T23:01:03,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,16384,8192,889.7,452.6,8.5
+2026-12-30T23:01:03,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,16384,8192,148.136,2718.1,51.3
+2026-12-30T23:01:03,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,1,0,6.855,1.2,0.0
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,1,0,164.734,0.0,0.0
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,16,0,6.655,19.7,0.4
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,16,0,164.653,0.8,0.0
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,128,0,6.816,154.0,2.9
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,128,0,166.297,6.3,0.1
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,512,0,6.895,608.9,11.5
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,512,0,165.535,25.4,0.5
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,2048,0,10.303,1630.0,30.8
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,2048,0,166.217,101.0,1.9
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,4096,0,16.397,2048.4,38.6
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,4096,0,179.768,186.8,3.5
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,8192,0,30.349,2213.4,41.8
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,8192,0,216.773,309.9,5.8
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,16384,0,55.125,2437.2,46.0
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,16384,0,287.653,467.1,8.8
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,1,4096,8.098,4.6,0.1
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,1,4096,13.832,2.7,0.1
+2026-12-30T23:01:04,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,1,4096,40.893,0.9,0.0
+2026-12-30T23:01:05,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,1,4096,6.855,5.4,0.1
+2026-12-30T23:01:05,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,16,4096,7.979,58.5,1.1
+2026-12-30T23:01:05,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,16,4096,14.152,33.0,0.6
+2026-12-30T23:01:05,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,16,4096,46.225,10.1,0.2
+2026-12-30T23:01:05,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,16,4096,7.096,65.8,1.2
+2026-12-30T23:01:05,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,128,4096,8.901,413.2,7.8
+2026-12-30T23:01:05,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,128,4096,15.475,237.7,4.5
+2026-12-30T23:01:05,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,128,4096,58.613,62.8,1.2
+2026-12-30T23:01:05,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,128,4096,7.578,485.4,9.2
+2026-12-30T23:01:05,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,512,4096,15.475,949.2,17.9
+2026-12-30T23:01:05,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,512,4096,24.135,608.6,11.5
+2026-12-30T23:01:05,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,512,4096,90.405,162.5,3.1
+2026-12-30T23:01:06,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,512,4096,12.709,1155.7,21.8
+2026-12-30T23:01:06,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,2048,4096,36.362,1615.1,30.5
+2026-12-30T23:01:06,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,2048,4096,50.234,1169.1,22.1
+2026-12-30T23:01:06,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,2048,4096,189.149,310.5,5.9
+2026-12-30T23:01:06,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,2048,4096,32.674,1797.4,33.9
+2026-12-30T23:01:06,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,4096,4096,58.092,2021.8,38.1
+2026-12-30T23:01:06,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,4096,4096,83.549,1405.7,26.5
+2026-12-30T23:01:06,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,4096,4096,329.427,356.5,6.7
+2026-12-30T23:01:07,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,4096,4096,55.446,2118.3,40.0
+2026-12-30T23:01:07,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,8192,4096,97.732,2403.4,45.3
+2026-12-30T23:01:07,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,8192,4096,156.325,1502.6,28.4
+2026-12-30T23:01:07,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,8192,4096,619.967,378.9,7.1
+2026-12-30T23:01:07,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,8192,4096,105.559,2225.2,42.0
+2026-12-30T23:01:07,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,16384,4096,175.157,2682.0,50.6
+2026-12-30T23:01:08,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,16384,4096,292.303,1607.1,30.3
+2026-12-30T23:01:08,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,16384,4096,1188.658,395.2,7.5
+2026-12-30T23:01:08,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,16384,4096,172.23,2727.6,51.5
+2026-12-30T23:01:08,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,1,8192,9.983,7.4,0.1
+2026-12-30T23:01:08,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,1,8192,16.037,4.6,0.1
+2026-12-30T23:01:08,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,1,8192,42.136,1.7,0.0
+2026-12-30T23:01:09,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,1,8192,8.459,8.7,0.2
+2026-12-30T23:01:09,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,16,8192,9.743,95.9,1.8
+2026-12-30T23:01:09,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,16,8192,16.397,57.0,1.1
+2026-12-30T23:01:09,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,16,8192,45.343,20.6,0.4
+2026-12-30T23:01:09,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,16,8192,8.539,109.4,2.1
+2026-12-30T23:01:09,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,128,8192,11.827,622.0,11.7
+2026-12-30T23:01:09,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,128,8192,19.164,383.9,7.2
+2026-12-30T23:01:09,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,128,8192,73.888,99.6,1.9
+2026-12-30T23:01:10,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,128,8192,10.303,714.0,13.5
+2026-12-30T23:01:10,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,512,8192,22.852,1285.5,24.3
+2026-12-30T23:01:10,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,512,8192,37.686,779.5,14.7
+2026-12-30T23:01:10,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,512,8192,128.652,228.3,4.3
+2026-12-30T23:01:10,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,512,8192,19.444,1510.8,28.5
+2026-12-30T23:01:10,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,2048,8192,62.141,1890.2,35.7
+2026-12-30T23:01:10,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,2048,8192,85.554,1372.9,25.9
+2026-12-30T23:01:11,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,2048,8192,339.21,346.3,6.5
+2026-12-30T23:01:11,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,2048,8192,59.255,1982.2,37.4
+2026-12-30T23:01:11,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,4096,8192,103.756,2263.9,42.7
+2026-12-30T23:01:11,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,4096,8192,159.803,1469.9,27.7
+2026-12-30T23:01:11,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,4096,8192,630.19,372.7,7.0
+2026-12-30T23:01:12,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,4096,8192,106.883,2197.7,41.5
+2026-12-30T23:01:12,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,8192,8192,190.473,2466.4,46.5
+2026-12-30T23:01:12,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,8192,8192,296.633,1583.7,29.9
+2026-12-30T23:01:12,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,8192,8192,1211.11,387.9,7.3
+2026-12-30T23:01:13,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,8192,8192,186.954,2512.8,47.4
+2026-12-30T23:01:13,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,16384,8192,356.89,2632.6,49.7
+2026-12-30T23:01:13,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,16384,8192,591.663,1588.0,30.0
+2026-12-30T23:01:13,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,16384,8192,2652.992,354.1,6.7
+2026-12-30T23:01:14,6d19042,rocm-v0-run1,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,16384,8192,351.277,2674.6,50.5
+2026-12-30T23:01:17,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,1,4096,6.776,3.6,0.1
+2026-12-30T23:01:17,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,1,4096,6.935,3.5,0.1
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,1,4096,6.414,3.8,0.1
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,16,4096,6.454,60.9,1.1
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,16,4096,6.295,62.5,1.2
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,16,4096,6.896,57.0,1.1
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,128,4096,6.495,484.3,9.1
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,128,4096,6.534,481.4,9.1
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,128,4096,6.936,453.5,8.6
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,512,4096,9.06,1388.8,26.2
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,512,4096,7.337,1715.0,32.4
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,512,4096,9.462,1329.8,25.1
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,2048,4096,23.574,2135.0,40.3
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,2048,4096,16.438,3061.9,57.8
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,2048,4096,23.854,2110.0,39.8
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,4096,4096,42.657,2359.8,44.5
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,4096,4096,27.703,3633.7,68.6
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,4096,4096,45.423,2216.1,41.8
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,8192,4096,81.585,2467.7,46.6
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,8192,4096,49.874,4036.7,76.2
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,8192,4096,78.699,2558.2,48.3
+2026-12-30T23:01:20,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,16384,4096,142.243,2830.7,53.4
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,16384,4096,97.381,4134.8,78.0
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,16384,4096,140.719,2861.4,54.0
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,1,8192,6.575,7.5,0.1
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,1,8192,6.415,7.7,0.1
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,1,8192,6.855,7.2,0.1
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,16,8192,6.575,119.6,2.3
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,16,8192,6.374,123.4,2.3
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,16,8192,7.177,109.6,2.1
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,128,8192,7.177,876.6,16.5
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,128,8192,6.895,912.5,17.2
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,128,8192,7.777,809.0,15.3
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,512,8192,13.671,1840.8,34.7
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,512,8192,9.702,2593.9,48.9
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,512,8192,13.712,1835.3,34.6
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,2048,8192,42.737,2355.4,44.4
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,2048,8192,27.783,3623.2,68.4
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,2048,8192,44.942,2239.8,42.3
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,4096,8192,81.706,2464.0,46.5
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,4096,8192,49.793,4043.3,76.3
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,4096,8192,78.859,2553.0,48.2
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,8192,8192,142.203,2831.5,53.4
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,8192,8192,97.662,4122.9,77.8
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,8192,8192,139.837,2879.4,54.3
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,16384,8192,243.273,3310.3,62.5
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,16384,8192,189.912,4240.4,80.0
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,16384,8192,248.685,3238.3,61.1
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,1,4096,7.497,3.3,0.1
+2026-12-30T23:01:21,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,1,4096,29.226,0.8,0.0
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,1,4096,6.936,3.5,0.1
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,16,4096,7.618,35.5,0.7
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,16,4096,31.551,8.6,0.2
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,16,4096,6.936,39.0,0.7
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,128,4096,7.898,266.6,5.0
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,128,4096,38.166,55.2,1.0
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,128,4096,7.056,298.4,5.6
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,512,4096,10.022,837.8,15.8
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,512,4096,57.049,147.2,2.8
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,512,4096,8.179,1026.6,19.4
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,2048,4096,21.249,1579.5,29.8
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,2048,4096,117.987,284.5,5.4
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,2048,4096,17.921,1872.8,35.3
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,4096,4096,35.521,1889.5,35.7
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,4096,4096,198.851,337.5,6.4
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,4096,4096,29.747,2256.3,42.6
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,8192,4096,60.137,2232.0,42.1
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,8192,4096,370.842,361.9,6.8
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,8192,4096,53.362,2515.4,47.5
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,16384,4096,106.602,2518.2,47.5
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,16384,4096,673.169,398.8,7.5
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,16384,4096,99.105,2708.7,51.1
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,1,8192,10.424,4.7,0.1
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,1,8192,28.464,1.7,0.0
+2026-12-30T23:01:22,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,1,8192,6.655,7.4,0.1
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,16,8192,10.183,53.1,1.0
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,16,8192,139.397,3.9,0.1
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,16,8192,7.056,76.6,1.4
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,128,8192,11.025,381.9,7.2
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,128,8192,46.706,90.2,1.7
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,128,8192,7.657,549.9,10.4
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,512,8192,15.034,1117.0,21.1
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,512,8192,69.598,241.3,4.6
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,512,8192,12.027,1396.3,26.3
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,2048,8192,37.646,1783.1,33.6
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,2048,8192,207.832,323.0,6.1
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,2048,8192,32.033,2095.5,39.5
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,4096,8192,66.15,2029.2,38.3
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,4096,8192,378.339,354.8,6.7
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,4096,8192,54.725,2452.9,46.3
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,8192,8192,117.056,2293.4,43.3
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,8192,8192,693.855,386.9,7.3
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,8192,8192,101.23,2651.9,50.0
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,16384,8192,211.971,2532.8,47.8
+2026-12-30T23:01:23,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,16384,8192,1468.254,365.7,6.9
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,16384,8192,171.55,3129.6,59.0
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,1,4096,6.414,1.9,0.0
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,1,4096,18.522,0.7,0.0
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,1,4096,6.696,1.8,0.0
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,16,4096,6.454,30.5,0.6
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,16,4096,17.841,11.0,0.2
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,16,4096,7.016,28.0,0.5
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,128,4096,6.655,236.3,4.5
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,128,4096,21.93,71.7,1.4
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,128,4096,7.176,219.2,4.1
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,512,4096,7.858,800.6,15.1
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,512,4096,38.488,163.5,3.1
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,512,4096,8.82,713.3,13.5
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,2048,4096,14.554,1729.1,32.6
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,2048,4096,77.256,325.7,6.1
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,2048,4096,16.317,1542.3,29.1
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,4096,4096,24.455,2058.1,38.8
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,4096,4096,127.369,395.2,7.5
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,4096,4096,25.979,1937.4,36.6
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,8192,4096,44.341,2270.2,42.8
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,8192,4096,232.848,432.3,8.2
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,8192,4096,47.868,2102.9,39.7
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,16384,4096,81.826,2460.4,46.4
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,16384,4096,463.733,434.1,8.2
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,16384,4096,83.149,2421.3,45.7
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,1,8192,6.535,3.8,0.1
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,1,8192,17.359,1.4,0.0
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,1,8192,6.976,3.5,0.1
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,16,8192,6.655,59.1,1.1
+2026-12-30T23:01:24,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,16,8192,18.0,21.8,0.4
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,16,8192,7.056,55.7,1.1
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,128,8192,6.856,458.8,8.7
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,128,8192,28.986,108.5,2.0
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,128,8192,7.216,435.9,8.2
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,512,8192,9.862,1275.9,24.1
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,512,8192,58.813,213.9,4.0
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,512,8192,11.426,1101.3,20.8
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,2048,8192,24.496,2054.7,38.8
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,2048,8192,126.327,398.4,7.5
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,2048,8192,26.58,1893.6,35.7
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,4096,8192,44.06,2284.7,43.1
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,4096,8192,233.329,431.4,8.1
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,4096,8192,48.35,2082.0,39.3
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,8192,8192,81.585,2467.7,46.6
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,8192,8192,462.25,435.5,8.2
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,8192,8192,83.39,2414.3,45.6
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,16384,8192,142.844,2818.8,53.2
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,16384,8192,892.386,451.2,8.5
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,16384,8192,149.219,2698.4,50.9
+2026-12-30T23:01:25,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,1,0,6.775,1.2,0.0
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,1,0,160.444,0.1,0.0
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,16,0,6.535,20.1,0.4
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,16,0,160.084,0.8,0.0
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,128,0,6.816,154.0,2.9
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,128,0,160.564,6.5,0.1
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,512,0,6.936,605.3,11.4
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,512,0,158.801,26.4,0.5
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,2048,0,10.344,1623.5,30.6
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,2048,0,164.453,102.1,1.9
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,4096,0,16.277,2063.5,38.9
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,4096,0,177.282,189.5,3.6
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,8192,0,31.712,2118.3,40.0
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,8192,0,213.845,314.1,5.9
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,16384,0,54.564,2462.2,46.5
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,16384,0,283.564,473.8,8.9
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,1,4096,8.019,4.6,0.1
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,1,4096,13.871,2.7,0.1
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,1,4096,40.652,0.9,0.0
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,1,4096,6.896,5.3,0.1
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,16,4096,8.219,56.8,1.1
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,16,4096,14.152,33.0,0.6
+2026-12-30T23:01:26,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,16,4096,46.025,10.1,0.2
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,16,4096,7.217,64.7,1.2
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,128,4096,9.1,404.2,7.6
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,128,4096,15.234,241.4,4.6
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,128,4096,59.295,62.0,1.2
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,128,4096,7.698,477.8,9.0
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,512,4096,15.355,956.6,18.0
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,512,4096,24.135,608.6,11.5
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,512,4096,90.125,163.0,3.1
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,512,4096,12.829,1144.9,21.6
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,2048,4096,36.684,1600.9,30.2
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,2048,4096,49.833,1178.5,22.2
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,2048,4096,190.953,307.6,5.8
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,2048,4096,33.315,1762.8,33.3
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,4096,4096,58.974,1991.5,37.6
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,4096,4096,84.432,1391.0,26.2
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,4096,4096,331.873,353.9,6.7
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,4096,4096,57.01,2060.1,38.9
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,8192,4096,99.977,2349.4,44.3
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,8192,4096,156.516,1500.7,28.3
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,8192,4096,626.743,374.8,7.1
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,8192,4096,103.475,2270.0,42.8
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,16384,4096,178.165,2636.7,49.7
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,16384,4096,290.99,1614.4,30.5
+2026-12-30T23:01:27,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,16384,4096,1185.531,396.3,7.5
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,16384,4096,171.95,2732.0,51.5
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,1,8192,9.902,7.4,0.1
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,1,8192,16.437,4.5,0.1
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,1,8192,42.215,1.7,0.0
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,1,8192,8.66,8.5,0.2
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,16,8192,9.943,93.9,1.8
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,16,8192,16.518,56.5,1.1
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,16,8192,45.584,20.5,0.4
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,16,8192,8.78,106.4,2.0
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,128,8192,12.108,607.6,11.5
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,128,8192,19.564,376.0,7.1
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,128,8192,74.048,99.3,1.9
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,128,8192,10.664,689.8,13.0
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,512,8192,23.012,1276.6,24.1
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,512,8192,38.688,759.3,14.3
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,512,8192,130.777,224.6,4.2
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,512,8192,20.085,1462.6,27.6
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,2048,8192,62.622,1875.6,35.4
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,2048,8192,85.835,1368.4,25.8
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,2048,8192,340.733,344.7,6.5
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,2048,8192,60.698,1935.1,36.5
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,4096,8192,104.036,2257.8,42.6
+2026-12-30T23:01:28,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,4096,8192,160.645,1462.2,27.6
+2026-12-30T23:01:29,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,4096,8192,626.582,374.9,7.1
+2026-12-30T23:01:29,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,4096,8192,106.081,2214.3,41.8
+2026-12-30T23:01:29,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,8192,8192,190.593,2464.8,46.5
+2026-12-30T23:01:29,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,8192,8192,297.646,1578.3,29.8
+2026-12-30T23:01:29,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,8192,8192,1200.886,391.2,7.4
+2026-12-30T23:01:29,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,8192,8192,186.824,2514.6,47.4
+2026-12-30T23:01:29,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,16384,8192,354.485,2650.4,50.0
+2026-12-30T23:01:29,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,16384,8192,592.305,1586.2,29.9
+2026-12-30T23:01:29,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,16384,8192,2672.266,351.6,6.6
+2026-12-30T23:01:29,6d19042,rocm-v0-run2,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,16384,8192,358.975,2617.3,49.4
+2026-12-30T23:01:33,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,1,4096,7.016,3.5,0.1
+2026-12-30T23:01:33,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,1,4096,6.895,3.6,0.1
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,1,4096,6.415,3.8,0.1
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,16,4096,6.575,59.8,1.1
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,16,4096,6.535,60.2,1.1
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,16,4096,7.216,54.5,1.0
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,128,4096,6.815,461.6,8.7
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,128,4096,6.736,467.0,8.8
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,128,4096,7.056,445.8,8.4
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,512,4096,9.181,1370.5,25.9
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,512,4096,7.457,1687.4,31.8
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,512,4096,9.702,1296.9,24.5
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,2048,4096,24.456,2058.0,38.8
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,2048,4096,16.518,3047.1,57.5
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,2048,4096,24.135,2085.4,39.3
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,4096,4096,42.818,2351.0,44.4
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,4096,4096,27.141,3708.9,70.0
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,4096,4096,44.14,2280.5,43.0
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,8192,4096,81.786,2461.6,46.4
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,8192,4096,50.074,4020.6,75.9
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,8192,4096,79.742,2524.7,47.6
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,16384,4096,143.767,2800.7,52.8
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,16384,4096,95.978,4195.3,79.2
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,16384,4096,141.281,2850.0,53.8
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,1,8192,6.655,7.4,0.1
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,1,8192,6.414,7.7,0.1
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,1,8192,7.136,6.9,0.1
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,16,8192,6.775,116.1,2.2
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,16,8192,6.575,119.6,2.3
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,16,8192,7.377,106.6,2.0
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,128,8192,7.537,834.7,15.7
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,128,8192,7.177,876.6,16.5
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,128,8192,7.818,804.7,15.2
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,512,8192,13.591,1851.7,34.9
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,512,8192,9.743,2583.0,48.7
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,512,8192,13.671,1840.8,34.7
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,2048,8192,42.858,2348.8,44.3
+2026-12-30T23:01:36,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,2048,8192,27.262,3692.4,69.7
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,2048,8192,44.14,2280.5,43.0
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,4096,8192,81.866,2459.2,46.4
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,4096,8192,50.274,4004.6,75.6
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,4096,8192,79.541,2531.1,47.8
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,8192,8192,143.726,2801.5,52.9
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,8192,8192,96.219,4184.8,79.0
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,8192,8192,141.642,2842.8,53.6
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,mine,16384,8192,243.192,3311.4,62.5
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch,16384,8192,190.392,4229.7,79.8
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,residual_add,torch.compile,16384,8192,248.564,3239.8,61.1
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,1,4096,7.897,3.1,0.1
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,1,4096,29.828,0.8,0.0
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,1,4096,7.056,3.5,0.1
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,16,4096,7.697,35.1,0.7
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,16,4096,31.592,8.6,0.2
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,16,4096,7.136,37.9,0.7
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,128,4096,8.058,261.3,4.9
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,128,4096,38.447,54.8,1.0
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,128,4096,7.377,285.4,5.4
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,512,4096,10.263,818.2,15.4
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,512,4096,58.533,143.5,2.7
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,512,4096,8.298,1011.9,19.1
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,2048,4096,21.248,1579.6,29.8
+2026-12-30T23:01:37,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,2048,4096,116.986,286.9,5.4
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,2048,4096,17.72,1894.1,35.7
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,4096,4096,36.362,1845.8,34.8
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,4096,4096,198.21,338.6,6.4
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,4096,4096,29.266,2293.3,43.3
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,8192,4096,60.177,2230.5,42.1
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,8192,4096,372.004,360.8,6.8
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,8192,4096,53.642,2502.3,47.2
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,16384,4096,108.526,2473.5,46.7
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,16384,4096,672.807,399.0,7.5
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,16384,4096,100.068,2682.6,50.6
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,1,8192,10.464,4.7,0.1
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,1,8192,28.544,1.7,0.0
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,1,8192,6.896,7.1,0.1
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,16,8192,10.223,52.9,1.0
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,16,8192,184.579,2.9,0.1
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,16,8192,7.097,76.2,1.4
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,128,8192,11.065,380.5,7.2
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,128,8192,46.746,90.1,1.7
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,128,8192,7.537,558.7,10.5
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,512,8192,15.194,1105.3,20.9
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,512,8192,72.725,230.9,4.4
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,512,8192,11.827,1419.9,26.8
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,2048,8192,37.485,1790.7,33.8
+2026-12-30T23:01:38,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,2048,8192,209.997,319.6,6.0
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,2048,8192,31.992,2098.2,39.6
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,4096,8192,66.922,2005.8,37.8
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,4096,8192,378.499,354.6,6.7
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,4096,8192,54.804,2449.3,46.2
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,8192,8192,117.587,2283.0,43.1
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,8192,8192,693.254,387.2,7.3
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,8192,8192,103.475,2594.4,49.0
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,mine,16384,8192,215.54,2490.9,47.0
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch,16384,8192,1438.586,373.2,7.0
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,rmsnorm,torch.compile,16384,8192,171.589,3128.9,59.0
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,1,4096,6.575,1.9,0.0
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,1,4096,18.722,0.7,0.0
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,1,4096,7.096,1.7,0.0
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,16,4096,6.815,28.8,0.5
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,16,4096,18.161,10.8,0.2
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,16,4096,7.137,27.5,0.5
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,128,4096,6.775,232.2,4.4
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,128,4096,21.689,72.5,1.4
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,128,4096,7.537,208.7,3.9
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,512,4096,7.778,808.9,15.3
+2026-12-30T23:01:39,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,512,4096,38.647,162.8,3.1
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,512,4096,8.861,710.0,13.4
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,2048,4096,14.593,1724.5,32.5
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,2048,4096,75.491,333.4,6.3
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,2048,4096,16.317,1542.3,29.1
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,4096,4096,24.616,2044.7,38.6
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,4096,4096,126.327,398.4,7.5
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,4096,4096,26.18,1922.5,36.3
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,8192,4096,44.341,2270.2,42.8
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,8192,4096,235.254,427.9,8.1
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,8192,4096,48.831,2061.5,38.9
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,16384,4096,81.986,2455.6,46.3
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,16384,4096,462.77,435.0,8.2
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,16384,4096,84.432,2384.5,45.0
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,1,8192,6.815,3.6,0.1
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,1,8192,17.48,1.4,0.0
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,1,8192,6.936,3.5,0.1
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,16,8192,6.696,58.7,1.1
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,16,8192,18.442,21.3,0.4
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,16,8192,7.137,55.1,1.0
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,128,8192,6.816,461.5,8.7
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,128,8192,28.625,109.9,2.1
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,128,8192,7.176,438.4,8.3
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,512,8192,9.582,1313.2,24.8
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,512,8192,59.816,210.4,4.0
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,512,8192,11.787,1067.5,20.1
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,2048,8192,24.576,2048.0,38.6
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,2048,8192,126.567,397.7,7.5
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,2048,8192,26.58,1893.6,35.7
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,4096,8192,44.1,2282.6,43.1
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,4096,8192,234.652,429.0,8.1
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,4096,8192,48.952,2056.4,38.8
+2026-12-30T23:01:40,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,8192,8192,82.026,2454.4,46.3
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,8192,8192,464.414,433.5,8.2
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,8192,8192,84.713,2376.6,44.8
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,mine,16384,8192,142.604,2823.6,53.3
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch,16384,8192,894.23,450.3,8.5
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fp8_quant,torch.compile,16384,8192,150.381,2677.6,50.5
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,1,0,7.056,1.2,0.0
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,1,0,161.366,0.1,0.0
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,16,0,6.735,19.5,0.4
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,16,0,159.643,0.8,0.0
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,128,0,6.736,155.8,2.9
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,128,0,163.892,6.4,0.1
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,512,0,7.256,578.6,10.9
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,512,0,162.088,25.9,0.5
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,2048,0,10.544,1592.7,30.1
+2026-12-30T23:01:41,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,2048,0,168.061,99.9,1.9
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,4096,0,16.277,2063.5,38.9
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,4096,0,177.644,189.1,3.6
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,8192,0,29.747,2258.2,42.6
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,8192,0,213.645,314.4,5.9
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,mine,16384,0,54.444,2467.7,46.6
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,kv_cache_write,torch,16384,0,290.861,461.9,8.7
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,1,4096,8.138,4.5,0.1
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,1,4096,14.192,2.6,0.0
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,1,4096,40.772,0.9,0.0
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,1,4096,7.056,5.2,0.1
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,16,4096,8.339,56.0,1.1
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,16,4096,14.513,32.2,0.6
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,16,4096,45.904,10.2,0.2
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,16,4096,7.176,65.1,1.2
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,128,4096,9.061,405.9,7.7
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,128,4096,15.515,237.1,4.5
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,128,4096,58.853,62.5,1.2
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,128,4096,7.858,468.1,8.8
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,512,4096,15.395,954.1,18.0
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,512,4096,23.935,613.7,11.6
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,512,4096,90.085,163.0,3.1
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,512,4096,12.789,1148.5,21.7
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,2048,4096,36.844,1594.0,30.1
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,2048,4096,50.555,1161.7,21.9
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,2048,4096,190.713,307.9,5.8
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,2048,4096,33.677,1743.9,32.9
+2026-12-30T23:01:42,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,4096,4096,58.182,2018.6,38.1
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,4096,4096,84.512,1389.7,26.2
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,4096,4096,328.546,357.5,6.7
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,4096,4096,56.769,2068.9,39.0
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,8192,4096,99.085,2370.6,44.7
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,8192,4096,158.681,1480.3,27.9
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,8192,4096,621.37,378.0,7.1
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,8192,4096,105.439,2227.7,42.0
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,16384,4096,178.526,2631.4,49.6
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,16384,4096,292.334,1607.0,30.3
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,16384,4096,1183.607,396.9,7.5
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,16384,4096,176.381,2663.4,50.3
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,1,8192,10.022,7.4,0.1
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,1,8192,16.197,4.6,0.1
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,1,8192,42.416,1.7,0.0
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,1,8192,8.699,8.5,0.2
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,16,8192,9.983,93.5,1.8
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,16,8192,16.718,55.9,1.1
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,16,8192,46.104,20.3,0.4
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,16,8192,9.14,102.2,1.9
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,128,8192,11.987,613.7,11.6
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,128,8192,19.444,378.3,7.1
+2026-12-30T23:01:43,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,128,8192,73.927,99.5,1.9
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,128,8192,10.784,682.2,12.9
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,512,8192,23.133,1269.9,24.0
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,512,8192,38.969,753.8,14.2
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,512,8192,124.763,235.5,4.4
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,512,8192,19.885,1477.3,27.9
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,2048,8192,61.5,1909.9,36.0
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,2048,8192,86.155,1363.3,25.7
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,2048,8192,339.691,345.8,6.5
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,2048,8192,60.337,1946.7,36.7
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,4096,8192,104.637,2244.9,42.4
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,4096,8192,161.888,1451.0,27.4
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,4096,8192,632.515,371.4,7.0
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,4096,8192,107.443,2186.3,41.3
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,8192,8192,193.68,2425.5,45.8
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,8192,8192,300.302,1564.4,29.5
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,8192,8192,1203.011,390.5,7.4
+2026-12-30T23:01:44,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,8192,8192,188.718,2489.3,47.0
+2026-12-30T23:01:45,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine,16384,8192,360.699,2604.8,49.1
+2026-12-30T23:01:45,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,mine unfused,16384,8192,591.343,1588.8,30.0
+2026-12-30T23:01:45,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch unfused,16384,8192,2667.936,352.2,6.6
+2026-12-30T23:01:45,6d19042,rocm-v0-run3,AMD Instinct MI300X VF,hip 7.17.26434,2.14.0+rocm10.2.0,fused_add_rmsnorm_quant,torch.compile,16384,8192,351.438,2673.4,50.4

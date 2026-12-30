@@ -453,3 +453,24 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Compile and test the HIP kernels, on an MI300X or on Colab (compile only).
 2. Benchmark all five on the MI300X.
+
+## 2026-12-30: HIP kernels tested on an MI300X
+
+**Done**
+
+* Built and tested all five HIP kernels on a rented MI300X, and ran the full benchmark three times.
+
+**Results**
+
+* 68 tests passed, 19 skipped (they need vLLM, which was not installed).
+* Fused kernel at 16384 tokens and 8192 numbers per token: 356.9 us, 49.7% of peak. That is 1.65x faster than the three separate kernels and 7.47x faster than PyTorch eager.
+
+**Problems**
+
+* Every kernel is far from peak bandwidth (47 to 63% at best), and PyTorch's own add beats `residual_add` from 512 tokens up.
+
+**Next steps (in order)**
+
+1. Try block sizes from 64 to 1024 threads.
+2. Compare with vLLM's AMD build.
+3. Use the results to write v1 of the HIP kernels.

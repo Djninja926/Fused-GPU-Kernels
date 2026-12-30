@@ -275,3 +275,20 @@ PyTorch 2.14.1, CUDA 13.0, 3350 GB/s peak. Latest versions: median of three runs
 - Fused v2 was almost a null result on the L4. On the H100 it is 1.12x to 1.16x faster than v1 with rows of 4096 numbers, from 512 tokens up. v1's 1024 threads had made those rows slower than v0, so against v0 the gain at 16384 tokens is only 1.01x.
 - `kv_cache_write` is 2.73x faster than vLLM 0.36.0 at 16384 tokens (52.1 against 142.4 us), but they tie on the L4. Both use one block per token and 16-byte copies. Likely reasons, not tested: vLLM launches 512 threads per block when only 128 have work, so fewer blocks fit on the GPU at once, and every thread does slow 64-bit division. vLLM's development branch changed both.
 - Open problem: `rmsnorm` with rows of 8192 numbers reaches only 70.0% of peak at 16384 tokens. `torch.compile` takes 180.7 us against 229.1. Cause not known.
+
+## 2026-12-30: First MI300X results (HIP v0)
+
+AMD Instinct MI300X, PyTorch 2.14.0, ROCm 10.2, 5300 GB/s peak. Median of three runs, which differed by at most 6.6%. At 16384 tokens (8192 numbers per token, or 8 heads of 128 for the KV cache):
+
+| Kernel | Time (us) | Share of peak | PyTorch eager (us) | `torch.compile` (us) |
+| --- | --- | --- | --- | --- |
+| `residual_add` | 243.2 | 62.5% | 190.4 | 248.6 |
+| `rmsnorm` | 212.0 | 47.8% | 1438.6 | 171.6 |
+| `fp8_quant` | 142.7 | 53.2% | 892.4 | 149.2 |
+| `kv_cache_write` | 54.6 | 46.5% | 287.7 | not timed |
+| `fused_add_rmsnorm_quant` | 356.9 | 49.7% | 2667.9 | 351.4 |
+
+- All five kernels were correct on the first run, but they use a much smaller share of peak than on the H100 (77 to 91%).
+- PyTorch's own add is up to 1.63x faster than my `residual_add` (4096 tokens, 8192 numbers per token: 50.0 against 81.9 us). So the MI300X can go faster than my kernel does.
+- A difference in PyTorch's code: on the MI300X each thread handles 16 numbers, while mine handles 8. Both use 256 threads per block. Whether that is the reason is not tested yet.
+- Fusing still helps: 1.65x faster than the three separate kernels, against 1.96x on the H100.

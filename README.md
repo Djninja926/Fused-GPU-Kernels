@@ -2,12 +2,12 @@
 
 Hand-written kernels for LLM inference on three kinds of hardware: CUDA for NVIDIA GPUs, HIP for AMD GPUs, and JAX Pallas for Google TPUs. The goal is to fuse several small steps into one kernel, measure the result against each chip's memory bandwidth limit and learn about the process of writing and optimizing GPU/TPU kernels especially considering hardware constraints.
 
-**Status:** in progress (winter 2026-27). The NVIDIA kernels are done and measured (see [Results](#results-nvidia-h100)). The AMD versions are written but not yet tested on an AMD GPU.
+**Status:** in progress (winter 2026-27). The NVIDIA kernels are done and measured (see [Results](#results-nvidia-h100)). The AMD versions pass all tests on an MI300X and are being tuned.
 
 | Stage | Hardware | Written in | Folder | Status |
 | --- | --- | --- | --- | --- |
 | 1 | NVIDIA GPUs | CUDA C++ | `kernels/cuda` | Done, measured on an H100 and an L4 |
-| 2 | AMD MI300X | HIP, ported from the CUDA code | `kernels/rocm` | Written, not yet tested |
+| 2 | AMD MI300X | HIP, ported from the CUDA code | `kernels/rocm` | Tested on an MI300X, tuning in progress |
 | 3 | Google TPUs | JAX Pallas, redesigned for TPU | `kernels/tpu` | Planned |
 
 ## Kernels
