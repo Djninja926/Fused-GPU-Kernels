@@ -328,3 +328,18 @@ Median of three runs. My kernels differed by at most 4.3% between runs. At 16384
   - Order: v1 loads a group, adds, stores it, and only then loads the next group, so each thread waits for memory twice in a row. PyTorch loads everything first, then adds, then stores.
   - Layout: v1 gives each thread two neighbouring groups (2i and 2i + 1), so one load by a wavefront uses only every other 16 bytes. PyTorch jumps by the block size, so the threads of a wavefront read one solid stretch of memory.
 - The fused kernel is 2.16x faster than my three separate kernels here, but part of that comes from `residual_add` getting slower, so it should not be quoted.
+
+## 2026-12-30: HIP residual_add v2 and fp8_quant v1 on the MI300X
+
+Median of three runs. At 16384 tokens and 8192 numbers per token:
+
+| Kernel | Change | Before (us) | After (us) | Share of peak | PyTorch eager (us) | `torch.compile` (us) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `residual_add` v2 | jump by the block size, load both groups before storing | 361.8 (v1), 243.2 (v0) | 251.3 | 60.5% | 190.1 | 247.3 |
+| `fp8_quant` v1 | multiply by 1/scale instead of dividing | 142.7 | 141.3 | 53.8% | 898.9 | 150.0 |
+
+- `residual_add` v2 is up to 1.44x faster than v1, so the layout and the order of loads and stores do matter. I changed both at once, so I can't say which one mattered more.
+- It is still 2 to 8% slower than v0 from 512 tokens up. So 16 numbers per thread is not why PyTorch's add is fast.
+- v2 has the same shape as PyTorch's kernel (256 threads per block, two 16-byte loads per input per thread, everything loaded before storing), and PyTorch is still 1.3x to 1.7x faster from 512 tokens up. The difference left in PyTorch's code: on this chip it uses a special "nontemporal" load, which tells the cache that the data will not be needed again soon. `torch.compile`'s add is about as fast as mine. Whether the special load explains the gap is not tested yet.
+- `fp8_quant` v1 is up to 1.08x faster than v0 at 512 and 2048 tokens, but only about 1% faster at 16384, which is within the noise. Removing one division helps little when memory is the limit.
+- The fused kernel is 1.62x faster than my three separate kernels at 16384 tokens and 8192 numbers per token, measured with `rmsnorm` v1, `fp8_quant` v1 and `residual_add` v2.

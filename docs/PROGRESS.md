@@ -519,3 +519,21 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. `residual_add` v2: jump by the block size instead of taking neighbouring groups, and load both groups first, then add, then store. If it does not beat v0, go back to v0.
 2. `fp8_quant` v1: multiply by 1/scale instead of dividing.
 3. Measure the fused kernel against the best separate kernels, then add the AMD results to the README.
+
+## 2026-12-30: HIP residual_add v2 and fp8_quant v1
+
+**Done**
+
+* Wrote, tested and benchmarked `residual_add` v2 and `fp8_quant` v1 on the MI300X. An agent made the last fixes to `residual_add` v2 at my request (range checks and the second group's sum).
+
+**Results**
+
+* 107 tests passed, 1 skipped.
+* `residual_add` v2: 251.3 us at 16384 tokens and 8192 numbers per token. Faster than v1 (361.8 us), slightly slower than v0 (243.2 us).
+* `fp8_quant` v1: up to 1.08x faster than v0 at medium sizes, about the same at 16384 tokens.
+
+**Next steps (in order)**
+
+1. `residual_add` v3: v2 with PyTorch's "nontemporal" loads. If it does not beat v0, go back to v0.
+2. If it helps, use the same loads in the other HIP kernels.
+3. Add the AMD results to the README.
