@@ -414,3 +414,18 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Write the fused kernel in HIP.
 2. Rent an MI300X to test and benchmark all five.
+
+## 2026-12-30: All five HIP kernels written
+
+**Done**
+
+* Wrote the fused kernel in HIP, based on CUDA v2. Changed for the MI300X: 64-thread wavefronts, 16 partial sums, the FNUZ format, and a block size rounded up to whole wavefronts of 64 instead of warps of 32.
+
+**Results**
+
+* None yet. All five HIP kernels were reviewed by reading only. None has been compiled or run on an AMD GPU.
+
+**Next steps (in order)**
+
+1. Compile the HIP kernels, and fix any build errors.
+2. Rent an MI300X to test and benchmark all five.
