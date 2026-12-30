@@ -292,3 +292,20 @@ AMD Instinct MI300X, PyTorch 2.14.0, ROCm 10.2, 5300 GB/s peak. Median of three 
 - PyTorch's own add is up to 1.63x faster than my `residual_add` (4096 tokens, 8192 numbers per token: 50.0 against 81.9 us). So the MI300X can go faster than my kernel does.
 - A difference in PyTorch's code: on the MI300X each thread handles 16 numbers, while mine handles 8. Both use 256 threads per block. Whether that is the reason is not tested yet.
 - Fusing still helps: 1.65x faster than the three separate kernels, against 1.96x on the H100.
+
+## 2026-12-30: Block sizes and vLLM on the MI300X (HIP v0)
+
+Block size sweep: one run per size, so differences of a few percent can be noise. Time in us at 16384 tokens (8192 numbers per token, or 8 heads of 128 for the KV cache):
+
+| Kernel | 64 threads | 128 | 256 | 512 | 1024 |
+| --- | --- | --- | --- | --- | --- |
+| `residual_add` | 252.2 | 244.7 | 243.6 | 248.2 | 246.0 |
+| `rmsnorm` | 253.6 | 222.3 | 213.5 | 200.6 | 228.5 |
+| `fp8_quant` | 186.4 | 144.6 | 143.4 | 144.7 | 148.7 |
+| `kv_cache_write` | 55.2 | 54.8 | 53.3 | 55.2 | 56.6 |
+| `fused_add_rmsnorm_quant` | 391.4 | 360.8 | 346.2 | 336.1 | 356.6 |
+
+- Block size does not explain the low share of peak. For `residual_add`, `fp8_quant` and `kv_cache_write`, 256 threads is already the best or within about 5% of it.
+- `rmsnorm` and the fused kernel do best with 512 threads on large inputs with 8192 numbers per token. With few tokens, 1024 is faster, because one row is then the whole wait: 7.7 against 10.5 us for `rmsnorm` with 1 token of 8192 numbers (1024 against 256 threads).
+- vLLM 0.36.0 (AMD build, median of three runs): its fused kernel is faster than mine at every size, taking 3 to 14% less time (335.6 against 354.4 us at 16384 tokens and 8192 numbers per token). Even at vLLM's own 256 threads mine takes 346.2 us, so block size is not the whole gap. A difference in the code, not tested yet: vLLM multiplies by 1/rms and 1/scale, while mine divides twice for every number.
+- `kv_cache_write` against vLLM: 1.02x to 1.16x faster from 16 to 4096 tokens, tied at 8192, and 4% slower at 16384, which is within the 5% spread between runs. The 2.73x gap from the H100 does not appear here.

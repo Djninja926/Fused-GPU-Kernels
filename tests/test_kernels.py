@@ -28,11 +28,23 @@ def run_or_skip(fn, *args):
         raise
 
 
-def assert_fp8_close(out: torch.Tensor, expected: torch.Tensor, max_code_diff: int = 1):
+def fp8_steps(t: torch.Tensor) -> torch.Tensor:
+    """Number of representable steps from zero, negative below zero.
+
+    The highest bit of an FP8 code is the sign, so codes 0 (zero) and 129 (the first negative
+    number) are neighbours even though the raw codes are 129 apart.
+    """
+    codes = t.view(torch.uint8).int()
+    steps = codes & 0x7F
+    return torch.where(codes >= 0x80, -steps, steps)
+
+
+def assert_fp8_close(out: torch.Tensor, expected: torch.Tensor, max_steps: int = 1):
     """FP8 values may differ by at most one representable step (rounding at a tie)."""
     assert out.dtype == expected.dtype
-    diff = (out.view(torch.uint8).int() - expected.view(torch.uint8).int()).abs()
-    assert diff.max().item() <= max_code_diff, f"max FP8 code difference {diff.max().item()}"
+    assert torch.equal(out.float().isnan(), expected.float().isnan()), "NaN in different places"
+    diff = (fp8_steps(out) - fp8_steps(expected)).abs().max().item()
+    assert diff <= max_steps, f"FP8 values differ by up to {diff} steps"
 
 
 def make(shape, dtype=torch.bfloat16):

@@ -474,3 +474,26 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. Try block sizes from 64 to 1024 threads.
 2. Compare with vLLM's AMD build.
 3. Use the results to write v1 of the HIP kernels.
+
+## 2026-12-30: Block sizes and vLLM on the MI300X
+
+**Done**
+
+* Timed all five HIP kernels with 64, 128, 256, 512 and 1024 threads per block. All tests passed at every size.
+* Tested and benchmarked against vLLM 0.36.0's AMD build.
+* Fixed the FP8 comparison in the tests. On AMD's FP8 format, zero is code 0 and the closest negative number is code 129, so a difference of one step was reported as 129.
+
+**Results**
+
+* Block size is not what holds the kernels back. It only matters for `rmsnorm` and the fused kernel, where 512 threads is best for large inputs with 8192 numbers per token.
+* vLLM's fused kernel takes 3 to 14% less time than mine. The KV cache kernels are close.
+
+**Problems**
+
+* 86 passed, 1 failed, 1 skipped with vLLM loaded. The failure (`test_vllm_fused_matches_mine[8192-1000]`) fits the FP8 comparison mistake above, but the fixed test has not run on the MI300X yet.
+
+**Next steps (in order)**
+
+1. `residual_add` v1: 16 numbers per thread instead of 8.
+2. Fused v1: at most 512 threads per block, and multiply by 1/rms and 1/scale instead of dividing.
+3. Rerun the tests. If the changes help, use them in `fp8_quant` and `rmsnorm`.
