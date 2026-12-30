@@ -153,3 +153,19 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. Test and benchmark `kv_cache_write-v1` (copies 8 BF16 numbers at a time).
 2. Try other block sizes for `fp8_quant` and `kv_cache_write`, and look for the cause of the FP8 slowdown.
 3. Come back to RMSNorm with a warp-shuffle reduction, then write the fused kernel.
+
+## 2026-12-30: KV cache write v1
+
+**Done**
+
+* `kv_cache_write-v1`: copies 8 BF16 numbers at a time. Passes on Colab (52 passed), tagged. All four kernels now use bigger loads.
+
+**Results** (NVIDIA L4, 1024 numbers per token)
+
+* 1 token: 8.2 to 5.1 us (1.60x). 512 tokens: 33.8 to 23.6 us (1.43x). 16384 tokens: 631 to 614 us (1.02x).
+
+**Next steps (in order)**
+
+1. Measure 64, 128, 256 and 512 threads per block for `kv_cache_write` and `fp8_quant`, then pick a block size for each.
+2. RMSNorm with a warp-shuffle reduction.
+3. Write the fused kernel.

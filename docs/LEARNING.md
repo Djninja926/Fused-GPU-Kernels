@@ -67,3 +67,21 @@ Format:
 - Mixed result: faster in the middle sizes, slower at the largest ones. Three more runs of each version in one session confirmed the slowdown. Median v0 and v1 times: 856.1 and 877.6 us at 8192 tokens (2.5% more time), 1635.3 and 1733.6 us at 16384 tokens (6.0% more time).
 - Why: the middle sizes probably gain from launching 8 times fewer blocks, as in residual_add. The slowdown at large sizes is not explained yet.
 - Nsight Compute: not profiled yet.
+
+## kv_cache_write-v1 (copy 8 numbers at a time), 2026-12-30, NVIDIA L4
+- Change: each thread copies `uint4` groups (8 BF16 numbers). With 1024 numbers per token there are 128 groups, so the loop runs 1 round instead of 4, and 128 of the 256 threads in each block have nothing to do.
+- Result, 1024 numbers per token for K and for V:
+
+| Tokens | v0 (us) | v1 (us) | Speedup | % of peak, v0 to v1 |
+| --- | --- | --- | --- | --- |
+| 1 | 8.19 | 5.12 | 1.60x | 0.3 to 0.5 |
+| 16 | 9.22 | 7.17 | 1.28x | 4.7 to 6.1 |
+| 128 | 13.31 | 9.22 | 1.44x | 26.3 to 38.0 |
+| 512 | 33.79 | 23.55 | 1.43x | 41.4 to 59.4 |
+| 2048 | 105.47 | 94.21 | 1.11x | 53.1 to 59.4 |
+| 4096 | 187.39 | 175.10 | 1.07x | 59.7 to 63.9 |
+| 16384 | 630.78 | 614.40 | 1.02x | 71.0 to 72.9 |
+
+- Why: fewer loads one after another per thread, as in RMSNorm. Large inputs are limited by memory bandwidth.
+- Noise: PyTorch's times moved by up to 7% between the runs. The slots are random in each run.
+- Nsight Compute: not profiled yet.
