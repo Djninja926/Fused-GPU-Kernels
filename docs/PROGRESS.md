@@ -249,3 +249,25 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Rerun the `torch.compile` comparison with the fixed benchmark.
 2. Write the HIP version of `residual_add`.
+
+## 2026-12-30: Fair comparison with torch.compile
+
+**Done**
+
+* Reran the fused benchmark with the fixed `torch.compile` baseline.
+
+**Results** (NVIDIA L4)
+
+* 512 tokens and up: a tie with `torch.compile` (within 5%). Up to 128 tokens: `torch.compile` is 1 to 2 us faster.
+* The earlier apparent win at 8192 numbers per token came from the benchmark flaw, not from the kernel.
+
+**Still missing for the NVIDIA resume entry**
+
+* H100 results.
+* A comparison with vLLM. It ships the same fused kernel (`fused_add_rms_norm_static_fp8_quant`) and `reshape_and_cache`.
+
+**Next steps (in order)**
+
+1. Add vLLM's kernels to the benchmark and try it on Colab.
+2. Rent an H100 for the final NVIDIA numbers.
+3. Write the HIP version of `residual_add`.

@@ -183,3 +183,23 @@ Format:
 - Slower at 512 tokens x 4096: these rows have only 512 groups, so half of each block's threads are idle but still take up room on the GPU. That is a likely cause, not a confirmed one. Measured once.
 - Idea for later: choose the block size from the row length (512 threads for 4096 numbers, 1024 for 8192).
 - `torch.compile` problem: at 1 token x 8192 it took 7.17 us in the previous run and 11.26 us in this one. PyTorch switches to generic code for any shape after it has seen a second shape, so the result depended on which shapes ran before. The benchmark now compiles each shape from a clean state. The `torch.compile` times measured before this fix may be too slow, so do not use them for claims.
+
+## fused_add_rmsnorm_quant v1 against torch.compile, fair rerun, 2026-12-30, NVIDIA L4
+- Change: none to the kernel. The benchmark now compiles each shape from a clean state. These are the `torch.compile` numbers to use.
+- Result (us):
+
+| Tokens | Hidden 8192, mine | torch.compile | Hidden 4096, mine | torch.compile |
+| --- | --- | --- | --- | --- |
+| 1 | 8.19 | 7.17 | 7.17 | 6.14 |
+| 16 | 10.24 | 9.22 | 9.22 | 8.19 |
+| 128 | 36.86 | 34.82 | 21.50 | 20.48 |
+| 512 | 140.29 | 138.24 | 80.90 | 81.92 |
+| 2048 | 515.07 | 512.00 | 266.24 | 277.50 |
+| 4096 | 1014.78 | 1020.93 | 530.43 | 521.22 |
+| 8192 | 2002.94 | 2028.58 | 1027.10 | 1014.78 |
+| 16384 | 3953.66 | 4083.71 | 2049.02 | 1999.87 |
+
+- From 512 tokens up it is a tie: within 5%, and each side wins some shapes.
+- Up to 128 tokens `torch.compile` is ahead by 1 to 2 us. The timer moves in steps of about 1 us, so most of these gaps are a single step.
+- At 16384 tokens x 8192, the fused kernel is 1.88x faster than my three separate kernels and 10.5x faster than PyTorch eager. The eager speedup depends on the shape (2.7x to 10.5x).
+- Measured once.
