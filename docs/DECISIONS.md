@@ -55,3 +55,11 @@ Newest at the bottom. Each entry: the decision, why, and what else was considere
 **Why.** `ncu` can read the GPU counters on Colab, which was the main reason to rent. The L4 is already paid for, and its results are scored against its own peak (300 GB/s).
 
 **Cost.** Colab sessions are temporary, so results must be saved each time. The L4 is a low-power card, so its best settings may not be the best ones on an H100. Re-check them there.
+
+## 2026-12-30: How to compare with vLLM
+
+**What.** Compare the fused kernel with vLLM's `fused_add_rms_norm_static_fp8_quant`, and the KV cache write with `reshape_and_cache_flash`. Load only vLLM's compiled library, installed with `pip install --no-deps vllm==0.36.0`.
+
+**Why.** These two do the same work on the same data layout as mine. Plain `reshape_and_cache` stores the cache in a different layout, so it would not be a fair comparison. `--no-deps` keeps the installed PyTorch, so every implementation runs on the same version.
+
+**Cost.** The vLLM version is pinned, so the numbers only describe vLLM 0.36.0. One small difference remains: vLLM rounds the normalized value to BF16 before quantizing, mine does not.

@@ -62,7 +62,7 @@ Each kernel lives in one file and is **overwritten** as it improves. Git history
    - For the KV cache write: coalescing writes into paged blocks
 4. **Fuse** residual add + RMSNorm + FP8 quantize.
 5. **Port to HIP** by hand in `kernels/rocm`, then re-tune on AMD: 64-wide wavefronts vs 32-wide warps, LDS (shared memory) differences, MI300X memory system (about 5.3 TB/s peak, plus a 256 MB Infinity Cache).
-6. **Compare** against PyTorch eager, `torch.compile`, and vLLM's production kernels (fused add + RMSNorm, `reshape_and_cache`). Report honestly: getting within 10-20% of a production kernel is a strong result.
+6. **Compare** against PyTorch eager, `torch.compile`, and vLLM's production kernels (`fused_add_rms_norm_static_fp8_quant`, `reshape_and_cache_flash`). Report honestly: getting within 10-20% of a production kernel is a strong result.
 7. **Redesign for TPU** in JAX Pallas, once steps 1 to 6 are done. See "TPU phase" below.
 
 ### TPU phase (Google)

@@ -271,3 +271,20 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. Add vLLM's kernels to the benchmark and try it on Colab.
 2. Rent an H100 for the final NVIDIA numbers.
 3. Write the HIP version of `residual_add`.
+
+## 2026-12-30: vLLM comparison added to the benchmark
+
+**Done**
+
+* `bench/bench.py --vllm` also times vLLM 0.36.0's fused kernel and KV cache write (`cuda_hip_kernels/vllm_baseline.py`).
+* 19 new tests check that vLLM's kernels and mine give the same results. They are skipped when vLLM is not installed.
+
+**Results**
+
+* None yet. The calls were only checked against vLLM's operator signatures on a CPU. Nothing has run on a GPU.
+
+**Next steps (in order)**
+
+1. Run the tests and the comparison on Colab.
+2. Rent an H100 for the final NVIDIA numbers.
+3. Write the HIP version of `residual_add`.

@@ -12,6 +12,7 @@ if not torch.cuda.is_available():
 
 import cuda_hip_kernels as chk
 from cuda_hip_kernels import reference as ref
+from cuda_hip_kernels import vllm_baseline
 
 DEVICE = "cuda"  # also correct on ROCm builds of PyTorch
 TOKENS = [1, 7, 128, 1000]
@@ -98,3 +99,46 @@ def test_fused_add_rmsnorm_quant(tokens, hidden):
     expected = ref.fused_add_rmsnorm_quant(x, r_ref, w, scale, 1e-6, chk.fp8_dtype())
     torch.testing.assert_close(r, r_ref, atol=0, rtol=0)  # residual updated in place
     assert_fp8_close(out, expected)
+
+
+# vLLM's kernels must give the same results as mine, or the benchmark comparison would not be fair.
+
+
+@pytest.fixture(scope="module")
+def vllm_kernels():
+    try:
+        vllm_baseline.load()
+    except ImportError as e:
+        pytest.skip(str(e))
+    return vllm_baseline
+
+
+@pytest.mark.parametrize("tokens", TOKENS)
+@pytest.mark.parametrize("hidden", HIDDEN)
+def test_vllm_fused_matches_mine(vllm_kernels, tokens, hidden):
+    x, r, w = make((tokens, hidden)), make((tokens, hidden)), make((hidden,))
+    scale = torch.tensor([0.02], device=DEVICE, dtype=torch.float32)
+    r_vllm = r.clone()
+
+    out = run_or_skip(chk.fused_add_rmsnorm_quant, x, r, w, scale, 1e-6)
+    out_vllm = vllm_kernels.fused_add_rmsnorm_quant(x, r_vllm, w, scale, 1e-6, chk.fp8_dtype())
+    assert torch.equal(r, r_vllm)
+    assert_fp8_close(out, out_vllm)
+
+
+@pytest.mark.parametrize("tokens", [1, 37, 512])
+def test_vllm_kv_cache_write_matches_mine(vllm_kernels, tokens):
+    heads, head_size, page_size = 8, 128, 16
+    num_pages = (tokens + page_size - 1) // page_size + 4
+    key, value = make((tokens, heads, head_size)), make((tokens, heads, head_size))
+    slots = torch.randperm(num_pages * page_size, device=DEVICE)[:tokens]
+    slots[::5] = -1  # some padding tokens
+    kc = torch.zeros((num_pages, page_size, heads, head_size), device=DEVICE, dtype=torch.bfloat16)
+    vc = torch.zeros_like(kc)
+    kc_vllm, vc_vllm = kc.clone(), vc.clone()
+
+    run_or_skip(chk.kv_cache_write, key, value, kc, vc, slots)
+    unused_scale = torch.ones(1, device=DEVICE, dtype=torch.float32)
+    vllm_kernels.kv_cache_write(key, value, kc_vllm, vc_vllm, slots, unused_scale)
+    assert torch.equal(kc, kc_vllm)
+    assert torch.equal(vc, vc_vllm)

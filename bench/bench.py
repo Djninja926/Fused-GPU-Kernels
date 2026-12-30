@@ -6,6 +6,7 @@ All kernels here are memory-bound, so the score is achieved bandwidth:
 Usage (on a GPU machine):
     python bench/bench.py --kernel rmsnorm --label rmsnorm-v1-vectorized
     python bench/bench.py --kernel all --label baseline --compile
+    python bench/bench.py --kernel kv_cache_write --label vllm --vllm   (see cuda_hip_kernels/vllm_baseline.py)
 
 Every run appends rows to results/<gpu>/results.csv with the git commit and label,
 so the history of each optimization step survives files being overwritten.
@@ -22,6 +23,7 @@ import torch
 
 import cuda_hip_kernels as chk
 from cuda_hip_kernels import reference as ref
+from cuda_hip_kernels import vllm_baseline
 
 REPO = Path(__file__).resolve().parent.parent
 BF16 = 2  # bytes per element
@@ -95,7 +97,7 @@ def compile_for_one_shape(f):
     return torch.compile(f, dynamic=False)
 
 
-def cases(kernel: str, tokens: int, hidden: int, use_compile: bool):
+def cases(kernel: str, tokens: int, hidden: int, use_compile: bool, vllm_version: str | None):
     """Yields (impl_name, fn, bytes_moved) for one kernel and shape."""
     dev = "cuda"
     fp8 = chk.fp8_dtype()
@@ -142,6 +144,9 @@ def cases(kernel: str, tokens: int, hidden: int, use_compile: bool):
         nbytes = 4 * tokens * KV_HEADS * HEAD_SIZE * BF16 + tokens * 8
         yield "mine", lambda: chk.kv_cache_write(key, value, kc, vc, slots), nbytes
         yield "torch", lambda: ref.kv_cache_write(key, value, kc, vc, slots), nbytes
+        if vllm_version:
+            unused_scale = torch.ones(1, device=dev, dtype=torch.float32)
+            yield f"vllm {vllm_version}", lambda: vllm_baseline.kv_cache_write(key, value, kc, vc, slots, unused_scale), nbytes
 
     elif kernel == "fused_add_rmsnorm_quant":
         x = torch.randn(tokens, hidden, device=dev, dtype=torch.bfloat16)
@@ -157,6 +162,8 @@ def cases(kernel: str, tokens: int, hidden: int, use_compile: bool):
         if maybe_compile:
             f = maybe_compile(ref.unfused_chain)
             yield "torch.compile", lambda: f(x, r, w, s, EPS, fp8), nbytes
+        if vllm_version:
+            yield f"vllm {vllm_version}", lambda: vllm_baseline.fused_add_rmsnorm_quant(x, r, w, s, EPS, fp8), nbytes
 
 
 KERNELS = ["residual_add", "rmsnorm", "fp8_quant", "kv_cache_write", "fused_add_rmsnorm_quant"]
@@ -171,9 +178,11 @@ def main():
     p.add_argument("--warmup", type=int, default=10)
     p.add_argument("--iters", type=int, default=100)
     p.add_argument("--compile", action="store_true", help="also time torch.compile baselines")
+    p.add_argument("--vllm", action="store_true", help="also time vLLM's kernels (fused and KV cache write)")
     p.add_argument("--peak-gbps", type=float, default=None)
     p.add_argument("--flush-mib", type=int, default=512, help="cache-clearing buffer size")
     args = p.parse_args()
+    vllm_version = vllm_baseline.load() if args.vllm else None
 
     gpu = torch.cuda.get_device_name(0)
     peak = gpu_peak_gbps(gpu, args.peak_gbps)
@@ -202,7 +211,7 @@ def main():
             hidden_list = [0] if kernel == "kv_cache_write" else args.hidden
             for hidden in hidden_list:
                 for tokens in args.tokens:
-                    for impl, fn, nbytes in cases(kernel, tokens, hidden, args.compile):
+                    for impl, fn, nbytes in cases(kernel, tokens, hidden, args.compile, vllm_version):
                         try:
                             us = time_us(fn, args.warmup, args.iters, flush)
                         except RuntimeError as e:

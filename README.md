@@ -37,6 +37,10 @@ export TORCH_CUDA_ARCH_LIST="9.0"        # H100; use 8.9 for RTX 4090
 pip install -e . --no-build-isolation
 pytest tests -q
 python bench/bench.py --kernel all --label baseline
+
+# Optional: compare with vLLM's production kernels
+pip install --no-deps vllm==0.36.0
+python bench/bench.py --kernel all --label vllm --vllm
 ```
 
 ## Results
