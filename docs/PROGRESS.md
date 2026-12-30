@@ -354,3 +354,18 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Write the HIP version of `residual_add`.
 2. Write the other four HIP kernels, then rent an MI300X to test them.
+
+## 2026-12-30: First HIP kernel written
+
+**Done**
+
+* Wrote the HIP version of `residual_add`, with the same algorithm as CUDA v1 and 256 threads per block (4 wavefronts of 64).
+
+**Results**
+
+* None yet. Reviewed by reading only. Not compiled or run on an AMD GPU.
+
+**Next steps (in order)**
+
+1. Write the HIP version of `rmsnorm`, with the shuffle changed for 64-thread wavefronts.
+2. Write the other three HIP kernels, then rent an MI300X to test them all.
