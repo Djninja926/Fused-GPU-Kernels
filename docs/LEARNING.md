@@ -324,5 +324,7 @@ Median of three runs. My kernels differed by at most 4.3% between runs. At 16384
 - Fused v1 is now 1.01x to 1.10x faster than vLLM at every size except 1 token of 8192 numbers, where it is about 1% slower. Against `torch.compile` it is 1.04x to 1.23x faster from 2048 tokens up.
 - `rmsnorm` v1 is 1.09x to 1.38x faster than v0. From 2048 tokens up it is within 5% of `torch.compile`, usually slightly behind it.
 - `residual_add` v1 is a failed experiment: from 512 tokens up it takes 8 to 49% longer than v0. Doing twice the work per thread is not enough by itself.
-- Likely reason, not tested yet: v1 loads a group, adds, stores it, and only then loads the next group, so each thread waits for memory twice in a row. PyTorch also gives each thread 16 numbers on this chip, but it loads all of them first, then adds, then stores.
+- Two likely reasons, not tested yet. PyTorch also gives each thread 16 numbers on this chip, but it does two things differently:
+  - Order: v1 loads a group, adds, stores it, and only then loads the next group, so each thread waits for memory twice in a row. PyTorch loads everything first, then adds, then stores.
+  - Layout: v1 gives each thread two neighbouring groups (2i and 2i + 1), so one load by a wavefront uses only every other 16 bytes. PyTorch jumps by the block size, so the threads of a wavefront read one solid stretch of memory.
 - The fused kernel is 2.16x faster than my three separate kernels here, but part of that comes from `residual_add` getting slower, so it should not be quoted.

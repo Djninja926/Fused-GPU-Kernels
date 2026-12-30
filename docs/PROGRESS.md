@@ -516,6 +516,6 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 **Next steps (in order)**
 
-1. `residual_add` v2: load both groups first, then add, then store. If it does not beat v0, go back to v0.
+1. `residual_add` v2: jump by the block size instead of taking neighbouring groups, and load both groups first, then add, then store. If it does not beat v0, go back to v0.
 2. `fp8_quant` v1: multiply by 1/scale instead of dividing.
 3. Measure the fused kernel against the best separate kernels, then add the AMD results to the README.

@@ -7,24 +7,43 @@
 //   Loads and stores groups of 8 BF16 numbers (16 bytes), so the number of elements must be a multiple of 8.
 
 __global__ void residual_add_kernel(__hip_bfloat16* out, const __hip_bfloat16* x, const __hip_bfloat16* residual, int num_groups) {
-  int i = blockIdx.x * blockDim.x + threadIdx.x; // thread index: this thread handles groups 2i and 2i + 1
+  // each thread handles two groups, one block size apart, so neighbouring threads read neighbouring groups
+  int first = blockIdx.x * 2 * blockDim.x + threadIdx.x;
+  int second = first + blockDim.x;
   uint4* out_groups = reinterpret_cast<uint4*>(out);
   const uint4* x_groups = reinterpret_cast<const uint4*>(x);
   const uint4* residual_groups = reinterpret_cast<const uint4*>(residual);
-  for (int j = 2 * i; j <= 2 * i + 1 && j < num_groups; j++) { // j is a group index
-    uint4 out_group;
-    uint4 x_group = x_groups[j];
-    uint4 residual_group = residual_groups[j];
 
-    __hip_bfloat16* out_nums = reinterpret_cast<__hip_bfloat16*>(&out_group);
-    __hip_bfloat16* x_nums = reinterpret_cast<__hip_bfloat16*>(&x_group);
-    __hip_bfloat16* residual_nums = reinterpret_cast<__hip_bfloat16*>(&residual_group);
+  if (first < num_groups) {
+    // load both groups before storing anything, so the thread does not wait for memory twice in a row
+    uint4 out_group1;
+    uint4 x_group1 = x_groups[first];
+    uint4 residual_group1 = residual_groups[first];
+
+    uint4 out_group2;
+    uint4 x_group2 = {0, 0, 0, 0};
+    uint4 residual_group2 = {0, 0, 0, 0};
+    if (second < num_groups) { // in the last block, the second group may not exist
+      x_group2 = x_groups[second];
+      residual_group2 = residual_groups[second];
+    }
+
+    __hip_bfloat16* out_nums1 = reinterpret_cast<__hip_bfloat16*>(&out_group1);
+    __hip_bfloat16* x_nums1 = reinterpret_cast<__hip_bfloat16*>(&x_group1);
+    __hip_bfloat16* residual_nums1 = reinterpret_cast<__hip_bfloat16*>(&residual_group1);
+
+    __hip_bfloat16* out_nums2 = reinterpret_cast<__hip_bfloat16*>(&out_group2);
+    __hip_bfloat16* x_nums2 = reinterpret_cast<__hip_bfloat16*>(&x_group2);
+    __hip_bfloat16* residual_nums2 = reinterpret_cast<__hip_bfloat16*>(&residual_group2);
 
     for (int k = 0; k < 8; k++) {
-      float result = __bfloat162float(x_nums[k]) + __bfloat162float(residual_nums[k]); // x_value + residual_value
-      out_nums[k] = __float2bfloat16(result); // repack the result
+      float result1 = __bfloat162float(x_nums1[k]) + __bfloat162float(residual_nums1[k]); // x_value + residual_value
+      float result2 = __bfloat162float(x_nums2[k]) + __bfloat162float(residual_nums2[k]);
+      out_nums1[k] = __float2bfloat16(result1); // repack the result
+      out_nums2[k] = __float2bfloat16(result2);
     }
-    out_groups[j] = out_group;
+    out_groups[first] = out_group1;
+    if (second < num_groups) out_groups[second] = out_group2;
   }
 }
 
