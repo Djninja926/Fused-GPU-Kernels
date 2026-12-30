@@ -9,6 +9,7 @@
 //   Loads 8 BF16 numbers (16 bytes) and stores 8 FP8 numbers (8 bytes) at a time, so the number of elements must be a multiple of 8.
 
 __global__ void fp8_quant_kernel(uint8_t* out, const __hip_bfloat16* x, const float* scale, int num_groups) {
+  float inverse_scale = 1.0f / scale[0];
   int i = blockIdx.x * blockDim.x + threadIdx.x; // group index, one group per thread
   uint2* out_groups = reinterpret_cast<uint2*>(out);
   const uint4* x_groups = reinterpret_cast<const uint4*>(x);
@@ -21,7 +22,7 @@ __global__ void fp8_quant_kernel(uint8_t* out, const __hip_bfloat16* x, const fl
     __hip_bfloat16* x_nums = reinterpret_cast<__hip_bfloat16*>(&x_group);
 
     for (int k = 0; k < 8; k++) {
-      out_nums[k] = __hip_cvt_float_to_fp8(__bfloat162float(x_nums[k]) / scale[0], __HIP_SATFINITE, __HIP_E4M3_FNUZ);
+      out_nums[k] = __hip_cvt_float_to_fp8(__bfloat162float(x_nums[k]) * inverse_scale, __HIP_SATFINITE, __HIP_E4M3_FNUZ);
     }
     out_groups[i] = out_group;
   }
