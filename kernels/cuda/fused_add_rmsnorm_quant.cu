@@ -26,7 +26,7 @@ __global__ void fused_add_rmsnorm_quant_kernel(uint8_t* out, const __nv_bfloat16
   uint4* residual_groups = reinterpret_cast<uint4*>(residual);
   const uint4* weight_groups = reinterpret_cast<const uint4*>(weight);
 
-  // loop 1: add x to the residual, save it, and add up its squares
+  // add x to the residual, save it, and add up its squares
   float partial = 0;
   for (int j = threadIdx.x; j < num_groups; j += blockDim.x) { // j is a group index: start at the thread index, jump by the block size
     uint4 x_group = x_groups[row_start + j];
@@ -61,7 +61,7 @@ __global__ void fused_add_rmsnorm_quant_kernel(uint8_t* out, const __nv_bfloat16
   }
   __syncthreads(); // wait till rms is fully calculated
 
-  // loop 2: normalize the new residual and convert it to FP8
+  // normalize the new residual and convert it to FP8
   for (int j = threadIdx.x; j < num_groups; j += blockDim.x) { // j is a group index: start at the thread index, jump by the block size
     uint2 out_group;
     uint4 residual_group = residual_groups[row_start + j];
