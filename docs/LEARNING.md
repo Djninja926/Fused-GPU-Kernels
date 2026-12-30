@@ -203,3 +203,37 @@ Format:
 - Up to 128 tokens `torch.compile` is ahead by 1 to 2 us. The timer moves in steps of about 1 us, so most of these gaps are a single step.
 - At 16384 tokens x 8192, the fused kernel is 1.88x faster than my three separate kernels and 10.5x faster than PyTorch eager. The eager speedup depends on the shape (2.7x to 10.5x).
 - Measured once.
+
+## fused_add_rmsnorm_quant v1 and kv_cache_write v1 against vLLM 0.36.0, 2026-12-30, NVIDIA L4
+- Change: none to my kernels. All 19 tests that compare vLLM's results with mine passed.
+- Fused kernel (us):
+
+| Tokens | Hidden 8192, mine | vLLM | Hidden 4096, mine | vLLM |
+| --- | --- | --- | --- | --- |
+| 1 | 8.19 | 8.19 | 7.17 | 7.17 |
+| 16 | 10.24 | 10.24 | 9.22 | 9.15 |
+| 128 | 37.89 | 40.96 | 21.50 | 23.55 |
+| 512 | 141.31 | 146.43 | 78.85 | 73.73 |
+| 2048 | 514.05 | 517.12 | 266.24 | 268.29 |
+| 4096 | 1016.83 | 1015.81 | 514.05 | 513.02 |
+| 8192 | 2014.21 | 2011.14 | 1032.19 | 1016.83 |
+| 16384 | 3948.54 | 3987.46 | 2053.12 | 2014.21 |
+
+- KV cache write (us):
+
+| Tokens | Mine | vLLM |
+| --- | --- | --- |
+| 1 | 6.14 | 7.17 |
+| 16 | 7.17 | 7.17 |
+| 128 | 9.22 | 10.24 |
+| 512 | 23.55 | 26.62 |
+| 2048 | 93.18 | 94.21 |
+| 4096 | 176.13 | 178.18 |
+| 8192 | 329.73 | 329.73 |
+| 16384 | 618.50 | 610.30 |
+
+- Fused: a tie at most sizes. Mine is 4 to 9% faster at 128 tokens (both row lengths) and at 512 tokens x 8192. It is 7% slower at 512 tokens x 4096, and up to 2% slower elsewhere.
+- KV cache write: 12% faster at 512 tokens, within about 1% from 2048 tokens up. The gaps at 1 and 128 tokens are a single timer step (about 1 us).
+- The slow spot: vLLM uses 256 threads per block from 256 tokens up. At 512 tokens x 4096 it takes 73.73 us, the same as my v0 with 256 threads. So the block size very likely explains it.
+- With 8192 numbers per token, 1024 threads (v1) was at least as fast as 256 (v0) at every size.
+- Measured once.

@@ -288,3 +288,21 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. Run the tests and the comparison on Colab.
 2. Rent an H100 for the final NVIDIA numbers.
 3. Write the HIP version of `residual_add`.
+
+## 2026-12-30: Comparison with vLLM
+
+**Done**
+
+* Compared my fused kernel and KV cache write with vLLM 0.36.0 on Colab. 87 tests passed, 1 skipped.
+
+**Results** (NVIDIA L4)
+
+* Fused kernel: from 9% faster to 7% slower than vLLM, and within 2% from 2048 tokens up.
+* KV cache write: 12% faster at 512 tokens, within about 1% from 2048 tokens up.
+* The worst case (512 tokens x 4096) comes very likely from using 1024 threads per block for a row of only 512 groups.
+
+**Next steps (in order)**
+
+1. Fused kernel v2: choose the block size at launch.
+2. Rent an H100 for the final NVIDIA numbers.
+3. Write the HIP version of `residual_add`.
