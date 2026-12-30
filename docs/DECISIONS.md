@@ -71,3 +71,11 @@ Newest at the bottom. Each entry: the decision, why, and what else was considere
 **Why.** Every comparison (PyTorch, `torch.compile`, vLLM) ran on the same GPU, so it is fair on the L4 too. The first rented H100 host blocked `ncu`, and time is better spent on the HIP port.
 
 **Cost.** No claims about HBM or data center GPUs. The best block sizes may differ on an H100. If I run one later, a host that blocks `ncu` is still fine for timing.
+
+## 2026-12-30: The H100 results are the main NVIDIA results
+
+**What.** Lead with the H100 numbers in the README and on the resume, and keep the L4 numbers as the development results. This replaces the decision above.
+
+**Why.** The H100 run is finished, and its higher bandwidth shows differences between versions that the L4 hides. All comparisons (PyTorch, `torch.compile`, vLLM) ran on the same H100.
+
+**Cost.** The host blocked `ncu`, so there are no memory traffic numbers for the H100. The 1.81x traffic reduction was measured on the L4 and must be labeled that way.

@@ -429,3 +429,27 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Compile the HIP kernels, and fix any build errors.
 2. Rent an MI300X to test and benchmark all five.
+
+## 2026-12-30: H100 results
+
+**Done**
+
+* Tested and benchmarked all five CUDA kernels on a rented H100 SXM: v0, v1 and the latest versions, three fused block sizes, `torch.compile` and vLLM 0.36.0.
+* Moved the README to the H100 results and kept the L4 results as a second section.
+
+**Results**
+
+* 87 tests passed, 1 skipped.
+* Fused kernel at 16384 tokens and 8192 numbers per token: 315.0 us, 89.0% of peak. That is 1.96x faster than the three separate kernels, 11.9x faster than PyTorch eager, 1.03x faster than vLLM and 1.02x faster than `torch.compile`.
+* `torch.compile` is faster than the fused kernel up to 2048 tokens, and faster than `rmsnorm` at every size.
+
+**Problems**
+
+* The host blocked `ncu`, so there are no H100 memory traffic numbers.
+* `rmsnorm` with rows of 8192 numbers reaches only 70.0% of peak. Cause not known.
+* The HIP kernels still have not compiled. The Colab build stopped at a missing ROCm header package (`thrust/complex.h`), before reaching the kernel code.
+
+**Next steps (in order)**
+
+1. Compile and test the HIP kernels, on an MI300X or on Colab (compile only).
+2. Benchmark all five on the MI300X.

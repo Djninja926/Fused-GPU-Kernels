@@ -1,0 +1,1209 @@
+timestamp,commit,label,gpu,backend,torch,kernel,impl,tokens,hidden,time_us,gbps,pct_peak
+2026-12-30T21:57:22,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,1,4096,4.32,5.7,0.2
+2026-12-30T21:57:22,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,1,4096,4.288,5.7,0.2
+2026-12-30T21:57:28,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,1,4096,4.256,5.8,0.2
+2026-12-30T21:57:28,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16,4096,4.512,87.1,2.6
+2026-12-30T21:57:28,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16,4096,4.512,87.1,2.6
+2026-12-30T21:57:28,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,16,4096,4.512,87.1,2.6
+2026-12-30T21:57:28,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,128,4096,5.664,555.4,16.6
+2026-12-30T21:57:28,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,128,4096,5.696,552.3,16.5
+2026-12-30T21:57:28,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,128,4096,5.664,555.4,16.6
+2026-12-30T21:57:28,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,512,4096,9.024,1394.4,41.6
+2026-12-30T21:57:28,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,512,4096,9.056,1389.5,41.5
+2026-12-30T21:57:29,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,512,4096,8.992,1399.3,41.8
+2026-12-30T21:57:29,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,2048,4096,22.464,2240.5,66.9
+2026-12-30T21:57:29,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,2048,4096,22.624,2224.7,66.4
+2026-12-30T21:57:29,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,2048,4096,22.368,2250.2,67.2
+2026-12-30T21:57:29,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,4096,4096,38.688,2601.9,77.7
+2026-12-30T21:57:29,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,4096,4096,38.816,2593.3,77.4
+2026-12-30T21:57:29,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,4096,4096,38.592,2608.4,77.9
+2026-12-30T21:57:29,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,8192,4096,71.904,2799.9,83.6
+2026-12-30T21:57:29,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,8192,4096,71.872,2801.2,83.6
+2026-12-30T21:57:30,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,8192,4096,71.808,2803.7,83.7
+2026-12-30T21:57:30,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16384,4096,135.744,2966.3,88.5
+2026-12-30T21:57:30,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16384,4096,135.488,2971.9,88.7
+2026-12-30T21:57:30,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,16384,4096,135.52,2971.2,88.7
+2026-12-30T21:57:30,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,1,8192,4.352,11.3,0.3
+2026-12-30T21:57:30,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,1,8192,4.352,11.3,0.3
+2026-12-30T21:57:30,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,1,8192,4.288,11.5,0.3
+2026-12-30T21:57:30,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16,8192,4.608,170.7,5.1
+2026-12-30T21:57:30,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16,8192,4.608,170.7,5.1
+2026-12-30T21:57:30,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,16,8192,4.608,170.7,5.1
+2026-12-30T21:57:30,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,128,8192,7.008,897.8,26.8
+2026-12-30T21:57:30,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,128,8192,7.04,893.7,26.7
+2026-12-30T21:57:31,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,128,8192,6.976,901.9,26.9
+2026-12-30T21:57:31,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,512,8192,13.568,1854.8,55.4
+2026-12-30T21:57:31,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,512,8192,13.664,1841.8,55.0
+2026-12-30T21:57:31,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,512,8192,13.536,1859.2,55.5
+2026-12-30T21:57:31,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,2048,8192,38.656,2604.1,77.7
+2026-12-30T21:57:31,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,2048,8192,38.784,2595.5,77.5
+2026-12-30T21:57:31,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,2048,8192,38.56,2610.6,77.9
+2026-12-30T21:57:31,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,4096,8192,71.872,2801.2,83.6
+2026-12-30T21:57:31,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,4096,8192,71.968,2797.4,83.5
+2026-12-30T21:57:31,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,4096,8192,71.84,2802.4,83.7
+2026-12-30T21:57:31,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,8192,8192,135.968,2961.4,88.4
+2026-12-30T21:57:31,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,8192,8192,135.36,2974.7,88.8
+2026-12-30T21:57:32,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,8192,8192,135.552,2970.5,88.7
+2026-12-30T21:57:32,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16384,8192,265.248,3036.1,90.6
+2026-12-30T21:57:32,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16384,8192,264.832,3040.8,90.8
+2026-12-30T21:57:32,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,16384,8192,265.344,3035.0,90.6
+2026-12-30T21:57:32,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,1,4096,6.592,3.7,0.1
+2026-12-30T21:57:32,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,1,4096,27.936,0.9,0.0
+2026-12-30T21:57:33,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,1,4096,4.704,5.2,0.2
+2026-12-30T21:57:33,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16,4096,6.432,42.0,1.3
+2026-12-30T21:57:33,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16,4096,35.456,7.6,0.2
+2026-12-30T21:57:33,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,16,4096,4.672,57.9,1.7
+2026-12-30T21:57:33,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,128,4096,6.752,311.8,9.3
+2026-12-30T21:57:33,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,128,4096,39.968,52.7,1.6
+2026-12-30T21:57:33,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,128,4096,5.184,406.1,12.1
+2026-12-30T21:57:33,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,512,4096,8.448,993.9,29.7
+2026-12-30T21:57:34,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,512,4096,56.288,149.2,4.5
+2026-12-30T21:57:34,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,512,4096,6.048,1388.4,41.4
+2026-12-30T21:57:34,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,2048,4096,18.208,1843.3,55.0
+2026-12-30T21:57:34,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,2048,4096,162.048,207.1,6.2
+2026-12-30T21:57:34,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,2048,4096,16.512,2032.6,60.7
+2026-12-30T21:57:34,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,4096,4096,30.208,2221.8,66.3
+2026-12-30T21:57:34,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,4096,4096,294.4,228.0,6.8
+2026-12-30T21:57:35,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,4096,4096,27.552,2436.0,72.7
+2026-12-30T21:57:35,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,8192,4096,52.96,2534.5,75.7
+2026-12-30T21:57:35,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,8192,4096,550.016,244.0,7.3
+2026-12-30T21:57:35,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,8192,4096,49.856,2692.3,80.4
+2026-12-30T21:57:35,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16384,4096,97.632,2749.5,82.1
+2026-12-30T21:57:36,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16384,4096,1067.2,251.5,7.5
+2026-12-30T21:57:36,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,16384,4096,94.112,2852.4,85.1
+2026-12-30T21:57:36,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,1,8192,8.768,5.6,0.2
+2026-12-30T21:57:36,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,1,8192,28.864,1.7,0.1
+2026-12-30T21:57:36,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,1,8192,4.96,9.9,0.3
+2026-12-30T21:57:36,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16,8192,8.672,62.3,1.9
+2026-12-30T21:57:36,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16,8192,30.176,17.9,0.5
+2026-12-30T21:57:37,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,16,8192,5.024,107.6,3.2
+2026-12-30T21:57:37,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,128,8192,9.184,458.5,13.7
+2026-12-30T21:57:37,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,128,8192,39.872,105.6,3.2
+2026-12-30T21:57:37,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,128,8192,5.728,735.1,21.9
+2026-12-30T21:57:37,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,512,8192,11.712,1433.9,42.8
+2026-12-30T21:57:37,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,512,8192,76.448,219.7,6.6
+2026-12-30T21:57:38,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,512,8192,8.256,2034.1,60.7
+2026-12-30T21:57:38,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,2048,8192,31.072,2160.3,64.5
+2026-12-30T21:57:38,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,2048,8192,295.296,227.3,6.8
+2026-12-30T21:57:38,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,2048,8192,27.328,2456.3,73.3
+2026-12-30T21:57:38,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,4096,8192,59.616,2251.6,67.2
+2026-12-30T21:57:38,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,4096,8192,552.608,242.9,7.3
+2026-12-30T21:57:39,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,4096,8192,49.6,2706.3,80.8
+2026-12-30T21:57:39,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,8192,8192,122.24,2196.1,65.6
+2026-12-30T21:57:39,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,8192,8192,1064.096,252.3,7.5
+2026-12-30T21:57:39,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,8192,8192,93.472,2872.0,85.7
+2026-12-30T21:57:39,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16384,8192,229.024,2344.2,70.0
+2026-12-30T21:57:39,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16384,8192,2087.456,257.2,7.7
+2026-12-30T21:57:40,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,16384,8192,180.8,2969.5,88.6
+2026-12-30T21:57:40,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,1,4096,4.704,2.6,0.1
+2026-12-30T21:57:40,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,1,4096,14.144,0.9,0.0
+2026-12-30T21:57:40,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,1,4096,4.48,2.7,0.1
+2026-12-30T21:57:40,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16,4096,4.672,42.1,1.3
+2026-12-30T21:57:40,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16,4096,14.784,13.3,0.4
+2026-12-30T21:57:40,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,16,4096,4.384,44.8,1.3
+2026-12-30T21:57:40,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,128,4096,5.664,277.7,8.3
+2026-12-30T21:57:40,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,128,4096,17.28,91.0,2.7
+2026-12-30T21:57:41,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,128,4096,5.344,294.3,8.8
+2026-12-30T21:57:41,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,512,4096,7.2,873.8,26.1
+2026-12-30T21:57:41,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,512,4096,28.896,217.7,6.5
+2026-12-30T21:57:41,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,512,4096,7.04,893.7,26.7
+2026-12-30T21:57:41,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,2048,4096,14.08,1787.3,53.4
+2026-12-30T21:57:41,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,2048,4096,100.128,251.3,7.5
+2026-12-30T21:57:41,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,2048,4096,13.856,1816.2,54.2
+2026-12-30T21:57:41,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,4096,4096,22.72,2215.3,66.1
+2026-12-30T21:57:41,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,4096,4096,193.28,260.4,7.8
+2026-12-30T21:57:41,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,4096,4096,22.336,2253.4,67.3
+2026-12-30T21:57:41,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,8192,4096,40.512,2484.8,74.2
+2026-12-30T21:57:41,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,8192,4096,369.312,272.6,8.1
+2026-12-30T21:57:42,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,8192,4096,39.2,2567.9,76.7
+2026-12-30T21:57:42,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16384,4096,73.344,2745.0,81.9
+2026-12-30T21:57:42,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16384,4096,719.68,279.7,8.4
+2026-12-30T21:57:42,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,16384,4096,71.328,2822.5,84.3
+2026-12-30T21:57:42,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,1,8192,4.864,5.1,0.2
+2026-12-30T21:57:42,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,1,8192,14.24,1.7,0.1
+2026-12-30T21:57:42,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,1,8192,4.608,5.3,0.2
+2026-12-30T21:57:42,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16,8192,4.768,82.5,2.5
+2026-12-30T21:57:42,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16,8192,14.976,26.3,0.8
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,16,8192,4.544,86.5,2.6
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,128,8192,6.208,506.7,15.1
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,128,8192,21.088,149.2,4.5
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,128,8192,5.952,528.5,15.8
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,512,8192,9.312,1351.3,40.3
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,512,8192,46.624,269.9,8.1
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,512,8192,10.912,1153.1,34.4
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,2048,8192,23.232,2166.5,64.7
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,2048,8192,193.248,260.5,7.8
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,2048,8192,23.008,2187.6,65.3
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,4096,8192,39.872,2524.7,75.4
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,4096,8192,369.472,272.5,8.1
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,4096,8192,38.752,2597.6,77.5
+2026-12-30T21:57:43,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,8192,8192,73.664,2733.0,81.6
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,8192,8192,719.712,279.7,8.4
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,8192,8192,71.68,2808.7,83.8
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16384,8192,138.176,2914.1,87.0
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16384,8192,1418.4,283.9,8.5
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,16384,8192,135.808,2964.9,88.5
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,1,0,5.344,1.5,0.0
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,1,0,206.816,0.0,0.0
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,1,0,5.696,1.4,0.0
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,16,0,5.6,23.4,0.7
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,16,0,202.944,0.6,0.0
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,16,0,5.856,22.4,0.7
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,128,0,5.952,176.3,5.3
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,128,0,198.816,5.3,0.2
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,128,0,6.144,170.8,5.1
+2026-12-30T21:57:44,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,512,0,6.624,633.8,18.9
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,512,0,193.184,21.7,0.6
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,512,0,8.96,468.6,14.0
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,2048,0,11.584,1449.7,43.3
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,2048,0,204.896,82.0,2.4
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,2048,0,22.56,744.4,22.2
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,4096,0,17.76,1891.2,56.5
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,4096,0,219.84,152.8,4.6
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,4096,0,40.064,838.3,25.0
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,8192,0,29.408,2284.2,68.2
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,8192,0,281.728,238.4,7.1
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,8192,0,73.984,908.0,27.1
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,16384,0,52.064,2580.5,77.0
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,16384,0,411.968,326.1,9.7
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,16384,0,140.512,956.1,28.5
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,4096,6.24,5.9,0.2
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,4096,11.872,3.1,0.1
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,4096,39.84,0.9,0.0
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,1,4096,5.376,6.9,0.2
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,1,4096,6.304,5.8,0.2
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,4096,5.984,78.0,2.3
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,4096,10.88,42.9,1.3
+2026-12-30T21:57:45,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,4096,48.928,9.5,0.3
+2026-12-30T21:57:46,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16,4096,5.024,92.9,2.8
+2026-12-30T21:57:46,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,16,4096,6.08,76.8,2.3
+2026-12-30T21:57:46,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,4096,7.264,506.4,15.1
+2026-12-30T21:57:46,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,4096,13.408,274.3,8.2
+2026-12-30T21:57:46,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,4096,57.984,63.4,1.9
+2026-12-30T21:57:46,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,128,4096,6.528,563.5,16.8
+2026-12-30T21:57:46,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,128,4096,7.36,499.8,14.9
+2026-12-30T21:57:46,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,4096,10.976,1338.2,39.9
+2026-12-30T21:57:46,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,4096,19.296,761.2,22.7
+2026-12-30T21:57:47,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,4096,87.008,168.8,5.0
+2026-12-30T21:57:47,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,512,4096,9.664,1519.9,45.4
+2026-12-30T21:57:47,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,512,4096,11.584,1268.0,37.9
+2026-12-30T21:57:47,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,4096,27.52,2134.0,63.7
+2026-12-30T21:57:47,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,4096,43.04,1364.5,40.7
+2026-12-30T21:57:47,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,4096,275.744,213.0,6.4
+2026-12-30T21:57:47,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,2048,4096,25.504,2302.7,68.7
+2026-12-30T21:57:47,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,2048,4096,28.576,2055.2,61.3
+2026-12-30T21:57:48,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,4096,46.112,2547.0,76.0
+2026-12-30T21:57:48,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,4096,85.408,1375.1,41.0
+2026-12-30T21:57:48,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,4096,524.096,224.1,6.7
+2026-12-30T21:57:48,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,4096,4096,44.8,2621.6,78.3
+2026-12-30T21:57:48,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,4096,4096,47.904,2451.8,73.2
+2026-12-30T21:57:48,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,4096,84.896,2766.8,82.6
+2026-12-30T21:57:48,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,4096,159.552,1472.2,43.9
+2026-12-30T21:57:48,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,4096,989.504,237.4,7.1
+2026-12-30T21:57:49,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,8192,4096,84.544,2778.3,82.9
+2026-12-30T21:57:49,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,8192,4096,87.744,2677.0,79.9
+2026-12-30T21:57:49,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,4096,160.672,2923.8,87.3
+2026-12-30T21:57:49,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,4096,302.304,1554.0,46.4
+2026-12-30T21:57:49,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,4096,1920.096,244.7,7.3
+2026-12-30T21:57:50,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16384,4096,161.888,2901.8,86.6
+2026-12-30T21:57:50,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,16384,4096,165.632,2836.2,84.7
+2026-12-30T21:57:50,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,8192,6.848,10.8,0.3
+2026-12-30T21:57:50,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,8192,13.696,5.4,0.2
+2026-12-30T21:57:50,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,8192,41.408,1.8,0.1
+2026-12-30T21:57:50,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,1,8192,5.952,12.4,0.4
+2026-12-30T21:57:50,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,1,8192,7.008,10.5,0.3
+2026-12-30T21:57:50,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,8192,6.72,139.0,4.1
+2026-12-30T21:57:50,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,8192,12.704,73.5,2.2
+2026-12-30T21:57:50,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,8192,43.776,21.3,0.6
+2026-12-30T21:57:51,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16,8192,5.824,160.4,4.8
+2026-12-30T21:57:51,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,16,8192,6.912,135.1,4.0
+2026-12-30T21:57:51,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,8192,9.12,806.6,24.1
+2026-12-30T21:57:51,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,8192,16.704,440.4,13.1
+2026-12-30T21:57:51,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,8192,62.208,118.3,3.5
+2026-12-30T21:57:51,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,128,8192,8.096,908.6,27.1
+2026-12-30T21:57:51,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,128,8192,9.472,776.6,23.2
+2026-12-30T21:57:51,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,8192,17.664,1663.1,49.6
+2026-12-30T21:57:51,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,8192,27.232,1078.7,32.2
+2026-12-30T21:57:51,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,8192,125.376,234.3,7.0
+2026-12-30T21:57:52,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,512,8192,14.912,1970.0,58.8
+2026-12-30T21:57:52,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,512,8192,18.176,1616.2,48.2
+2026-12-30T21:57:52,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,8192,47.904,2451.9,73.2
+2026-12-30T21:57:52,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,8192,86.496,1357.9,40.5
+2026-12-30T21:57:52,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,8192,525.152,223.7,6.7
+2026-12-30T21:57:53,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,2048,8192,45.952,2556.1,76.3
+2026-12-30T21:57:53,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,2048,8192,52.608,2232.7,66.6
+2026-12-30T21:57:53,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,8192,86.176,2725.8,81.4
+2026-12-30T21:57:53,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,8192,163.616,1435.7,42.9
+2026-12-30T21:57:53,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,8192,991.904,236.8,7.1
+2026-12-30T21:57:53,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,4096,8192,85.728,2740.0,81.8
+2026-12-30T21:57:53,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,4096,8192,90.944,2582.9,77.1
+2026-12-30T21:57:53,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,8192,162.752,2886.5,86.2
+2026-12-30T21:57:53,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,8192,321.728,1460.2,43.6
+2026-12-30T21:57:54,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,8192,1917.408,245.0,7.3
+2026-12-30T21:57:54,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,8192,8192,165.184,2844.0,84.9
+2026-12-30T21:57:54,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,8192,8192,170.08,2762.1,82.5
+2026-12-30T21:57:54,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,8192,314.976,2982.9,89.0
+2026-12-30T21:57:54,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,8192,619.2,1517.3,45.3
+2026-12-30T21:57:55,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,8192,3768.48,249.3,7.4
+2026-12-30T21:57:55,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16384,8192,321.888,2918.8,87.1
+2026-12-30T21:57:55,fe8c9ee,h100-final-run1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,16384,8192,326.72,2875.7,85.8
+2026-12-30T21:57:58,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,1,4096,4.288,5.7,0.2
+2026-12-30T21:57:58,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,1,4096,4.256,5.8,0.2
+2026-12-30T21:58:00,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,1,4096,4.224,5.8,0.2
+2026-12-30T21:58:00,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16,4096,4.512,87.1,2.6
+2026-12-30T21:58:00,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16,4096,4.512,87.1,2.6
+2026-12-30T21:58:00,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,16,4096,4.48,87.8,2.6
+2026-12-30T21:58:00,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,128,4096,5.632,558.5,16.7
+2026-12-30T21:58:00,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,128,4096,5.728,549.2,16.4
+2026-12-30T21:58:00,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,128,4096,5.6,561.7,16.8
+2026-12-30T21:58:00,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,512,4096,8.96,1404.3,41.9
+2026-12-30T21:58:00,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,512,4096,9.056,1389.5,41.5
+2026-12-30T21:58:00,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,512,4096,8.896,1414.4,42.2
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,2048,4096,22.304,2256.6,67.4
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,2048,4096,22.368,2250.2,67.2
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,2048,4096,22.24,2263.1,67.6
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,4096,4096,38.656,2604.1,77.7
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,4096,4096,38.656,2604.1,77.7
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,4096,4096,38.624,2606.2,77.8
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,8192,4096,71.744,2806.2,83.8
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,8192,4096,71.904,2799.9,83.6
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,8192,4096,71.68,2808.7,83.8
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16384,4096,135.936,2962.1,88.4
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16384,4096,135.52,2971.2,88.7
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,16384,4096,135.488,2971.9,88.7
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,1,8192,4.288,11.5,0.3
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,1,8192,4.288,11.5,0.3
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,1,8192,4.256,11.5,0.3
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16,8192,4.608,170.7,5.1
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16,8192,4.672,168.3,5.0
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,16,8192,4.576,171.9,5.1
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,128,8192,6.784,927.4,27.7
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,128,8192,6.88,914.5,27.3
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,128,8192,6.816,923.0,27.6
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,512,8192,14.016,1795.5,53.6
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,512,8192,13.952,1803.7,53.8
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,512,8192,13.92,1807.9,54.0
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,2048,8192,38.688,2601.9,77.7
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,2048,8192,38.688,2601.9,77.7
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,2048,8192,38.656,2604.1,77.7
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,4096,8192,71.84,2802.4,83.7
+2026-12-30T21:58:01,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,4096,8192,71.84,2802.4,83.7
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,4096,8192,71.776,2804.9,83.7
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,8192,8192,135.68,2967.7,88.6
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,8192,8192,135.936,2962.1,88.4
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,8192,8192,135.616,2969.1,88.6
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16384,8192,265.28,3035.7,90.6
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16384,8192,264.8,3041.2,90.8
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,16384,8192,265.248,3036.1,90.6
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,1,4096,6.496,3.8,0.1
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,1,4096,28.064,0.9,0.0
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,1,4096,4.704,5.2,0.2
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16,4096,6.496,41.6,1.2
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16,4096,35.52,7.6,0.2
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,16,4096,4.672,57.9,1.7
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,128,4096,6.752,311.8,9.3
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,128,4096,40.096,52.5,1.6
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,128,4096,5.184,406.1,12.1
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,512,4096,8.576,979.1,29.2
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,512,4096,56.608,148.3,4.4
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,512,4096,6.144,1366.7,40.8
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,2048,4096,18.4,1824.1,54.4
+2026-12-30T21:58:02,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,2048,4096,162.368,206.7,6.2
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,2048,4096,16.32,2056.5,61.4
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,4096,4096,30.24,2219.5,66.3
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,4096,4096,294.784,227.7,6.8
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,4096,4096,27.552,2436.0,72.7
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,8192,4096,52.8,2542.2,75.9
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,8192,4096,550.208,244.0,7.3
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,8192,4096,49.888,2690.5,80.3
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16384,4096,97.664,2748.6,82.0
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16384,4096,1067.168,251.5,7.5
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,16384,4096,94.176,2850.4,85.1
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,1,8192,8.768,5.6,0.2
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,1,8192,28.896,1.7,0.1
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,1,8192,4.896,10.0,0.3
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16,8192,8.64,62.6,1.9
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16,8192,30.336,17.8,0.5
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,16,8192,4.992,108.3,3.2
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,128,8192,9.216,456.9,13.6
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,128,8192,40.064,105.1,3.1
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,128,8192,5.632,747.6,22.3
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,512,8192,11.744,1430.0,42.7
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,512,8192,77.152,217.7,6.5
+2026-12-30T21:58:03,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,512,8192,8.256,2034.1,60.7
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,2048,8192,30.944,2169.2,64.8
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,2048,8192,295.264,227.3,6.8
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,2048,8192,27.232,2464.9,73.6
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,4096,8192,55.968,2398.4,71.6
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,4096,8192,552.576,242.9,7.3
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,4096,8192,49.248,2725.7,81.4
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,8192,8192,121.248,2214.1,66.1
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,8192,8192,1064.192,252.3,7.5
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,8192,8192,93.504,2871.0,85.7
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16384,8192,229.248,2341.9,69.9
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16384,8192,2087.744,257.2,7.7
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,16384,8192,180.64,2972.1,88.7
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,1,4096,4.832,2.5,0.1
+2026-12-30T21:58:04,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,1,4096,14.144,0.9,0.0
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,1,4096,4.512,2.7,0.1
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16,4096,4.672,42.1,1.3
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16,4096,14.816,13.3,0.4
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,16,4096,4.48,43.9,1.3
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,128,4096,5.472,287.4,8.6
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,128,4096,17.856,88.1,2.6
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,128,4096,5.312,296.1,8.8
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,512,4096,6.976,901.9,26.9
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,512,4096,29.184,215.6,6.4
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,512,4096,6.88,914.5,27.3
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,2048,4096,14.624,1720.9,51.4
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,2048,4096,100.256,251.0,7.5
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,2048,4096,14.496,1736.1,51.8
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,4096,4096,22.464,2240.5,66.9
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,4096,4096,192.992,260.8,7.8
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,4096,4096,22.08,2279.5,68.0
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,8192,4096,40.448,2488.7,74.3
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,8192,4096,369.344,272.5,8.1
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,8192,4096,39.04,2578.5,77.0
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16384,4096,73.44,2741.4,81.8
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16384,4096,719.488,279.8,8.4
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,16384,4096,71.2,2827.6,84.4
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,1,8192,4.864,5.1,0.2
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,1,8192,14.24,1.7,0.1
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,1,8192,4.576,5.4,0.2
+2026-12-30T21:58:05,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16,8192,4.768,82.5,2.5
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16,8192,15.04,26.1,0.8
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,16,8192,4.48,87.8,2.6
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,128,8192,6.496,484.3,14.5
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,128,8192,21.056,149.4,4.5
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,128,8192,6.272,501.6,15.0
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,512,8192,9.376,1342.0,40.1
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,512,8192,47.072,267.3,8.0
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,512,8192,10.912,1153.1,34.4
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,2048,8192,23.232,2166.5,64.7
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,2048,8192,193.024,260.8,7.8
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,2048,8192,22.72,2215.3,66.1
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,4096,8192,39.744,2532.8,75.6
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,4096,8192,369.536,272.4,8.1
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,4096,8192,38.336,2625.8,78.4
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,8192,8192,73.728,2730.7,81.5
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,8192,8192,719.648,279.8,8.4
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,8192,8192,71.424,2818.8,84.1
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16384,8192,138.24,2912.7,86.9
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16384,8192,1418.336,283.9,8.5
+2026-12-30T21:58:06,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,16384,8192,135.776,2965.6,88.5
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,1,0,5.344,1.5,0.0
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,1,0,200.544,0.0,0.0
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,1,0,5.664,1.4,0.0
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,16,0,5.568,23.6,0.7
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,16,0,191.232,0.7,0.0
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,16,0,5.856,22.4,0.7
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,128,0,5.952,176.3,5.3
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,128,0,196.672,5.3,0.2
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,128,0,6.112,171.7,5.1
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,512,0,6.976,601.8,18.0
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,512,0,190.208,22.1,0.7
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,512,0,9.024,465.2,13.9
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,2048,0,11.52,1457.8,43.5
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,2048,0,196.0,85.7,2.6
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,2048,0,22.304,752.9,22.5
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,4096,0,17.728,1894.6,56.6
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,4096,0,215.328,156.0,4.7
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,4096,0,39.904,841.7,25.1
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,8192,0,29.472,2279.3,68.0
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,8192,0,281.952,238.2,7.1
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,8192,0,73.696,911.5,27.2
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,16384,0,52.128,2577.3,76.9
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,16384,0,410.528,327.3,9.8
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,16384,0,142.4,943.5,28.2
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,4096,6.304,5.8,0.2
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,4096,11.84,3.1,0.1
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,4096,39.904,0.9,0.0
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,1,4096,5.376,6.9,0.2
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,1,4096,6.336,5.8,0.2
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,4096,5.952,78.5,2.3
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,4096,10.88,42.9,1.3
+2026-12-30T21:58:07,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,4096,48.992,9.5,0.3
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16,4096,5.024,92.9,2.8
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,16,4096,6.048,77.2,2.3
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,4096,7.36,499.8,14.9
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,4096,13.504,272.4,8.1
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,4096,57.792,63.6,1.9
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,128,4096,6.56,560.7,16.7
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,128,4096,7.52,489.1,14.6
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,4096,10.912,1346.1,40.2
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,4096,19.232,763.7,22.8
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,4096,87.264,168.3,5.0
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,512,4096,9.632,1524.9,45.5
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,512,4096,11.552,1271.5,38.0
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,4096,27.36,2146.5,64.1
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,4096,42.88,1369.6,40.9
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,4096,275.552,213.1,6.4
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,2048,4096,25.632,2291.2,68.4
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,2048,4096,28.672,2048.3,61.1
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,4096,46.208,2541.7,75.9
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,4096,85.408,1375.1,41.0
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,4096,523.904,224.2,6.7
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,4096,4096,44.512,2638.6,78.8
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,4096,4096,47.808,2456.7,73.3
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,4096,84.736,2772.0,82.7
+2026-12-30T21:58:08,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,4096,159.968,1468.4,43.8
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,4096,989.312,237.4,7.1
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,8192,4096,84.832,2768.9,82.7
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,8192,4096,87.456,2685.8,80.2
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,4096,160.704,2923.2,87.3
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,4096,302.528,1552.8,46.4
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,4096,1920.256,244.6,7.3
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16384,4096,162.016,2899.5,86.6
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,16384,4096,165.472,2839.0,84.7
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,8192,6.848,10.8,0.3
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,8192,13.632,5.4,0.2
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,8192,41.472,1.8,0.1
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,1,8192,5.92,12.5,0.4
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,1,8192,7.072,10.4,0.3
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,8192,6.656,140.3,4.2
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,8192,12.8,73.0,2.2
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,8192,45.408,20.6,0.6
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16,8192,5.824,160.4,4.8
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,16,8192,6.88,135.7,4.1
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,8192,9.024,815.2,24.3
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,8192,16.64,442.1,13.2
+2026-12-30T21:58:09,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,8192,61.536,119.5,3.6
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,128,8192,8.096,908.6,27.1
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,128,8192,9.312,790.0,23.6
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,8192,18.176,1616.2,48.2
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,8192,27.712,1060.1,31.6
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,8192,125.696,233.7,7.0
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,512,8192,14.88,1974.2,58.9
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,512,8192,18.176,1616.2,48.2
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,8192,47.84,2455.2,73.3
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,8192,86.336,1360.5,40.6
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,8192,524.544,223.9,6.7
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,2048,8192,45.856,2561.4,76.5
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,2048,8192,52.8,2224.6,66.4
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,8192,86.112,2727.8,81.4
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,8192,162.112,1449.0,43.3
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,8192,992.032,236.8,7.1
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,4096,8192,86.272,2722.8,81.3
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,4096,8192,91.168,2576.5,76.9
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,8192,162.752,2886.5,86.2
+2026-12-30T21:58:10,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,8192,321.408,1461.6,43.6
+2026-12-30T21:58:11,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,8192,1917.6,245.0,7.3
+2026-12-30T21:58:11,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,8192,8192,165.12,2845.1,84.9
+2026-12-30T21:58:11,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,8192,8192,169.952,2764.2,82.5
+2026-12-30T21:58:11,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,8192,315.008,2982.6,89.0
+2026-12-30T21:58:11,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,8192,618.336,1519.5,45.4
+2026-12-30T21:58:11,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,8192,3768.736,249.3,7.4
+2026-12-30T21:58:12,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16384,8192,322.016,2917.7,87.1
+2026-12-30T21:58:12,fe8c9ee,h100-final-run2,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,16384,8192,326.848,2874.5,85.8
+2026-12-30T21:58:14,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,1,4096,4.288,5.7,0.2
+2026-12-30T21:58:14,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,1,4096,4.256,5.8,0.2
+2026-12-30T21:58:16,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,1,4096,4.256,5.8,0.2
+2026-12-30T21:58:16,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16,4096,4.544,86.5,2.6
+2026-12-30T21:58:16,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16,4096,4.576,85.9,2.6
+2026-12-30T21:58:16,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,16,4096,4.48,87.8,2.6
+2026-12-30T21:58:16,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,128,4096,5.664,555.4,16.6
+2026-12-30T21:58:16,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,128,4096,5.696,552.3,16.5
+2026-12-30T21:58:16,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,128,4096,5.632,558.5,16.7
+2026-12-30T21:58:16,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,512,4096,9.12,1379.7,41.2
+2026-12-30T21:58:16,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,512,4096,9.056,1389.5,41.5
+2026-12-30T21:58:16,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,512,4096,8.896,1414.4,42.2
+2026-12-30T21:58:16,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,2048,4096,22.304,2256.6,67.4
+2026-12-30T21:58:16,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,2048,4096,22.368,2250.2,67.2
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,2048,4096,22.272,2259.9,67.5
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,4096,4096,38.752,2597.6,77.5
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,4096,4096,38.624,2606.2,77.8
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,4096,4096,38.528,2612.7,78.0
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,8192,4096,71.808,2803.7,83.7
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,8192,4096,71.872,2801.2,83.6
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,8192,4096,71.712,2807.4,83.8
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16384,4096,135.712,2967.0,88.6
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16384,4096,136.032,2960.0,88.4
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,16384,4096,135.616,2969.1,88.6
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,1,8192,4.352,11.3,0.3
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,1,8192,4.352,11.3,0.3
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,1,8192,4.288,11.5,0.3
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16,8192,4.608,170.7,5.1
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16,8192,4.64,169.5,5.1
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,16,8192,4.576,171.9,5.1
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,128,8192,6.848,918.7,27.4
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,128,8192,6.88,914.5,27.3
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,128,8192,6.88,914.5,27.3
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,512,8192,13.984,1799.6,53.7
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,512,8192,14.016,1795.5,53.6
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,512,8192,13.952,1803.7,53.8
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,2048,8192,38.656,2604.1,77.7
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,2048,8192,38.656,2604.1,77.7
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,2048,8192,38.624,2606.2,77.8
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,4096,8192,71.776,2804.9,83.7
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,4096,8192,71.872,2801.2,83.6
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,4096,8192,71.712,2807.4,83.8
+2026-12-30T21:58:17,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,8192,8192,135.872,2963.5,88.5
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,8192,8192,135.68,2967.7,88.6
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,8192,8192,135.936,2962.1,88.4
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16384,8192,265.28,3035.7,90.6
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16384,8192,264.864,3040.5,90.8
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch.compile,16384,8192,265.184,3036.8,90.7
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,1,4096,6.528,3.8,0.1
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,1,4096,28.384,0.9,0.0
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,1,4096,4.736,5.2,0.2
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16,4096,6.464,41.8,1.2
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16,4096,35.904,7.5,0.2
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,16,4096,4.64,58.3,1.7
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,128,4096,7.008,300.4,9.0
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,128,4096,40.512,52.0,1.6
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,128,4096,5.248,401.2,12.0
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,512,4096,8.544,982.8,29.3
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,512,4096,56.928,147.5,4.4
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,512,4096,6.176,1359.6,40.6
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,2048,4096,18.336,1830.4,54.6
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,2048,4096,162.656,206.3,6.2
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,2048,4096,16.256,2064.6,61.6
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,4096,4096,30.336,2212.5,66.0
+2026-12-30T21:58:18,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,4096,4096,295.072,227.5,6.8
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,4096,4096,27.584,2433.2,72.6
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,8192,4096,52.896,2537.5,75.7
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,8192,4096,550.592,243.8,7.3
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,8192,4096,49.856,2692.3,80.4
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16384,4096,97.664,2748.6,82.0
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16384,4096,1067.328,251.5,7.5
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,16384,4096,94.144,2851.4,85.1
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,1,8192,8.768,5.6,0.2
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,1,8192,29.152,1.7,0.1
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,1,8192,4.96,9.9,0.3
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16,8192,8.736,61.9,1.8
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16,8192,30.816,17.5,0.5
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,16,8192,5.056,106.9,3.2
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,128,8192,9.216,456.9,13.6
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,128,8192,40.608,103.7,3.1
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,128,8192,5.664,743.4,22.2
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,512,8192,11.872,1414.6,42.2
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,512,8192,77.28,217.3,6.5
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,512,8192,8.192,2050.0,61.2
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,2048,8192,31.104,2158.1,64.4
+2026-12-30T21:58:19,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,2048,8192,295.52,227.1,6.8
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,2048,8192,27.328,2456.3,73.3
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,4096,8192,56.384,2380.7,71.1
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,4096,8192,552.8,242.8,7.2
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,4096,8192,49.536,2709.8,80.9
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,8192,8192,122.144,2197.8,65.6
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,8192,8192,1064.448,252.2,7.5
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,8192,8192,93.408,2874.0,85.8
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16384,8192,229.056,2343.9,70.0
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16384,8192,2087.392,257.2,7.7
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch.compile,16384,8192,180.672,2971.6,88.7
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,1,4096,4.832,2.5,0.1
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,1,4096,14.336,0.9,0.0
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,1,4096,4.544,2.7,0.1
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16,4096,4.672,42.1,1.3
+2026-12-30T21:58:20,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16,4096,14.88,13.2,0.4
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,16,4096,4.48,43.9,1.3
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,128,4096,5.664,277.7,8.3
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,128,4096,17.76,88.6,2.6
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,128,4096,5.28,297.9,8.9
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,512,4096,7.072,889.6,26.6
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,512,4096,29.248,215.1,6.4
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,512,4096,6.848,918.7,27.4
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,2048,4096,14.688,1713.4,51.1
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,2048,4096,100.32,250.9,7.5
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,2048,4096,14.56,1728.4,51.6
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,4096,4096,22.56,2231.0,66.6
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,4096,4096,193.152,260.6,7.8
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,4096,4096,22.112,2276.2,67.9
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,8192,4096,40.416,2490.7,74.3
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,8192,4096,369.568,272.4,8.1
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,8192,4096,39.008,2580.6,77.0
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16384,4096,73.472,2740.2,81.8
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16384,4096,719.776,279.7,8.3
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,16384,4096,71.2,2827.6,84.4
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,1,8192,4.832,5.1,0.2
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,1,8192,14.464,1.7,0.1
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,1,8192,4.544,5.4,0.2
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16,8192,4.736,83.0,2.5
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16,8192,15.072,26.1,0.8
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,16,8192,4.512,87.1,2.6
+2026-12-30T21:58:21,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,128,8192,6.464,486.7,14.5
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,128,8192,21.152,148.7,4.4
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,128,8192,6.24,504.1,15.0
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,512,8192,9.28,1355.9,40.5
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,512,8192,47.136,266.9,8.0
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,512,8192,10.944,1149.8,34.3
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,2048,8192,23.2,2169.5,64.8
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,2048,8192,193.12,260.6,7.8
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,2048,8192,22.784,2209.1,65.9
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,4096,8192,39.84,2526.7,75.4
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,4096,8192,369.568,272.4,8.1
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,4096,8192,38.368,2623.6,78.3
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,8192,8192,73.792,2728.3,81.4
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,8192,8192,719.776,279.7,8.3
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,8192,8192,71.552,2813.7,84.0
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16384,8192,138.208,2913.4,87.0
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16384,8192,1418.4,283.9,8.5
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch.compile,16384,8192,135.776,2965.6,88.5
+2026-12-30T21:58:22,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,1,0,5.408,1.5,0.0
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,1,0,198.048,0.0,0.0
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,1,0,5.696,1.4,0.0
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,16,0,5.568,23.6,0.7
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,16,0,208.512,0.6,0.0
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,16,0,5.856,22.4,0.7
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,128,0,5.92,177.3,5.3
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,128,0,207.296,5.1,0.2
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,128,0,6.176,169.9,5.1
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,512,0,7.04,596.4,17.8
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,512,0,199.552,21.0,0.6
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,512,0,9.056,463.6,13.8
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,2048,0,11.584,1449.7,43.3
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,2048,0,215.904,77.8,2.3
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,2048,0,22.368,750.8,22.4
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,4096,0,17.632,1904.9,56.9
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,4096,0,227.744,147.5,4.4
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,4096,0,40.0,839.7,25.1
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,8192,0,29.504,2276.8,68.0
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,8192,0,289.824,231.8,6.9
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,8192,0,73.952,908.4,27.1
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,16384,0,52.192,2574.1,76.8
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,16384,0,420.384,319.6,9.5
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,vllm 0.36.0,16384,0,142.4,943.5,28.2
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,4096,6.304,5.8,0.2
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,4096,11.904,3.1,0.1
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,4096,40.352,0.9,0.0
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,1,4096,5.44,6.8,0.2
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,1,4096,6.304,5.8,0.2
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,4096,6.016,77.6,2.3
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,4096,11.04,42.3,1.3
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,4096,49.376,9.5,0.3
+2026-12-30T21:58:23,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16,4096,5.024,92.9,2.8
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,16,4096,6.112,76.4,2.3
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,4096,7.36,499.8,14.9
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,4096,13.728,267.9,8.0
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,4096,58.56,62.8,1.9
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,128,4096,6.496,566.2,16.9
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,128,4096,7.36,499.8,14.9
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,4096,10.944,1342.1,40.1
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,4096,19.328,759.9,22.7
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,4096,87.808,167.3,5.0
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,512,4096,9.632,1524.9,45.5
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,512,4096,11.552,1271.5,38.0
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,4096,27.456,2139.0,63.9
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,4096,43.008,1365.5,40.8
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,4096,275.776,213.0,6.4
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,2048,4096,25.632,2291.2,68.4
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,2048,4096,28.608,2052.9,61.3
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,4096,46.176,2543.5,75.9
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,4096,85.248,1377.7,41.1
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,4096,524.256,224.0,6.7
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,4096,4096,44.64,2631.0,78.5
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,4096,4096,47.904,2451.8,73.2
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,4096,84.32,2785.7,83.2
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,4096,160.0,1468.1,43.8
+2026-12-30T21:58:24,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,4096,989.76,237.3,7.1
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,8192,4096,84.928,2765.7,82.6
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,8192,4096,87.52,2683.8,80.1
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,4096,160.768,2922.0,87.2
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,4096,302.528,1552.8,46.4
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,4096,1920.64,244.6,7.3
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16384,4096,161.984,2900.1,86.6
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,16384,4096,165.568,2837.3,84.7
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,8192,6.848,10.8,0.3
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,8192,13.824,5.3,0.2
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,8192,41.792,1.8,0.1
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,1,8192,5.984,12.3,0.4
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,1,8192,7.072,10.4,0.3
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,8192,6.688,139.6,4.2
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,8192,12.8,73.0,2.2
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,8192,46.08,20.3,0.6
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16,8192,5.824,160.4,4.8
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,16,8192,6.912,135.1,4.0
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,8192,9.088,809.5,24.2
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,8192,16.864,436.2,13.0
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,8192,62.112,118.4,3.5
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,128,8192,8.064,912.3,27.2
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,128,8192,9.312,790.0,23.6
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,8192,18.112,1621.9,48.4
+2026-12-30T21:58:25,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,8192,27.712,1060.1,31.6
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,8192,126.208,232.8,6.9
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,512,8192,14.976,1961.6,58.6
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,512,8192,18.208,1613.4,48.2
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,8192,47.872,2453.6,73.2
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,8192,86.368,1360.0,40.6
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,8192,524.96,223.7,6.7
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,2048,8192,45.92,2557.9,76.4
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,2048,8192,52.384,2242.2,66.9
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,8192,85.952,2732.9,81.6
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,8192,162.24,1447.8,43.2
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,8192,992.32,236.7,7.1
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,4096,8192,85.92,2733.9,81.6
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,4096,8192,91.264,2573.8,76.8
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,8192,162.976,2882.5,86.0
+2026-12-30T21:58:26,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,8192,321.312,1462.1,43.6
+2026-12-30T21:58:27,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,8192,1918.048,244.9,7.3
+2026-12-30T21:58:27,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,8192,8192,165.152,2844.5,84.9
+2026-12-30T21:58:27,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,8192,8192,169.92,2764.7,82.5
+2026-12-30T21:58:27,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,8192,315.04,2982.3,89.0
+2026-12-30T21:58:27,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,8192,618.08,1520.1,45.4
+2026-12-30T21:58:27,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,8192,3769.184,249.3,7.4
+2026-12-30T21:58:27,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16384,8192,321.888,2918.8,87.1
+2026-12-30T21:58:27,fe8c9ee,h100-final-run3,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,vllm 0.36.0,16384,8192,326.816,2874.8,85.8
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,1,4096,4.48,5.5,0.2
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,1,4096,4.416,5.6,0.2
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16,4096,4.64,84.7,2.5
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16,4096,4.64,84.7,2.5
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,128,4096,6.144,512.0,15.3
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,128,4096,5.824,540.1,16.1
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,512,4096,11.36,1107.7,33.1
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,512,4096,9.152,1374.9,41.0
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,2048,4096,32.704,1539.0,45.9
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,2048,4096,22.496,2237.4,66.8
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,4096,4096,59.104,1703.2,50.8
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,4096,4096,38.784,2595.5,77.5
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,8192,4096,111.84,1800.1,53.7
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,8192,4096,72.0,2796.2,83.5
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16384,4096,213.536,1885.6,56.3
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16384,4096,135.744,2966.3,88.5
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,1,8192,4.48,11.0,0.3
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,1,8192,4.416,11.1,0.3
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16,8192,4.8,163.8,4.9
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16,8192,4.768,164.9,4.9
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,128,8192,8.0,786.4,23.5
+2026-12-30T21:59:16,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,128,8192,7.072,889.6,26.6
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,512,8192,18.592,1353.6,40.4
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,512,8192,14.08,1787.3,53.4
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,2048,8192,59.072,1704.1,50.9
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,2048,8192,38.784,2595.5,77.5
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,4096,8192,111.808,1800.6,53.8
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,4096,8192,72.032,2795.0,83.4
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,8192,8192,213.472,1886.2,56.3
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,8192,8192,135.904,2962.8,88.4
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16384,8192,419.392,1920.2,57.3
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16384,8192,264.928,3039.7,90.7
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,1,4096,17.92,1.4,0.0
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,1,4096,29.504,0.8,0.0
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16,4096,17.12,15.8,0.5
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16,4096,36.832,7.3,0.2
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,128,4096,17.664,119.2,3.6
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,128,4096,41.6,50.6,1.5
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,512,4096,18.816,446.3,13.3
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,512,4096,58.144,144.4,4.3
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,2048,4096,36.864,910.4,27.2
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,2048,4096,163.776,204.9,6.1
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,4096,4096,62.048,1081.7,32.3
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,4096,4096,295.776,226.9,6.8
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,8192,4096,108.48,1237.3,36.9
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,8192,4096,551.424,243.4,7.3
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16384,4096,199.808,1343.5,40.1
+2026-12-30T21:59:17,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16384,4096,1068.448,251.2,7.5
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,1,8192,30.848,1.6,0.0
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,1,8192,30.272,1.6,0.0
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16,8192,29.12,18.6,0.6
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16,8192,31.84,17.0,0.5
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,128,8192,29.92,140.7,4.2
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,128,8192,41.408,101.7,3.0
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,512,8192,31.712,529.6,15.8
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,512,8192,78.464,214.0,6.4
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,2048,8192,65.472,1025.3,30.6
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,2048,8192,296.576,226.3,6.8
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,4096,8192,117.568,1141.8,34.1
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,4096,8192,553.952,242.3,7.2
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,8192,8192,215.104,1248.0,37.3
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,8192,8192,1065.696,251.9,7.5
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16384,8192,403.456,1330.7,39.7
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16384,8192,2088.704,257.0,7.7
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,1,4096,4.736,2.6,0.1
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,1,4096,14.656,0.8,0.0
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16,4096,4.64,42.4,1.3
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16,4096,15.456,12.7,0.4
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,128,4096,6.336,248.2,7.4
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,128,4096,18.208,86.4,2.6
+2026-12-30T21:59:18,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,512,4096,10.528,597.6,17.8
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,512,4096,29.856,210.7,6.3
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,2048,4096,29.344,857.6,25.6
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,2048,4096,100.832,249.6,7.5
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,4096,4096,53.248,945.2,28.2
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,4096,4096,193.664,259.9,7.8
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,8192,4096,100.864,998.0,29.8
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,8192,4096,370.304,271.8,8.1
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16384,4096,195.072,1032.1,30.8
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16384,4096,720.288,279.5,8.3
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,1,8192,4.832,5.1,0.2
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,1,8192,14.88,1.7,0.0
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16,8192,4.736,83.0,2.5
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16,8192,15.648,25.1,0.8
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,128,8192,7.872,399.6,11.9
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,128,8192,21.504,146.3,4.4
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,512,8192,16.384,768.0,22.9
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,512,8192,47.584,264.4,7.9
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,2048,8192,53.664,937.9,28.0
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,2048,8192,193.504,260.1,7.8
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,4096,8192,100.352,1003.1,29.9
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,4096,8192,370.24,271.9,8.1
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,8192,8192,195.616,1029.2,30.7
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,8192,8192,720.224,279.5,8.3
+2026-12-30T21:59:19,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16384,8192,383.936,1048.8,31.3
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16384,8192,1419.04,283.8,8.5
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,1,0,7.936,1.0,0.0
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,1,0,192.256,0.0,0.0
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,16,0,7.872,16.7,0.5
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,16,0,188.832,0.7,0.0
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,128,0,8.704,120.6,3.6
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,128,0,190.24,5.5,0.2
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,512,0,9.408,446.3,13.3
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,512,0,187.68,22.4,0.7
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,2048,0,16.288,1031.0,30.8
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,2048,0,198.304,84.7,2.5
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,4096,0,26.4,1272.2,38.0
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,4096,0,219.36,153.1,4.6
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,8192,0,47.648,1409.8,42.1
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,8192,0,282.208,238.0,7.1
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,16384,0,87.584,1533.9,45.8
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,16384,0,412.384,325.8,9.7
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,4096,7.776,4.7,0.1
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,4096,20.832,1.8,0.1
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,4096,42.208,0.9,0.0
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,4096,7.296,64.0,1.9
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,4096,18.816,24.8,0.7
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,4096,51.04,9.1,0.3
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,4096,8.448,435.4,13.0
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,4096,23.04,159.6,4.8
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,4096,60.512,60.8,1.8
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,4096,12.128,1211.1,36.2
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,4096,33.376,440.1,13.1
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,4096,89.824,163.5,4.9
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,4096,29.248,2007.9,59.9
+2026-12-30T21:59:20,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,4096,83.648,702.1,21.0
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,4096,277.344,211.8,6.3
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,4096,48.32,2430.6,72.6
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,4096,167.968,699.2,20.9
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,4096,525.824,223.4,6.7
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,4096,87.04,2698.6,80.6
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,4096,315.296,745.0,22.2
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,4096,991.264,237.0,7.1
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,4096,163.52,2872.9,85.8
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,4096,603.808,778.0,23.2
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,4096,1922.528,244.4,7.3
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,8192,10.528,7.0,0.2
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,8192,30.112,2.4,0.1
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,8192,43.424,1.7,0.1
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,8192,10.144,92.1,2.7
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,8192,28.16,33.2,1.0
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,8192,47.52,19.7,0.6
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,8192,11.744,626.4,18.7
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,8192,35.68,206.2,6.2
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,8192,64.0,114.9,3.4
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,8192,19.296,1522.4,45.4
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,8192,55.264,531.6,15.9
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,8192,128.032,229.4,6.8
+2026-12-30T21:59:21,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,8192,52.928,2219.2,66.2
+2026-12-30T21:59:22,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,8192,172.0,682.9,20.4
+2026-12-30T21:59:22,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,8192,526.848,222.9,6.7
+2026-12-30T21:59:22,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,8192,92.0,2553.2,76.2
+2026-12-30T21:59:22,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,8192,322.688,727.9,21.7
+2026-12-30T21:59:22,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,8192,994.016,236.3,7.1
+2026-12-30T21:59:22,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,8192,169.6,2769.9,82.7
+2026-12-30T21:59:22,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,8192,616.832,761.6,22.7
+2026-12-30T21:59:22,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,8192,1919.424,244.7,7.3
+2026-12-30T21:59:22,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,8192,324.384,2896.4,86.5
+2026-12-30T21:59:22,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,8192,1200.224,782.8,23.4
+2026-12-30T21:59:23,fe8c9ee-dirty,h100-v0,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,8192,3770.4,249.2,7.4
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,1,4096,4.48,5.5,0.2
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,1,4096,4.448,5.5,0.2
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16,4096,4.704,83.6,2.5
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16,4096,4.64,84.7,2.5
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,128,4096,5.824,540.1,16.1
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,128,4096,5.92,531.4,15.9
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,512,4096,9.056,1389.5,41.5
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,512,4096,9.184,1370.1,40.9
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,2048,4096,22.464,2240.5,66.9
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,2048,4096,22.56,2231.0,66.6
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,4096,4096,38.816,2593.3,77.4
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,4096,4096,38.752,2597.6,77.5
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,8192,4096,71.968,2797.4,83.5
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,8192,4096,72.0,2796.2,83.5
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16384,4096,135.84,2964.2,88.5
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16384,4096,135.616,2969.1,88.6
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,1,8192,4.48,11.0,0.3
+2026-12-30T22:00:11,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,1,8192,4.512,10.9,0.3
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16,8192,4.992,157.5,4.7
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16,8192,4.96,158.6,4.7
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,128,8192,6.976,901.9,26.9
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,128,8192,7.072,889.6,26.6
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,512,8192,14.144,1779.3,53.1
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,512,8192,14.08,1787.3,53.4
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,2048,8192,38.784,2595.5,77.5
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,2048,8192,38.752,2597.6,77.5
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,4096,8192,71.968,2797.4,83.5
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,4096,8192,72.0,2796.2,83.5
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,8192,8192,135.904,2962.8,88.4
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,8192,8192,135.84,2964.2,88.5
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,mine,16384,8192,265.44,3033.9,90.6
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,residual_add,torch,16384,8192,264.928,3039.7,90.7
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,1,4096,7.392,3.3,0.1
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,1,4096,30.016,0.8,0.0
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16,4096,7.296,37.1,1.1
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16,4096,37.888,7.1,0.2
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,128,4096,7.584,277.6,8.3
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,128,4096,42.432,49.6,1.5
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,512,4096,9.376,895.6,26.7
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,512,4096,58.432,143.7,4.3
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,2048,4096,20.128,1667.5,49.8
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,2048,4096,164.032,204.6,6.1
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,4096,4096,32.352,2074.6,61.9
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,4096,4096,296.096,226.7,6.8
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,8192,4096,55.904,2401.0,71.7
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,8192,4096,551.776,243.3,7.3
+2026-12-30T22:00:12,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16384,4096,102.688,2614.2,78.0
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16384,4096,1068.928,251.1,7.5
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,1,8192,9.6,5.1,0.2
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,1,8192,30.912,1.6,0.0
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16,8192,9.472,57.1,1.7
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16,8192,32.832,16.5,0.5
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,128,8192,10.24,411.2,12.3
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,128,8192,41.472,101.5,3.0
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,512,8192,12.768,1315.3,39.3
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,512,8192,78.592,213.7,6.4
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,2048,8192,33.12,2026.7,60.5
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,2048,8192,296.832,226.1,6.8
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,4096,8192,58.976,2276.1,67.9
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,4096,8192,554.24,242.2,7.2
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,8192,8192,125.152,2145.0,64.0
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,8192,8192,1066.112,251.8,7.5
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,mine,16384,8192,234.176,2292.7,68.4
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,rmsnorm,torch,16384,8192,2089.472,256.9,7.7
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,1,4096,4.928,2.5,0.1
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,1,4096,14.944,0.8,0.0
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16,4096,4.864,40.4,1.2
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16,4096,15.776,12.5,0.4
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,128,4096,5.6,280.9,8.4
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,128,4096,18.784,83.7,2.5
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,512,4096,7.168,877.7,26.2
+2026-12-30T22:00:13,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,512,4096,29.952,210.1,6.3
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,2048,4096,14.592,1724.6,51.5
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,2048,4096,100.864,249.5,7.4
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,4096,4096,22.72,2215.3,66.1
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,4096,4096,193.792,259.7,7.8
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,8192,4096,40.608,2478.9,74.0
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,8192,4096,370.496,271.7,8.1
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16384,4096,73.6,2735.4,81.7
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16384,4096,720.32,279.5,8.3
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,1,8192,4.928,5.0,0.1
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,1,8192,14.976,1.6,0.0
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16,8192,4.896,80.3,2.4
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16,8192,15.968,24.6,0.7
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,128,8192,6.592,477.2,14.2
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,128,8192,21.536,146.1,4.4
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,512,8192,9.472,1328.4,39.7
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,512,8192,47.776,263.4,7.9
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,2048,8192,23.328,2157.6,64.4
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,2048,8192,193.632,259.9,7.8
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,4096,8192,39.936,2520.6,75.2
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,4096,8192,370.432,271.7,8.1
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,8192,8192,73.92,2723.6,81.3
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,8192,8192,720.352,279.5,8.3
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,mine,16384,8192,138.272,2912.0,86.9
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fp8_quant,torch,16384,8192,1419.264,283.7,8.5
+2026-12-30T22:00:14,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,1,0,5.472,1.5,0.0
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,1,0,208.832,0.0,0.0
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,16,0,5.44,24.1,0.7
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,16,0,210.496,0.6,0.0
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,128,0,6.112,171.7,5.1
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,128,0,211.584,5.0,0.1
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,512,0,6.752,621.8,18.6
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,512,0,208.224,20.2,0.6
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,2048,0,11.776,1426.1,42.6
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,2048,0,216.32,77.6,2.3
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,4096,0,17.312,1940.1,57.9
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,4096,0,221.152,151.9,4.5
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,8192,0,29.632,2267.0,67.7
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,8192,0,284.608,236.0,7.0
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,mine,16384,0,52.0,2583.6,77.1
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,kv_cache_write,torch,16384,0,416.576,322.5,9.6
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,4096,6.528,5.6,0.2
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,4096,13.12,2.8,0.1
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,4096,42.752,0.9,0.0
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,4096,6.208,75.2,2.2
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,4096,12.256,38.1,1.1
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,4096,52.544,8.9,0.3
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,4096,7.52,489.1,14.6
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,4096,15.04,244.6,7.3
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,4096,61.536,59.8,1.8
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,4096,12.48,1176.9,35.1
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,4096,20.576,713.9,21.3
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,4096,90.272,162.7,4.9
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,4096,30.944,1897.9,56.7
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,4096,44.832,1310.0,39.1
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,4096,277.824,211.4,6.3
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,4096,53.056,2213.7,66.1
+2026-12-30T22:00:15,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,4096,87.712,1339.0,40.0
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,4096,526.496,223.1,6.7
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,4096,98.88,2375.5,70.9
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,4096,163.136,1439.8,43.0
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,4096,991.84,236.8,7.1
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,4096,187.648,2503.5,74.7
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,4096,307.648,1527.0,45.6
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,4096,1922.944,244.3,7.3
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,8192,7.04,10.5,0.3
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,8192,14.912,4.9,0.1
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,8192,44.48,1.7,0.0
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,8192,7.264,128.6,3.8
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,8192,14.144,66.0,2.0
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,8192,47.776,19.5,0.6
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,8192,9.28,792.7,23.7
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,8192,18.208,404.0,12.1
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,8192,64.768,113.6,3.4
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,8192,18.336,1602.1,47.8
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,8192,28.864,1017.8,30.4
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,8192,128.16,229.2,6.8
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,8192,48.096,2442.1,72.9
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,8192,88.768,1323.2,39.5
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,8192,527.264,222.8,6.6
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,8192,86.112,2727.8,81.4
+2026-12-30T22:00:16,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,8192,164.896,1424.5,42.5
+2026-12-30T22:00:17,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,8192,994.336,236.2,7.1
+2026-12-30T22:00:17,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,8192,163.104,2880.2,86.0
+2026-12-30T22:00:17,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,8192,324.384,1448.2,43.2
+2026-12-30T22:00:17,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,8192,1920.128,244.7,7.3
+2026-12-30T22:00:17,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,8192,315.264,2980.2,89.0
+2026-12-30T22:00:17,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,8192,622.4,1509.5,45.1
+2026-12-30T22:00:18,fe8c9ee-dirty,h100-v1,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,8192,3770.976,249.2,7.4
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,4096,7.584,4.9,0.1
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,4096,11.584,3.2,0.1
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,4096,39.744,0.9,0.0
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,4096,7.456,62.6,1.9
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,4096,12.832,36.4,1.1
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,4096,49.216,9.5,0.3
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,4096,8.16,450.8,13.5
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,4096,13.696,268.6,8.0
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,4096,57.6,63.9,1.9
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,4096,11.936,1230.6,36.7
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,4096,17.792,825.6,24.6
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,4096,86.464,169.9,5.1
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,4096,28.864,2034.7,60.7
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,4096,41.312,1421.6,42.4
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,4096,274.752,213.8,6.4
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,4096,47.84,2455.0,73.3
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,4096,87.104,1348.4,40.2
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,4096,523.616,224.3,6.7
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,4096,87.424,2686.8,80.2
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,4096,160.128,1466.9,43.8
+2026-12-30T22:01:06,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,4096,987.968,237.7,7.1
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,4096,163.36,2875.7,85.8
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,4096,300.48,1563.4,46.7
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,4096,1918.336,244.9,7.3
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,8192,10.304,7.2,0.2
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,8192,13.44,5.5,0.2
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,8192,41.344,1.8,0.1
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,8192,9.984,93.5,2.8
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,8192,14.464,64.6,1.9
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,8192,44.32,21.1,0.6
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,8192,11.552,636.8,19.0
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,8192,17.856,412.0,12.3
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,8192,62.432,117.8,3.5
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,8192,19.168,1532.6,45.7
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,8192,25.984,1130.6,33.7
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,8192,124.8,235.4,7.0
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,8192,52.352,2243.6,67.0
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,8192,85.504,1373.7,41.0
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,8192,524.224,224.1,6.7
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,8192,91.328,2572.0,76.8
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,8192,163.488,1436.8,42.9
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,8192,990.688,237.1,7.1
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,8192,169.504,2771.5,82.7
+2026-12-30T22:01:07,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,8192,316.576,1483.9,44.3
+2026-12-30T22:01:08,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,8192,1915.68,245.2,7.3
+2026-12-30T22:01:08,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,8192,324.32,2897.0,86.5
+2026-12-30T22:01:08,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,8192,620.704,1513.7,45.2
+2026-12-30T22:01:08,fe8c9ee-dirty,h100-fused-threads256,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,8192,3765.408,249.5,7.4
+2026-12-30T22:01:56,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,4096,6.208,5.9,0.2
+2026-12-30T22:01:56,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,4096,11.552,3.2,0.1
+2026-12-30T22:01:56,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,4096,39.808,0.9,0.0
+2026-12-30T22:01:56,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,4096,6.048,77.2,2.3
+2026-12-30T22:01:56,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,4096,12.896,36.2,1.1
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,4096,49.344,9.5,0.3
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,4096,7.392,497.6,14.9
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,4096,13.664,269.2,8.0
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,4096,57.632,63.8,1.9
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,4096,10.912,1346.1,40.2
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,4096,17.792,825.6,24.6
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,4096,86.528,169.8,5.1
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,4096,27.424,2141.5,63.9
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,4096,41.408,1418.3,42.3
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,4096,275.008,213.6,6.4
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,4096,46.048,2550.6,76.1
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,4096,87.2,1346.9,40.2
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,4096,524.096,224.1,6.7
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,4096,84.96,2764.7,82.5
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,4096,160.704,1461.6,43.6
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,4096,989.088,237.5,7.1
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,4096,160.48,2927.3,87.4
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,4096,300.544,1563.1,46.7
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,4096,1920.32,244.6,7.3
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,8192,7.744,9.5,0.3
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,8192,13.408,5.5,0.2
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,8192,41.408,1.8,0.1
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,8192,7.584,123.1,3.7
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,8192,14.592,64.0,1.9
+2026-12-30T22:01:57,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,8192,44.352,21.1,0.6
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,8192,9.28,792.7,23.7
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,8192,17.824,412.7,12.3
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,8192,62.336,118.0,3.5
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,8192,18.048,1627.7,48.6
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,8192,25.888,1134.8,33.9
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,8192,124.928,235.1,7.0
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,8192,49.28,2383.5,71.1
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,8192,85.472,1374.2,41.0
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,8192,524.672,223.9,6.7
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,8192,87.328,2689.8,80.3
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,8192,163.904,1433.1,42.8
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,8192,991.584,236.9,7.1
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,8192,163.968,2865.1,85.5
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,8192,317.12,1481.4,44.2
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,8192,1917.76,245.0,7.3
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,8192,315.84,2974.7,88.8
+2026-12-30T22:01:58,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,8192,619.968,1515.5,45.2
+2026-12-30T22:01:59,fe8c9ee-dirty,h100-fused-threads512,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,8192,3769.12,249.3,7.4
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,4096,6.496,5.7,0.2
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,4096,11.872,3.1,0.1
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,4096,41.12,0.9,0.0
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,4096,6.048,77.2,2.3
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,4096,12.064,38.7,1.2
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,4096,49.92,9.4,0.3
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,4096,7.328,501.9,15.0
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,4096,13.696,268.6,8.0
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,4096,58.752,62.6,1.9
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,4096,12.32,1192.2,35.6
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,4096,17.792,825.6,24.6
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,4096,88.576,165.8,5.0
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,4096,30.848,1903.8,56.8
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,4096,41.664,1409.6,42.1
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,4096,276.192,212.6,6.3
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,4096,52.768,2225.8,66.4
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,4096,87.456,1342.9,40.1
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,4096,525.312,223.6,6.7
+2026-12-30T22:02:47,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,4096,98.016,2396.4,71.5
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,4096,160.864,1460.2,43.6
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,4096,990.208,237.2,7.1
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,4096,187.36,2507.3,74.8
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,4096,300.8,1561.7,46.6
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,4096,1921.44,244.5,7.3
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,8192,6.944,10.6,0.3
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,8192,13.6,5.4,0.2
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,8192,42.656,1.7,0.1
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,8192,6.752,138.3,4.1
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,8192,13.824,67.6,2.0
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,8192,45.056,20.7,0.6
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,8192,8.928,824.0,24.6
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,8192,17.184,428.1,12.8
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,8192,62.752,117.2,3.5
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,8192,18.336,1602.1,47.8
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,8192,26.048,1127.8,33.7
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,8192,126.08,233.0,7.0
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,8192,48.224,2435.7,72.7
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,8192,85.568,1372.7,41.0
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,8192,525.728,223.4,6.7
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,8192,86.432,2717.7,81.1
+2026-12-30T22:02:48,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,8192,163.936,1432.9,42.8
+2026-12-30T22:02:49,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,8192,993.024,236.5,7.1
+2026-12-30T22:02:49,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,8192,162.592,2889.3,86.2
+2026-12-30T22:02:49,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,8192,317.664,1478.9,44.1
+2026-12-30T22:02:49,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,8192,1918.688,244.8,7.3
+2026-12-30T22:02:49,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,8192,315.2,2980.8,89.0
+2026-12-30T22:02:49,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,8192,619.552,1516.5,45.3
+2026-12-30T22:02:49,fe8c9ee-dirty,h100-fused-threads1024,NVIDIA H100 80GB HBM3,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,8192,3769.856,249.2,7.4

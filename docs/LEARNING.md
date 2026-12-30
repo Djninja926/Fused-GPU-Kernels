@@ -257,3 +257,21 @@ Format:
 - Mostly a null result. The goal was about 73.7 us at 512 tokens, and v2 is still 4 to 7% slower than vLLM there. The other gains over v1 are 1% or less, or about one timer step (1 us).
 - Rows of 8192 numbers did not change, as expected.
 - What it taught me: idle threads were not the main cost. v2 removed them and 512 tokens hardly got faster, while 256 threads per block did fix it. Why 256 is better at that size is not known yet.
+
+## 2026-12-30: The same kernels on an H100
+
+PyTorch 2.14.1, CUDA 13.0, 3350 GB/s peak. Latest versions: median of three runs, which differed by at most 6.5%. Older versions: one run. Speedup over v0 at 16384 tokens:
+
+| Kernel | Shape | v0 (us) | Latest (us) | H100 speedup |
+| --- | --- | --- | --- | --- |
+| `residual_add` | 8192 numbers per token | 419.4 | 265.3 | 1.58x |
+| `rmsnorm` | 8192 numbers per token | 403.5 | 229.1 | 1.76x |
+| `fp8_quant` | 8192 numbers per token | 383.9 | 138.2 | 2.77x |
+| `kv_cache_write` | 8 heads of 128 numbers | 87.6 | 52.1 | 1.68x |
+| `fused_add_rmsnorm_quant` | 8192 numbers per token | 324.4 | 315.0 | 1.03x |
+
+- Moving 8 numbers at a time matters much more here. The L4's memory is slow enough that even v0 kept it busy at large sizes. The H100 has about 11 times the bandwidth, so v0's one-number-at-a-time work became the limit.
+- `fp8_quant` v1 was about 6% slower than v0 on the L4 at 16384 tokens. That does not happen on the H100.
+- Fused v2 was almost a null result on the L4. On the H100 it is 1.12x to 1.16x faster than v1 with rows of 4096 numbers, from 512 tokens up. v1's 1024 threads had made those rows slower than v0, so against v0 the gain at 16384 tokens is only 1.01x.
+- `kv_cache_write` is 2.73x faster than vLLM 0.36.0 at 16384 tokens (52.1 against 142.4 us), but they tie on the L4. Both use one block per token and 16-byte copies. Likely reasons, not tested: vLLM launches 512 threads per block when only 128 have work, so fewer blocks fit on the GPU at once, and every thread does slow 64-bit division. vLLM's development branch changed both.
+- Open problem: `rmsnorm` with rows of 8192 numbers reaches only 70.0% of peak at 16384 tokens. `torch.compile` takes 180.7 us against 229.1. Cause not known.
