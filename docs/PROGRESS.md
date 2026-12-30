@@ -115,3 +115,20 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. `residual_add-v1`: the same change. It is slower than PyTorch at 128 tokens (38.9 vs 34.8 us at hidden 8192).
 2. Then `fp8_quant` and `kv_cache_write`, one at a time.
 3. Come back to RMSNorm with a warp-shuffle reduction, then write the fused kernel.
+
+## 2026-12-30: Residual add v1
+
+**Done**
+
+* `residual_add-v1`: loads and stores 8 BF16 numbers at a time. Passes on Colab (52 passed), tagged.
+
+**Results** (NVIDIA L4)
+
+* 128 tokens: 38.9 to 34.8 us at hidden 8192 (1.11x), 23.6 to 20.5 us at hidden 4096 (1.15x). No clear change at other sizes.
+* Now within 1% of PyTorch at every size. v0 was slower at 128 tokens.
+
+**Next steps (in order)**
+
+1. `fp8_quant-v1`: load 8 BF16 numbers (16 bytes), store 8 FP8 numbers (8 bytes).
+2. `kv_cache_write-v1`: the same change.
+3. Come back to RMSNorm with a warp-shuffle reduction, then write the fused kernel.

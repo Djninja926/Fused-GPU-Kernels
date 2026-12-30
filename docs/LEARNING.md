@@ -32,3 +32,20 @@ Format:
 - Why: with few tokens, each thread spends its time waiting for one load after another, so fewer rounds means less waiting. With many tokens, memory bandwidth is already the limit, and the same bytes still have to move.
 - Noise: the unchanged PyTorch baseline moved by up to 3% between the two runs at small sizes, and by about 1% or less from 2048 tokens up.
 - Nsight Compute: not profiled yet.
+
+## residual_add-v1 (load and store 8 numbers at a time), 2026-12-30, NVIDIA L4
+- Change: each thread adds a `uint4` (8 BF16 numbers) instead of 1 number, so the launch needs 8 times fewer blocks (4096 to 512 for 128 x 8192).
+- Result, hidden 8192:
+
+| Tokens | v0 (us) | v1 (us) | PyTorch, same run (us) |
+| --- | --- | --- | --- |
+| 1 | 6.14 | 6.14 | 6.14 |
+| 16 | 8.19 | 9.22 | 9.22 |
+| 128 | 38.91 | 34.82 | 34.82 |
+| 512 | 121.86 | 119.81 | 119.71 |
+| 2048 | 452.61 | 452.61 | 452.61 |
+| 16384 | 3463.17 | 3478.53 | 3487.74 |
+
+- The only clear gain is at 128 tokens: 1.11x at hidden 8192 and 1.15x at hidden 4096. Everything else is within noise (the 16-token change is one 1 us timer step). v1 is within 1% of PyTorch at every size.
+- Why: probably fewer threads and blocks to launch for the same bytes. Not confirmed with a profile. There was no long chain of loads per thread to shorten, unlike RMSNorm, so the gain is much smaller. Large inputs are limited by memory bandwidth.
+- Nsight Compute: v1 not profiled yet.
