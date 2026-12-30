@@ -306,3 +306,19 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. Fused kernel v2: choose the block size at launch.
 2. Rent an H100 for the final NVIDIA numbers.
 3. Write the HIP version of `residual_add`.
+
+## 2026-12-30: Fused kernel v2 written
+
+**Done**
+
+* `fused_add_rmsnorm_quant` v2: the block size now depends on the row length. One thread per group of 8 numbers, rounded up to whole warps, 1024 at most. Rows of 4096 numbers get 512 threads instead of 1024. Rows of 8192 still get 1024.
+
+**Results**
+
+* None yet. Not compiled or run on a GPU.
+
+**Next steps (in order)**
+
+1. Test and benchmark v2 on Colab, then tag it.
+2. Rent an H100 for the final NVIDIA numbers.
+3. Write the HIP version of `residual_add`.
