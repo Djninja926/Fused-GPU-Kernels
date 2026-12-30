@@ -17,15 +17,15 @@ __global__ void residual_add_kernel(__hip_bfloat16* out, const __hip_bfloat16* x
   if (first < num_groups) {
     // load both groups before storing anything, so the thread does not wait for memory twice in a row
     uint4 out_group1;
-    uint4 x_group1 = x_groups[first];
-    uint4 residual_group1 = residual_groups[first];
+    uint4 x_group1 = load_nontemporal(&x_groups[first]);
+    uint4 residual_group1 = load_nontemporal(&residual_groups[first]);
 
     uint4 out_group2;
     uint4 x_group2 = {0, 0, 0, 0};
     uint4 residual_group2 = {0, 0, 0, 0};
     if (second < num_groups) { // in the last block, the second group may not exist
-      x_group2 = x_groups[second];
-      residual_group2 = residual_groups[second];
+      x_group2 = load_nontemporal(&x_groups[second]);
+      residual_group2 = load_nontemporal(&residual_groups[second]);
     }
 
     __hip_bfloat16* out_nums1 = reinterpret_cast<__hip_bfloat16*>(&out_group1);

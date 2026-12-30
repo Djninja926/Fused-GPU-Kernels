@@ -19,5 +19,16 @@
   CHECK_CUDA(x);       \
   CHECK_CONTIGUOUS(x)
 
+// Loads one group of 16 bytes and tells the cache that it will not be needed again soon
+// (a "nontemporal" load). PyTorch 2.14 loads this way on the MI300X (MemoryAccess.cuh, load_vector).
+// The compiler built-in does not accept uint4, so the bytes go through a plain vector type.
+__device__ inline uint4 load_nontemporal(const uint4* address) {
+  typedef int int4_vector __attribute__((__vector_size__(16)));
+  int4_vector bytes = __builtin_nontemporal_load(reinterpret_cast<const int4_vector*>(address));
+  uint4 group;
+  __builtin_memcpy(&group, &bytes, sizeof(group));
+  return group;
+}
+
 // Placeholder until the kernel is written. Tests treat this message as "not implemented".
 #define NOT_IMPLEMENTED(name) TORCH_CHECK(false, name ": not implemented yet")
