@@ -232,7 +232,7 @@ Format:
 | 8192 | 329.73 | 329.73 |
 | 16384 | 618.50 | 610.30 |
 
-- Fused: a tie at most sizes. Mine is 4 to 9% faster at 128 tokens (both row lengths) and at 512 tokens x 8192. It is 7% slower at 512 tokens x 4096, and up to 2% slower elsewhere.
+- Fused: a tie at most sizes. Mine is 3 to 9% faster at 128 tokens (both row lengths) and at 512 tokens x 8192. It is 7% slower at 512 tokens x 4096, and up to 2% slower elsewhere.
 - KV cache write: 12% faster at 512 tokens, within about 1% from 2048 tokens up. The gaps at 1 and 128 tokens are a single timer step (about 1 us).
 - The slow spot: vLLM uses 256 threads per block from 256 tokens up. At 512 tokens x 4096 it takes 73.73 us, the same as my v0 with 256 threads. So the block size very likely explains it.
 - With 8192 numbers per token, 1024 threads (v1) was at least as fast as 256 (v0) at every size.
