@@ -216,3 +216,19 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Measure the `torch.compile` baseline and the fused kernel's memory traffic with `ncu`.
 2. Start the HIP port with `residual_add`.
+
+## 2026-12-30: Fused kernel against torch.compile
+
+**Done**
+
+* Timed `torch.compile` on the fused chain, and counted memory traffic with `ncu`.
+
+**Results** (NVIDIA L4, 8192 numbers per token)
+
+* Large inputs: a tie with `torch.compile` (within 1%). 1 token: `torch.compile` is 1.57x faster (7.2 against 11.3 us). 128 tokens: 1.11x faster.
+* The fused kernel moves 1.81x fewer bytes than the three separate kernels.
+
+**Next steps (in order)**
+
+1. Fused kernel v1: close the gap on small inputs, starting with more threads per block.
+2. Start the HIP port with `residual_add`.

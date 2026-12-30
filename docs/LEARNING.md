@@ -139,3 +139,29 @@ Format:
 - Why less at 512 tokens: the data passed between the separate kernels (8 MiB per tensor) probably stays in the L2 cache, so they skip much of the traffic that fusion removes. Not profiled yet.
 - Against PyTorch eager (three steps): 3.1x at 1 token, 10.4x at 16384 tokens. `torch.compile` can fuse steps too and has not been measured, so this is not the fairest comparison.
 - Each shape was measured once.
+
+## fused_add_rmsnorm_quant v0 against torch.compile, and its memory traffic, 2026-12-30, NVIDIA L4
+- Change: none to the kernel. Added a `torch.compile` baseline and counted the bytes moved with `ncu`.
+- Time (hidden 8192):
+
+| Tokens | Mine, fused (us) | torch.compile (us) | Faster |
+| --- | --- | --- | --- |
+| 1 | 11.26 | 7.17 | torch.compile, by 1.57x |
+| 128 | 39.94 | 35.84 | torch.compile, by 1.11x |
+| 2048 | 524.29 | 524.29 | tie |
+| 16384 | 3998.72 | 4030.46 | mine, by 0.8% (one run) |
+
+- `torch.compile` fuses the steps too. My kernel matches it on large inputs and loses on small ones. The 10.4x over PyTorch eager is mostly the gain from fusing at all.
+- Memory traffic (16384 tokens x 8192, from `ncu`):
+
+| Kernel | Read (MB) | Expected | Write (MB) | Expected |
+| --- | --- | --- | --- | --- |
+| `residual_add` | 603.4 | 536.9 | 285.9 | 268.4 |
+| `rmsnorm` | 299.6 | 268.4 | 281.6 | 268.4 |
+| `fp8_quant` | 294.7 | 268.4 | 132.0 | 134.2 |
+| three kernels together | 1197.7 | 1073.7 | 699.6 | 671.1 |
+| fused | 608.8 | 536.9 | 438.3 | 402.7 |
+
+- The fused kernel moves 1047 MB instead of 1897 MB, 1.81x less.
+- Its second loop reads the residual from the cache. Reading it from GPU memory again would have taken about 805 MB of reads.
+- Reads are 10 to 13% above the expected bytes in every kernel. Error correction (ECC), which is on for this L4, is a possible cause. Not confirmed.
