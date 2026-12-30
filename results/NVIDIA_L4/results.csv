@@ -447,3 +447,67 @@ timestamp,commit,label,gpu,backend,torch,kernel,impl,tokens,hidden,time_us,gbps,
 2026-12-30T19:10:59,667aa86,fused-v0-vs-compile,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,8192,7452.672,126.1,42.0
 2026-12-30T19:11:04,667aa86,fused-v0-vs-compile,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,8192,41644.032,22.6,7.5
 2026-12-30T19:11:04,667aa86,fused-v0-vs-compile,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16384,8192,4030.464,233.1,77.7
+2026-12-30T19:19:09,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,4096,7.168,5.1,1.7
+2026-12-30T19:19:09,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,4096,11.264,3.3,1.1
+2026-12-30T19:19:09,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,4096,34.816,1.1,0.4
+2026-12-30T19:19:15,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,1,4096,6.144,6.0,2.0
+2026-12-30T19:19:15,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,4096,9.216,50.7,16.9
+2026-12-30T19:19:16,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,4096,13.312,35.1,11.7
+2026-12-30T19:19:16,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,4096,45.056,10.4,3.5
+2026-12-30T19:19:17,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16,4096,8.192,57.0,19.0
+2026-12-30T19:19:17,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,4096,20.48,179.6,59.9
+2026-12-30T19:19:17,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,4096,29.728,123.7,41.2
+2026-12-30T19:19:18,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,4096,87.04,42.3,14.1
+2026-12-30T19:19:18,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,128,4096,20.48,179.6,59.9
+2026-12-30T19:19:18,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,4096,80.896,181.6,60.5
+2026-12-30T19:19:18,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,4096,88.064,166.8,55.6
+2026-12-30T19:19:19,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,4096,219.136,67.0,22.3
+2026-12-30T19:19:19,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,512,4096,79.872,183.9,61.3
+2026-12-30T19:19:19,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,4096,266.24,220.6,73.5
+2026-12-30T19:19:19,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,4096,321.536,182.6,60.9
+2026-12-30T19:19:20,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,4096,1708.032,34.4,11.5
+2026-12-30T19:19:20,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,2048,4096,274.432,214.0,71.3
+2026-12-30T19:19:20,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,4096,524.288,224.0,74.7
+2026-12-30T19:19:20,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,4096,769.024,152.7,50.9
+2026-12-30T19:19:21,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,4096,5174.272,22.7,7.6
+2026-12-30T19:19:21,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,4096,4096,527.36,222.7,74.2
+2026-12-30T19:19:22,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,4096,1026.048,228.9,76.3
+2026-12-30T19:19:22,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,4096,1872.896,125.4,41.8
+2026-12-30T19:19:24,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,4096,10539.008,22.3,7.4
+2026-12-30T19:19:24,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,8192,4096,1035.264,226.9,75.6
+2026-12-30T19:19:24,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,4096,2049.024,229.3,76.4
+2026-12-30T19:19:25,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,4096,3745.792,125.4,41.8
+2026-12-30T19:19:27,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,4096,20996.096,22.4,7.5
+2026-12-30T19:19:28,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16384,4096,2024.448,232.0,77.3
+2026-12-30T19:19:28,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,1,8192,8.192,9.0,3.0
+2026-12-30T19:19:28,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,1,8192,13.312,5.5,1.8
+2026-12-30T19:19:29,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,1,8192,35.84,2.1,0.7
+2026-12-30T19:19:29,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,1,8192,11.264,6.5,2.2
+2026-12-30T19:19:30,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16,8192,10.24,91.2,30.4
+2026-12-30T19:19:30,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16,8192,17.376,53.7,17.9
+2026-12-30T19:19:30,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16,8192,47.104,19.8,6.6
+2026-12-30T19:19:31,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16,8192,15.36,60.8,20.3
+2026-12-30T19:19:31,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,128,8192,37.888,194.2,64.7
+2026-12-30T19:19:32,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,128,8192,50.176,146.6,48.9
+2026-12-30T19:19:32,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,128,8192,128.0,57.5,19.2
+2026-12-30T19:19:32,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,128,8192,45.056,163.3,54.4
+2026-12-30T19:19:32,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,512,8192,137.216,214.1,71.4
+2026-12-30T19:19:33,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,512,8192,167.936,174.9,58.3
+2026-12-30T19:19:33,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,512,8192,501.76,58.5,19.5
+2026-12-30T19:19:33,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,512,8192,157.696,186.3,62.1
+2026-12-30T19:19:33,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,2048,8192,519.168,226.2,75.4
+2026-12-30T19:19:34,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,2048,8192,775.168,151.5,50.5
+2026-12-30T19:19:34,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,2048,8192,5173.248,22.7,7.6
+2026-12-30T19:19:35,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,2048,8192,543.744,216.0,72.0
+2026-12-30T19:19:35,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,4096,8192,1012.704,232.0,77.3
+2026-12-30T19:19:35,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,4096,8192,1870.848,125.6,41.9
+2026-12-30T19:19:37,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,4096,8192,10513.408,22.3,7.4
+2026-12-30T19:19:37,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,4096,8192,1046.528,224.5,74.8
+2026-12-30T19:19:38,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,8192,8192,2003.968,234.4,78.1
+2026-12-30T19:19:38,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,8192,8192,3737.6,125.7,41.9
+2026-12-30T19:19:41,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,8192,8192,20948.992,22.4,7.5
+2026-12-30T19:19:41,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,8192,8192,2042.88,230.0,76.7
+2026-12-30T19:19:42,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine,16384,8192,3963.872,237.0,79.0
+2026-12-30T19:19:43,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,mine unfused,16384,8192,7449.6,126.1,42.0
+2026-12-30T19:19:48,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch unfused,16384,8192,41580.544,22.6,7.5
+2026-12-30T19:19:48,2a186a7,fused-v1-1024-threads,NVIDIA L4,cuda 13.0,2.14.1+cu130,fused_add_rmsnorm_quant,torch.compile,16384,8192,4038.656,232.6,77.5

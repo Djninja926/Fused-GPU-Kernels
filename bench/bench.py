@@ -85,11 +85,21 @@ def time_us(fn, warmup: int, iters: int, flush: torch.Tensor) -> float:
     return times[len(times) // 2]
 
 
+def compile_for_one_shape(f):
+    """torch.compile from a clean state, for fixed shapes only.
+
+    Otherwise a second shape makes PyTorch switch to generic code for any shape,
+    which can be slower and makes results depend on the order of the runs.
+    """
+    torch.compiler.reset()
+    return torch.compile(f, dynamic=False)
+
+
 def cases(kernel: str, tokens: int, hidden: int, use_compile: bool):
     """Yields (impl_name, fn, bytes_moved) for one kernel and shape."""
     dev = "cuda"
     fp8 = chk.fp8_dtype()
-    maybe_compile = (lambda f: torch.compile(f)) if use_compile else None
+    maybe_compile = compile_for_one_shape if use_compile else None
 
     if kernel == "residual_add":
         x = torch.randn(tokens, hidden, device=dev, dtype=torch.bfloat16)

@@ -232,3 +232,20 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Fused kernel v1: close the gap on small inputs, starting with more threads per block.
 2. Start the HIP port with `residual_add`.
+
+## 2026-12-30: Fused kernel v1
+
+**Done**
+
+* `fused_add_rmsnorm_quant` v1: 1024 threads per block. 68 tests passed on Colab. Tagged `fused_add_rmsnorm_quant-v1`.
+* Fixed the `torch.compile` baseline in `bench/bench.py`: each shape is now compiled from a clean state.
+
+**Results** (NVIDIA L4)
+
+* 8192 numbers per token: 1.37x faster at 1 token, 1.40x at 16 tokens, no real change from 2048 tokens up.
+* 4096 numbers per token: 1.14x faster at 1 token, but slower at 512 tokens (0.91x).
+
+**Next steps (in order)**
+
+1. Rerun the `torch.compile` comparison with the fixed benchmark.
+2. Write the HIP version of `residual_add`.

@@ -165,3 +165,21 @@ Format:
 - The fused kernel moves 1047 MB instead of 1897 MB, 1.81x less.
 - Its second loop reads the residual from the cache. Reading it from GPU memory again would have taken about 805 MB of reads.
 - Reads are 10 to 13% above the expected bytes in every kernel. Error correction (ECC), which is on for this L4, is a possible cause. Not confirmed.
+
+## fused_add_rmsnorm_quant v1: 1024 threads per block, 2026-12-30, NVIDIA L4
+- Change: 1024 threads per block instead of 256, and 32 slots for the warp sums instead of 8. A row of 8192 numbers (1024 groups) now takes 1 trip per thread in each loop instead of 4.
+- Result:
+
+| Tokens | Hidden 8192, v0 (us) | v1 (us) | Speedup | Hidden 4096, v0 (us) | v1 (us) | Speedup |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 11.26 | 8.19 | 1.37x | 8.19 | 7.17 | 1.14x |
+| 16 | 14.34 | 10.24 | 1.40x | 10.24 | 9.22 | 1.11x |
+| 128 | 39.94 | 37.89 | 1.05x | 21.50 | 20.48 | 1.05x |
+| 512 | 148.48 | 137.22 | 1.08x | 73.73 | 80.90 | 0.91x (slower) |
+| 2048 | 520.19 | 519.17 | 1.00x | 269.31 | 266.24 | 1.01x |
+| 16384 | 3993.60 | 3963.87 | 1.01x | 2024.45 | 2049.02 | 0.99x |
+
+- Why: fewer memory trips one after another, which matters when there are few tokens. Large inputs are limited by bandwidth.
+- Slower at 512 tokens x 4096: these rows have only 512 groups, so half of each block's threads are idle but still take up room on the GPU. That is a likely cause, not a confirmed one. Measured once.
+- Idea for later: choose the block size from the row length (512 threads for 4096 numbers, 1024 for 8192).
+- `torch.compile` problem: at 1 token x 8192 it took 7.17 us in the previous run and 11.26 us in this one. PyTorch switches to generic code for any shape after it has seen a second shape, so the result depended on which shapes ran before. The benchmark now compiles each shape from a clean state. The `torch.compile` times measured before this fix may be too slow, so do not use them for claims.
