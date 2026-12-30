@@ -10,7 +10,7 @@
 //   Loads and stores groups of 8 BF16 numbers (16 bytes), so H must be a multiple of 8.
 __global__ void rmsnorm_kernel(__hip_bfloat16* out, const __hip_bfloat16* x, const __hip_bfloat16* weight, int hidden, float eps) {
   const int wavefront_size = 64;
-  __shared__ float partial_sums[4]; // one slot per wavefront: 256 threads per block / 64
+  __shared__ float partial_sums[8]; // one slot per wavefront: 512 threads per block / 64
   int num_groups = hidden / 8;
   int row_start = blockIdx.x * num_groups;
   const uint4* x_groups = reinterpret_cast<const uint4*>(x);
@@ -38,14 +38,14 @@ __global__ void rmsnorm_kernel(__hip_bfloat16* out, const __hip_bfloat16* x, con
   }
   __syncthreads();
 
-  // thread 0 adds the wavefront sums and computes the rms
-  __shared__ float rms;
+  // thread 0 adds the wavefront sums and computes 1 / rms, so the loop below can multiply instead of divide
+  __shared__ float inverse_rms;
   if (threadIdx.x == 0) {
     float total_sum = 0;
     for (int i = 0; i < blockDim.x / wavefront_size; i++) total_sum += partial_sums[i];
-    rms = sqrtf(total_sum / hidden + eps);
+    inverse_rms = 1.0f / sqrtf(total_sum / hidden + eps);
   }
-  __syncthreads(); // wait till rms is fully calculated
+  __syncthreads(); // wait till inverse_rms is fully calculated
 
   for (int j = threadIdx.x; j < num_groups; j += blockDim.x) { // j is a group index: start at the thread index, jump by the block size
     uint4 out_group;
@@ -56,7 +56,7 @@ __global__ void rmsnorm_kernel(__hip_bfloat16* out, const __hip_bfloat16* x, con
     __hip_bfloat16* weight_nums = reinterpret_cast<__hip_bfloat16*>(&weight_group);
 
     for (int k = 0; k < 8; k++) {
-      out_nums[k] = __float2bfloat16((__bfloat162float(x_nums[k]) / rms) * __bfloat162float(weight_nums[k]));
+      out_nums[k] = __float2bfloat16((__bfloat162float(x_nums[k]) * inverse_rms) * __bfloat162float(weight_nums[k]));
     }
     out_groups[row_start + j] = out_group;
   }
@@ -77,7 +77,7 @@ torch::Tensor rmsnorm(const torch::Tensor& x, const torch::Tensor& weight, doubl
   // Kernel Launch
   const int64_t num_tokens = x.size(0);
   const int64_t hidden = x.size(1);
-  int threads_per_block = 256;
+  int threads_per_block = 512;
 
   TORCH_CHECK(hidden % 8 == 0, "hidden must be a multiple of 8");
   rmsnorm_kernel<<<num_tokens, threads_per_block, 0, stream>>>(reinterpret_cast<__hip_bfloat16*>(out.data_ptr<at::BFloat16>()), reinterpret_cast<const __hip_bfloat16*>(x.data_ptr<at::BFloat16>()), reinterpret_cast<const __hip_bfloat16*>(weight.data_ptr<at::BFloat16>()), hidden, eps);
