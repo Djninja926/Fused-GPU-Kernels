@@ -342,3 +342,15 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Rent an H100 for the final NVIDIA numbers, and compare block sizes there before changing the kernel again.
 2. Write the HIP version of `residual_add`.
+
+## 2026-12-30: README results, start of the HIP port
+
+**Done**
+
+* Rented an H100, but the host blocked `ncu`, so I deleted it before running any benchmark. Decided the L4 results are the final NVIDIA results.
+* README now has the L4 results, with a chart drawn by `bench/plot.py` from `results.csv`.
+
+**Next steps (in order)**
+
+1. Write the HIP version of `residual_add`.
+2. Write the other four HIP kernels, then rent an MI300X to test them.

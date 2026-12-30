@@ -173,7 +173,7 @@ The GPU project is complete on its own after week 4. If weeks 1 to 4 run late, t
 ## Hardware
 
 **NVIDIA: vast.ai.**
-- Develop on a cheaper card (an RTX 4090 or 5090 is plenty for learning), then do final benchmark runs on an H100. Keep the GPU name with every result, since peak bandwidth differs a lot between cards.
+- Optional since 2026-12-30: the final NVIDIA numbers come from the Colab L4. An H100 run can be added later. Keep the GPU name with every result, since peak bandwidth differs a lot between cards.
 - vast.ai instances are Docker containers. Pick a PyTorch image with the CUDA toolkit (`nvcc`) included.
 - **Check profiling on day one.** Nsight Compute needs access to GPU performance counters, which the host controls. Run `ncu` on a tiny kernel right after renting. If it fails with `ERR_NVGPUCTRPERM`, that host has counters locked: switch hosts. Event timing still works either way.
 - Stop or destroy instances when not in use; storage on stopped instances may still bill.

@@ -61,7 +61,7 @@ TPU kernels (JAX Pallas):
 * Laptop: Windows, no GPU. Shell commands for Windows cmd; quote paths (the folder name has spaces and `\&`). Locally, only read and edit code.
 * GPU machines: Linux, rented on vast.ai (NVIDIA) and an MI300X provider later. Clone to `~/Fused-GPU-Kernels`.
 * Build: `pip install -r requirements-dev.txt` then `pip install -e . --no-build-isolation`. Set `TORCH\_CUDA\_ARCH\_LIST` (e.g. `9.0` for H100, `8.9` for RTX 4090) or `PYTORCH\_ROCM\_ARCH=gfx942` for MI300X to keep builds fast.
-* Colab (included in my Google AI Pro plan): use an L4 GPU with `TORCH_CUDA_ARCH_LIST="8.9"` for building, tests, benchmarks and `ncu` profiling while developing (`ncu` confirmed working there 2026-12-30). Colab deletes files when a session ends, so save `results.csv` after each benchmark. Final numbers come from an H100 on vast.ai.
+* Colab (included in my Google AI Pro plan): use an L4 GPU with `TORCH_CUDA_ARCH_LIST="8.9"` for building, tests, benchmarks and `ncu` profiling while developing (`ncu` confirmed working there 2026-12-30). Colab deletes files when a session ends, so save `results.csv` after each benchmark. The final NVIDIA numbers are the L4 ones. An H100 run is optional (see `docs/DECISIONS.md`).
 * TPU machines: free Colab TPU first, a Google Cloud TPU v5e or v6e if Colab is not enough. Pallas interpret mode (`interpret=pltpu.InterpretParams()`) runs TPU kernels on a CPU, for correctness only, never for timing.
 * Profile: `ncu` (NVIDIA), `rocprofv3` or `rocprof-compute` (AMD), XProf (TPU).
 

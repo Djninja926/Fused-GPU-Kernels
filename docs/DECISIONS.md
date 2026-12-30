@@ -63,3 +63,11 @@ Newest at the bottom. Each entry: the decision, why, and what else was considere
 **Why.** These two do the same work on the same data layout as mine. Plain `reshape_and_cache` stores the cache in a different layout, so it would not be a fair comparison. `--no-deps` keeps the installed PyTorch, so every implementation runs on the same version.
 
 **Cost.** The vLLM version is pinned, so the numbers only describe vLLM 0.36.0. One small difference remains: vLLM rounds the normalized value to BF16 before quantizing, mine does not.
+
+## 2026-12-30: The L4 results are the final NVIDIA results
+
+**What.** Use the Colab L4 numbers in the README and on the resume. An H100 run is optional. This replaces the plan to rent an H100 for the final numbers.
+
+**Why.** Every comparison (PyTorch, `torch.compile`, vLLM) ran on the same GPU, so it is fair on the L4 too. The first rented H100 host blocked `ncu`, and time is better spent on the HIP port.
+
+**Cost.** No claims about HBM or data center GPUs. The best block sizes may differ on an H100. If I run one later, a host that blocks `ncu` is still fine for timing.
