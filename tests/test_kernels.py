@@ -16,7 +16,7 @@ from cuda_hip_kernels import vllm_baseline
 
 DEVICE = "cuda"  # also correct on ROCm builds of PyTorch
 TOKENS = [1, 7, 128, 1000]
-HIDDEN = [2056, 4096, 5120, 8192]  # 2056 = 8 * 257 catches tail handling bugs
+HIDDEN = [2056, 4096, 4104, 5120, 8192]  # 2056 = 8 * 257 and 4104 = 8 * 513 catch tail handling bugs
 
 
 def run_or_skip(fn, *args):

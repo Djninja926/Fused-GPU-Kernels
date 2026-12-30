@@ -16,10 +16,10 @@
 
 __global__ void fused_add_rmsnorm_quant_kernel(uint8_t* out, const __hip_bfloat16* x, __hip_bfloat16* residual, const __hip_bfloat16* weight, const float* scale, int hidden, float eps) {
   const int wavefront_size = 64;
-  __shared__ float partial_sums[16]; // one slot per wavefront, enough for the largest block (1024 threads)
+  __shared__ float partial_sums[16]; // one slot per wavefront, more than enough for the largest block (512 threads = 8 wavefronts)
   int num_groups = hidden / 8;
   int row_start = blockIdx.x * num_groups;
-  float scale_value = scale[0];
+  float inverse_scale = 1.0f / scale[0];
 
   uint2* out_groups = reinterpret_cast<uint2*>(out);
   const uint4* x_groups = reinterpret_cast<const uint4*>(x);
@@ -52,14 +52,14 @@ __global__ void fused_add_rmsnorm_quant_kernel(uint8_t* out, const __hip_bfloat1
   }
   __syncthreads();
 
-  // thread 0 adds the wavefront sums and computes the rms
-  __shared__ float rms;
+  // thread 0 adds the wavefront sums and computes 1 / rms, so the loop below can multiply instead of divide
+  __shared__ float inverse_rms;
   if (threadIdx.x == 0) {
     float total_sum = 0;
     for (int i = 0; i < blockDim.x / wavefront_size; i++) total_sum += partial_sums[i];
-    rms = sqrtf(total_sum / hidden + eps);
+    inverse_rms = 1.0f / sqrtf(total_sum / hidden + eps);
   }
-  __syncthreads(); // wait till rms is fully calculated
+  __syncthreads(); // wait till inverse_rms is fully calculated
 
   // normalize the new residual and convert it to FP8
   for (int j = threadIdx.x; j < num_groups; j += blockDim.x) { // j is a group index: start at the thread index, jump by the block size
@@ -71,7 +71,7 @@ __global__ void fused_add_rmsnorm_quant_kernel(uint8_t* out, const __hip_bfloat1
     __hip_bfloat16* weight_nums = reinterpret_cast<__hip_bfloat16*>(&weight_group);
 
     for (int k = 0; k < 8; k++) {
-      out_nums[k] = __hip_cvt_float_to_fp8((__bfloat162float(residual_nums[k]) / rms) * __bfloat162float(weight_nums[k]) / scale_value, __HIP_SATFINITE, __HIP_E4M3_FNUZ);
+      out_nums[k] = __hip_cvt_float_to_fp8((__bfloat162float(residual_nums[k]) * inverse_rms) * __bfloat162float(weight_nums[k]) * inverse_scale, __HIP_SATFINITE, __HIP_E4M3_FNUZ);
     }
     out_groups[row_start + j] = out_group;
   }
@@ -98,7 +98,7 @@ torch::Tensor fused_add_rmsnorm_quant(const torch::Tensor& x, torch::Tensor& res
   // Kernel Launch
   const int64_t num_tokens = x.size(0);
   const int64_t hidden = x.size(1);
-  int threads_per_block = std::min<int64_t>((hidden / 8 + 63) / 64 * 64, 1024); // one thread per group, in whole wavefronts
+  int threads_per_block = std::min<int64_t>((hidden / 8 + 63) / 64 * 64, 512); // one thread per group, in whole wavefronts
 
   TORCH_CHECK(hidden % 8 == 0, "hidden must be a multiple of 8");
   fused_add_rmsnorm_quant_kernel<<<num_tokens, threads_per_block, 0, stream>>>(reinterpret_cast<uint8_t*>(out.data_ptr()), reinterpret_cast<const __hip_bfloat16*>(x.data_ptr<at::BFloat16>()), reinterpret_cast<__hip_bfloat16*>(residual.data_ptr<at::BFloat16>()), reinterpret_cast<const __hip_bfloat16*>(weight.data_ptr<at::BFloat16>()), scale.data_ptr<float>(), hidden, eps);
