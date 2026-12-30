@@ -497,3 +497,25 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. `residual_add` v1: 16 numbers per thread instead of 8.
 2. Fused v1: at most 512 threads per block, and multiply by 1/rms and 1/scale instead of dividing.
 3. Rerun the tests. If the changes help, use them in `fp8_quant` and `rmsnorm`.
+
+## 2026-12-30: HIP v1 for three kernels
+
+**Done**
+
+* Wrote, tested and benchmarked v1 of `residual_add`, `rmsnorm` and the fused kernel on the MI300X.
+* Added rows of 4104 numbers to the tests.
+
+**Results**
+
+* 107 tests passed, 1 skipped, including the vLLM comparison that failed before the FP8 comparison was fixed.
+* At 16384 tokens and 8192 numbers per token: fused 356.9 to 317.6 us (1.12x faster than v0, 1.05x faster than vLLM), `rmsnorm` 212.0 to 178.1 us (1.19x faster).
+
+**Problems**
+
+* `residual_add` v1 is slower than v0: 361.8 against 243.2 us.
+
+**Next steps (in order)**
+
+1. `residual_add` v2: load both groups first, then add, then store. If it does not beat v0, go back to v0.
+2. `fp8_quant` v1: multiply by 1/scale instead of dividing.
+3. Measure the fused kernel against the best separate kernels, then add the AMD results to the README.

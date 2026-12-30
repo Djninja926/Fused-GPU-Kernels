@@ -309,3 +309,20 @@ Block size sweep: one run per size, so differences of a few percent can be noise
 - `rmsnorm` and the fused kernel do best with 512 threads on large inputs with 8192 numbers per token. With few tokens, 1024 is faster, because one row is then the whole wait: 7.7 against 10.5 us for `rmsnorm` with 1 token of 8192 numbers (1024 against 256 threads).
 - vLLM 0.36.0 (AMD build, median of three runs): its fused kernel is faster than mine at every size, taking 3 to 14% less time (335.6 against 354.4 us at 16384 tokens and 8192 numbers per token). Even at vLLM's own 256 threads mine takes 346.2 us, so block size is not the whole gap. A difference in the code, not tested yet: vLLM multiplies by 1/rms and 1/scale, while mine divides twice for every number.
 - `kv_cache_write` against vLLM: 1.02x to 1.16x faster from 16 to 4096 tokens, tied at 8192, and 4% slower at 16384, which is within the 5% spread between runs. The 2.73x gap from the H100 does not appear here.
+
+## 2026-12-30: HIP v1 on the MI300X
+
+Median of three runs. My kernels differed by at most 4.3% between runs. At 16384 tokens and 8192 numbers per token:
+
+| Kernel | Change | v0 (us) | v1 (us) | v1 share of peak | Best other version (us) |
+| --- | --- | --- | --- | --- | --- |
+| `residual_add` | 16 numbers per thread instead of 8 | 243.2 | 361.8 | 42.0% | 190.2 (PyTorch eager) |
+| `rmsnorm` | multiply by 1/rms, 512 threads instead of 256 | 212.0 | 178.1 | 56.8% | 172.5 (`torch.compile`) |
+| `fused_add_rmsnorm_quant` | multiply by 1/rms and 1/scale, at most 512 threads instead of 1024 | 356.9 | 317.6 | 55.8% | 334.6 (vLLM 0.36.0) |
+
+- Removing the division from the inner loop helps by itself. With rows of 4096 numbers, fused v0 already used 512 threads, so the division is the only difference there: v1 is 1.06x to 1.16x faster.
+- Fused v1 is now 1.01x to 1.10x faster than vLLM at every size except 1 token of 8192 numbers, where it is about 1% slower. Against `torch.compile` it is 1.04x to 1.23x faster from 2048 tokens up.
+- `rmsnorm` v1 is 1.09x to 1.38x faster than v0. From 2048 tokens up it is within 5% of `torch.compile`, usually slightly behind it.
+- `residual_add` v1 is a failed experiment: from 512 tokens up it takes 8 to 49% longer than v0. Doing twice the work per thread is not enough by itself.
+- Likely reason, not tested yet: v1 loads a group, adds, stores it, and only then loads the next group, so each thread waits for memory twice in a row. PyTorch also gives each thread 16 numbers on this chip, but it loads all of them first, then adds, then stores.
+- The fused kernel is 2.16x faster than my three separate kernels here, but part of that comes from `residual_add` getting slower, so it should not be quoted.
