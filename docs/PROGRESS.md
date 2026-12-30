@@ -200,3 +200,19 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Write the fused kernel.
 2. Profile the kernels with `ncu` on Colab.
+
+## 2026-12-30: Fused kernel
+
+**Done**
+
+* `fused_add_rmsnorm_quant` v0. All 68 tests passed on Colab, none skipped, so every CUDA kernel is now written. Tagged `fused_add_rmsnorm_quant-v0`.
+* The fused benchmark now also times my three separate kernels in a row (`mine unfused`).
+
+**Results** (NVIDIA L4, 8192 numbers per token)
+
+* 16384 tokens: 7450 to 3994 us (1.86x), 78.4% of peak. 512 tokens: 1.12x. 1 token: 1.18x.
+
+**Next steps (in order)**
+
+1. Measure the `torch.compile` baseline and the fused kernel's memory traffic with `ncu`.
+2. Start the HIP port with `residual_add`.

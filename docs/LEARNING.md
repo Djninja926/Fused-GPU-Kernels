@@ -119,3 +119,23 @@ Format:
 - Mostly a null result. Of 16 shapes, only two improved by more than 1%: 128 tokens x 8192 (2 timer steps of about 1 us) and 16 tokens x 4096 (1 timer step). Each was measured once, so they could be noise.
 - The prediction of 1 to 2 us on small inputs was wrong. A likely reason (estimate, not profiled): 256 adds in a row take roughly 0.5 us, which is less than one timer step.
 - Nsight Compute: not profiled yet.
+
+## fused_add_rmsnorm_quant v0: three kernels in one, 2026-12-30, NVIDIA L4
+- Change: one kernel adds, normalizes and converts to FP8, instead of three kernels in a row. "Separate" below is my own residual_add v1, rmsnorm v2 and fp8_quant v1 called back to back.
+- Result (hidden 8192). % of peak uses the fused kernel's minimum traffic for both:
+
+| Tokens | Separate (us) | Fused (us) | Speedup | % of peak, separate to fused |
+| --- | --- | --- | --- | --- |
+| 1 | 13.31 | 11.26 | 1.18x | 1.8 to 2.2 |
+| 16 | 17.41 | 14.34 | 1.21x | 17.9 to 21.7 |
+| 128 | 50.18 | 39.94 | 1.26x | 48.9 to 61.4 |
+| 512 | 166.91 | 148.48 | 1.12x | 58.7 to 65.9 |
+| 2048 | 786.43 | 520.19 | 1.51x | 49.8 to 75.3 |
+| 4096 | 1870.85 | 1021.95 | 1.83x | 41.9 to 76.6 |
+| 8192 | 3734.53 | 2024.45 | 1.84x | 41.9 to 77.4 |
+| 16384 | 7449.60 | 3993.60 | 1.86x | 42.0 to 78.4 |
+
+- Why: 7 bytes of memory traffic per number instead of 13, which predicts 1.86x when bandwidth is the limit.
+- Why less at 512 tokens: the data passed between the separate kernels (8 MiB per tensor) probably stays in the L2 cache, so they skip much of the traffic that fusion removes. Not profiled yet.
+- Against PyTorch eager (three steps): 3.1x at 1 token, 10.4x at 16384 tokens. `torch.compile` can fuse steps too and has not been measured, so this is not the fairest comparison.
+- Each shape was measured once.
