@@ -132,3 +132,24 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. `fp8_quant-v1`: load 8 BF16 numbers (16 bytes), store 8 FP8 numbers (8 bytes).
 2. `kv_cache_write-v1`: the same change.
 3. Come back to RMSNorm with a warp-shuffle reduction, then write the fused kernel.
+
+## 2026-12-30: FP8 quantize v1
+
+**Done**
+
+* `fp8_quant-v1`: loads 8 BF16 numbers and stores 8 FP8 numbers at a time. Passes on Colab (52 passed), tagged.
+
+**Results** (NVIDIA L4, hidden size 8192)
+
+* 128 tokens: 25.6 to 21.5 us (1.19x). 2048 tokens: 251.9 to 231.4 us (1.08x).
+* Slower at large sizes: 16384 tokens went from 1645 to 1739 us (5.7% more time).
+
+**Problems**
+
+* The slowdown at large sizes is unexplained. Both versions need repeat runs in the same session to confirm it.
+
+**Next steps (in order)**
+
+1. Repeat `fp8_quant` v0 and v1 at 8192 and 16384 tokens. If the slowdown holds, profile both.
+2. `kv_cache_write-v1`: copy 8 BF16 numbers at a time.
+3. Come back to RMSNorm with a warp-shuffle reduction, then write the fused kernel.

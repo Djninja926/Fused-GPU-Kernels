@@ -49,3 +49,21 @@ Format:
 - The only clear gain is at 128 tokens: 1.11x at hidden 8192 and 1.15x at hidden 4096. Everything else is within noise (the 16-token change is one 1 us timer step). v1 is within 1% of PyTorch at every size.
 - Why: probably fewer threads and blocks to launch for the same bytes. Not confirmed with a profile. There was no long chain of loads per thread to shorten, unlike RMSNorm, so the gain is much smaller. Large inputs are limited by memory bandwidth.
 - Nsight Compute: v1 not profiled yet.
+
+## fp8_quant-v1 (load 8 BF16, store 8 FP8 at a time), 2026-12-30, NVIDIA L4
+- Change: each thread loads a `uint4` (16 bytes, 8 BF16 numbers) and stores a `uint2` (8 bytes, 8 FP8 numbers). The box size has to match the bytes it holds, because it also sets the distance between groups.
+- Result, hidden 8192:
+
+| Tokens | v0 (us) | v1 (us) | v0 time / v1 time | % of peak, v0 to v1 |
+| --- | --- | --- | --- | --- |
+| 1 | 5.12 | 5.12 | 1.00x | 1.6 to 1.6 |
+| 128 | 25.60 | 21.50 | 1.19x | 41.0 to 48.8 |
+| 512 | 71.68 | 65.54 | 1.09x | 58.5 to 64.0 |
+| 2048 | 251.90 | 231.42 | 1.08x | 66.6 to 72.5 |
+| 4096 | 466.94 | 445.44 | 1.04x | 71.9 to 75.3 |
+| 8192 | 858.11 | 877.57 | 0.97x (slower) | 78.2 to 76.5 |
+| 16384 | 1644.54 | 1738.75 | 0.94x (slower) | 81.6 to 77.2 |
+
+- Mixed result: faster in the middle sizes, slower at the largest ones. The slowdown is probably real, because PyTorch's times at those sizes moved by less than 1% between the runs, but each version has only been measured once.
+- Why: the middle sizes probably gain from launching 8 times fewer blocks, as in residual_add. The slowdown at large sizes is not explained yet.
+- Nsight Compute: not profiled yet.
