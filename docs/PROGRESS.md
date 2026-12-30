@@ -73,3 +73,28 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. Run all tests on Colab, which checks `kv_cache_write` v0 and the new folder layout.
 2. Rent an RTX 4090, check `ncu`, run `python bench/bench.py --kernel all --label v0-baseline --compile`, tag the v0 kernels.
 3. Optimize one kernel at a time, then write the fused kernel.
+
+## 2026-12-30: v0 baseline measured
+
+**Done**
+
+* All four v0 kernels pass on Colab: 52 passed. This also confirms that the CUDA files build from `kernels/cuda`.
+* Ran the v0 baseline on an NVIDIA L4 (`results/NVIDIA_L4/results.csv`) and confirmed that `ncu` works on Colab.
+
+**Results** (16384 tokens; hidden size 8192, except the KV write, which has 1024 numbers per token)
+
+| Kernel | Time (us) | % of 300 GB/s peak | PyTorch eager (us) |
+| --- | --- | --- | --- |
+| `residual_add` | 3463 | 77.5 | 3405 |
+| `rmsnorm` | 2279 | 78.5 | 22753 |
+| `fp8_quant` | 1645 | 81.6 | 15409 |
+| `kv_cache_write` | 631 | 71.0 | 1394 |
+
+* PyTorch eager runs RMSNorm and FP8 as several separate operations, so those gaps are not a fair measure of kernel quality. `torch.compile` has not been measured yet.
+* `residual_add` is slower than PyTorch at 128 tokens (38.9 vs 34.8 us at hidden 8192).
+* RMSNorm with 1 token at hidden 8192 takes 31.7 us, against 6.1 us for `residual_add`. Doubling the hidden size from 4096 adds 12.3 us, so most of the time grows with the loop length rather than being fixed cost.
+
+**Next steps (in order)**
+
+1. `rmsnorm-v1`: load and store 8 BF16 numbers at a time.
+2. Continue optimizing one change at a time, then write the fused kernel.

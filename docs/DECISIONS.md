@@ -47,3 +47,11 @@ Newest at the bottom. Each entry: the decision, why, and what else was considere
 **Cost.** Fixes to shared logic have to be made in both the CUDA and HIP files. The converted CUDA code is no longer a free starting point on AMD, though PyTorch's converter can still be run by hand to compare.
 
 **Naming.** In the KV cache code, the cache's fixed-size chunks are called pages (vLLM calls them blocks), so "block" always means a thread block.
+
+## 2026-12-30: Develop on the Colab L4, rent only for final numbers
+
+**What.** Optimize on the Colab L4 instead of a rented RTX 4090. Rent an H100 on vast.ai for the final NVIDIA numbers.
+
+**Why.** `ncu` can read the GPU counters on Colab, which was the main reason to rent. The L4 is already paid for, and its results are scored against its own peak (300 GB/s).
+
+**Cost.** Colab sessions are temporary, so results must be saved each time. The L4 is a low-power card, so its best settings may not be the best ones on an H100. Re-check them there.
