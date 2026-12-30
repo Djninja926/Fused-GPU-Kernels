@@ -1,7 +1,8 @@
 """Builds the kernels as a PyTorch extension: cuda_hip_kernels._C.
 
-On a CUDA build of PyTorch this compiles with nvcc. On a ROCm build, PyTorch
-converts the .cu sources to HIP automatically and compiles with hipcc.
+On a CUDA build of PyTorch this compiles kernels/cuda/*.cu with nvcc. On a ROCm
+build it compiles kernels/rocm/*.hip with hipcc. kernels/tpu is plain Python and
+is not part of this build.
 
 Build:  pip install -e . --no-build-isolation
 Faster: set TORCH_CUDA_ARCH_LIST (e.g. "9.0" for H100, "8.9" for RTX 4090)
@@ -14,14 +15,9 @@ from torch.utils.cpp_extension import BuildExtension, CUDAExtension
 
 IS_ROCM = torch.version.hip is not None
 
-sources = [
-    "kernels/bindings.cpp",
-    "kernels/residual_add.cu",
-    "kernels/rmsnorm.cu",
-    "kernels/fp8_quant.cu",
-    "kernels/kv_cache_write.cu",
-    "kernels/fused_add_rmsnorm_quant.cu",
-]
+KERNELS = ["residual_add", "rmsnorm", "fp8_quant", "kv_cache_write", "fused_add_rmsnorm_quant"]
+folder, ext = ("rocm", "hip") if IS_ROCM else ("cuda", "cu")
+sources = ["kernels/bindings.cpp"] + [f"kernels/{folder}/{k}.{ext}" for k in KERNELS]
 
 # The "nvcc" key is passed to hipcc on ROCm builds.
 gpu_flags = ["-O3"]

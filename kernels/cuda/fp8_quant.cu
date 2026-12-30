@@ -4,10 +4,8 @@
 //   out[i] = fp8( clamp( x[i] / scale, -FP8_MAX, FP8_MAX ) )
 //   x:     BF16 [num_tokens, hidden], contiguous
 //   scale: FP32 tensor with one element
-//   out:   FP8 E4M3, same shape. The dtype comes from the caller:
-//            NVIDIA (and MI350+): torch.float8_e4m3fn,   FP8_MAX = 448
-//            MI300X (gfx942):     torch.float8_e4m3fnuz, FP8_MAX = 240
-//   Round to nearest. Keep the ROCm differences behind #ifdef USE_ROCM.
+//   out:   FP8 E4M3 (torch.float8_e4m3fn), same shape, FP8_MAX = 448
+//   Round to nearest. The MI300X version (FP8_MAX = 240) is in ../rocm/fp8_quant.hip.
 
 __global__ void fp8_quant_kernel(uint8_t* out, const __nv_bfloat16* x, const float* scale, int size) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
@@ -27,8 +25,6 @@ torch::Tensor fp8_quant(const torch::Tensor& x, const torch::Tensor& scale, at::
   const at::cuda::OptionalCUDAGuard guard(x.device());
   cudaStream_t stream = at::cuda::getCurrentCUDAStream();
   auto out = torch::empty(x.sizes(), x.options().dtype(out_dtype));
-
-  // FP8 output pointer as raw bytes: reinterpret_cast<uint8_t*>(out.data_ptr())
 
   // Kernel Launch
   int size = x.numel();

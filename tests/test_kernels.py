@@ -72,12 +72,12 @@ def test_fp8_quant(tokens, hidden):
 
 @pytest.mark.parametrize("tokens", [1, 37, 512])
 def test_kv_cache_write(tokens):
-    heads, head_size, block_size = 8, 128, 16
-    num_blocks = (tokens + block_size - 1) // block_size + 4
+    heads, head_size, page_size = 8, 128, 16
+    num_pages = (tokens + page_size - 1) // page_size + 4
     key, value = make((tokens, heads, head_size)), make((tokens, heads, head_size))
-    slots = torch.randperm(num_blocks * block_size, device=DEVICE)[:tokens]
+    slots = torch.randperm(num_pages * page_size, device=DEVICE)[:tokens]
     slots[::5] = -1  # some padding tokens
-    kc = torch.zeros((num_blocks, block_size, heads, head_size), device=DEVICE, dtype=torch.bfloat16)
+    kc = torch.zeros((num_pages, page_size, heads, head_size), device=DEVICE, dtype=torch.bfloat16)
     vc = torch.zeros_like(kc)
     kc_ref, vc_ref = kc.clone(), vc.clone()
 

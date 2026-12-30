@@ -28,19 +28,19 @@ The same rule covers TPU kernels: I write the `pl.kernel` function, the pipeline
 
 ## Layout
 
-* `kernels/<kernel>.cu`: one file per kernel. Overwritten as it improves; git tags keep old versions.
-* `kernels/common.h`: shared checks and includes. `kernels/bindings.cpp`: exposes kernels to Python.
+* `kernels/cuda/<kernel>.cu` (NVIDIA), `kernels/rocm/<kernel>.hip` (AMD), `kernels/tpu/<kernel>.py` (Google): one file per kernel and vendor. Overwritten as it improves; git tags keep old versions.
+* `kernels/cuda/common.h`, `kernels/rocm/common.h`: shared checks and includes. `kernels/bindings.cpp`: exposes the CUDA or HIP kernels to Python. `setup.py` picks the folder that matches the PyTorch build.
 * `cuda\_hip\_kernels/reference.py`: PyTorch reference for every kernel (ground truth for tests, baseline for benchmarks).
-* `tests/`: pytest, every kernel vs its reference.
+* `tests/test_kernels.py`: every CUDA or HIP kernel vs its reference. `tests/test_tpu_kernels.py`: every TPU kernel vs `kernels/tpu/reference.py`, on a TPU or on any CPU through interpret mode.
 * `bench/bench.py`: shape sweep, appends results to `results/<gpu>/results.csv`.
-* `tpu/` (created when the TPU phase starts): `kernels/<kernel>.py`, plus its own JAX reference, tests and benchmark. Separate from the PyTorch extension, which TPUs cannot use.
+* `kernels/tpu/` is plain Python (`requirements-tpu.txt`), separate from the PyTorch extension. Its benchmark gets written when the TPU phase starts.
 * `docs/`: plan, progress, decisions, `LEARNING.md` (what each optimization taught me).
 
 ## Kernel style
 
 * Inside `\_\_global\_\_` functions use raw pointers and plain types (`\_\_nv\_bfloat16`, `float`), not torch types. Torch stays in the host wrappers. This keeps kernels portable to a plain CMake harness later.
 * Accumulate in FP32.
-* ROCm differences go behind `#ifdef USE\_ROCM`. On MI300X (gfx942), PyTorch's FP8 type is `float8\_e4m3fnuz`, not `float8\_e4m3fn`.
+* HIP kernels are written by hand in `kernels/rocm`, not converted by PyTorch. No `#ifdef USE\_ROCM` in the CUDA files. On MI300X (gfx942), PyTorch's FP8 type is `float8\_e4m3fnuz`, not `float8\_e4m3fn`.
 
 TPU kernels (JAX Pallas):
 
@@ -53,7 +53,7 @@ TPU kernels (JAX Pallas):
 1. Change the kernel (overwrite the file).
 2. `pytest tests -q` must pass.
 3. `python bench/bench.py --kernel <name> --label <name>-v<N>-<short-desc>`
-4. Commit kernel and results together, then `git tag <name>-v<N>` (`tpu-<name>-v<N>` for TPU kernels, which use the tests and benchmark in `tpu/`).
+4. Commit kernel and results together, then `git tag <name>-v<N>` (`tpu-<name>-v<N>` for TPU kernels, `rocm-<name>-v<N>` for HIP kernels).
 5. Add a line to `docs/LEARNING.md`: what changed, before and after numbers, why it helped (or didn't).
 
 ## Environment

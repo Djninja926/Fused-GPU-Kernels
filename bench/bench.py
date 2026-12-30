@@ -46,7 +46,7 @@ PEAK_GBPS = [
 
 TOKENS = [1, 16, 128, 512, 2048, 4096, 8192, 16384]
 HIDDEN = [4096, 8192]
-KV_HEADS, HEAD_SIZE, BLOCK_SIZE = 8, 128, 16
+KV_HEADS, HEAD_SIZE, PAGE_SIZE = 8, 128, 16
 EPS = 1e-6
 
 
@@ -124,10 +124,10 @@ def cases(kernel: str, tokens: int, hidden: int, use_compile: bool):
         # `hidden` is unused here; the shape is set by heads and head size.
         key = torch.randn(tokens, KV_HEADS, HEAD_SIZE, device=dev, dtype=torch.bfloat16)
         value = torch.randn_like(key)
-        num_blocks = (tokens + BLOCK_SIZE - 1) // BLOCK_SIZE + 1
-        kc = torch.zeros(num_blocks, BLOCK_SIZE, KV_HEADS, HEAD_SIZE, device=dev, dtype=torch.bfloat16)
+        num_pages = (tokens + PAGE_SIZE - 1) // PAGE_SIZE + 1
+        kc = torch.zeros(num_pages, PAGE_SIZE, KV_HEADS, HEAD_SIZE, device=dev, dtype=torch.bfloat16)
         vc = torch.zeros_like(kc)
-        slots = torch.randperm(num_blocks * BLOCK_SIZE, device=dev)[:tokens]
+        slots = torch.randperm(num_pages * PAGE_SIZE, device=dev)[:tokens]
         nbytes = 4 * tokens * KV_HEADS * HEAD_SIZE * BF16 + tokens * 8
         yield "ours", lambda: chk.kv_cache_write(key, value, kc, vc, slots), nbytes
         yield "torch", lambda: ref.kv_cache_write(key, value, kc, vc, slots), nbytes

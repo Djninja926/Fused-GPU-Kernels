@@ -1,16 +1,16 @@
 #pragma once
 
-// Shared includes and input checks for the host wrappers.
+// Shared includes and input checks for the HIP host wrappers. NVIDIA version: ../cuda/common.h
 // Kernels themselves should use raw pointers and plain types, not torch types.
 
 #include <torch/extension.h>
-#include <ATen/cuda/CUDAContext.h>
-#include <c10/cuda/CUDAGuard.h>
-#include <cuda_runtime.h>
-#include <cuda_bf16.h>  // __nv_bfloat16; becomes hip_bf16.h on ROCm builds
-#ifndef USE_ROCM
-#include <cuda_fp8.h>   // __nv_cvt_float_to_fp8; the HIP port needs its own version
-#endif
+// PyTorch renames its headers for ROCm but keeps its at::cuda:: and C10_CUDA_ names,
+// so the wrappers still use those. Checked against the converter in PyTorch 2.14.1.
+#include <ATen/hip/HIPContext.h>
+#include <c10/hip/HIPGuard.h>
+#include <hip/hip_runtime.h>
+#include <hip/hip_bf16.h>  // __hip_bfloat16
+#include <hip/hip_fp8.h>   // __hip_cvt_float_to_fp8
 
 #define CHECK_CUDA(x) TORCH_CHECK((x).is_cuda(), #x " must be on the GPU")
 #define CHECK_CONTIGUOUS(x) TORCH_CHECK((x).is_contiguous(), #x " must be contiguous")

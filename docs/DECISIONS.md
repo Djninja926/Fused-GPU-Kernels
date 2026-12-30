@@ -37,3 +37,13 @@ Newest at the bottom. Each entry: the decision, why, and what else was considere
 **Separate `tpu/` folder.** The PyTorch CUDA/HIP extension cannot build for TPU, so the TPU kernels get their own reference, tests and benchmark. Results use the same CSV columns where they apply.
 
 **Risk.** XLA already fuses simple element-wise chains, so the Pallas kernels may only match `jax.jit`, or lose to it. That gets reported either way.
+
+## 2026-12-29: One folder per vendor
+
+**What.** `kernels/cuda`, `kernels/rocm` and `kernels/tpu`, each with its own file per kernel. This replaces the 2026-12-21 idea of letting PyTorch convert the `.cu` files to HIP with `#ifdef USE_ROCM` for differences, and the 2026-12-27 plan for a top-level `tpu/` folder.
+
+**Why.** I write the HIP versions myself, so the port teaches HIP and each file can be tuned for its own hardware (64-wide wavefronts, a different FP8 type) without `#ifdef`s.
+
+**Cost.** Fixes to shared logic have to be made in both the CUDA and HIP files. The converted CUDA code is no longer a free starting point on AMD, though PyTorch's converter can still be run by hand to compare.
+
+**Naming.** In the KV cache code, the cache's fixed-size chunks are called pages (vLLM calls them blocks), so "block" always means a thread block.

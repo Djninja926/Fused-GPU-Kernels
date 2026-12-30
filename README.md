@@ -1,14 +1,14 @@
 # Fused GPU Kernels
 
-Hand-written kernels for LLM inference on three kinds of hardware: CUDA for NVIDIA GPUs, HIP for AMD GPUs, and JAX Pallas for Google TPUs. The goal is to fuse several small steps into one kernel and measure the result against each chip's memory bandwidth limit.
+Hand-written kernels for LLM inference on three kinds of hardware: CUDA for NVIDIA GPUs, HIP for AMD GPUs, and JAX Pallas for Google TPUs. The goal is to fuse several small steps into one kernel, measure the result against each chip's memory bandwidth limit and learn about the process of writing and optimizing GPU/TPU kernels especially considering hardware constraints.
 
 **Status:** in progress (winter 2026-27). Results will appear here as each kernel is optimized.
 
-| Stage | Hardware | Written in | Status |
-| --- | --- | --- | --- |
-| 1 | NVIDIA GPUs | CUDA C++ | In progress |
-| 2 | AMD MI300X | HIP, ported from the CUDA code | Planned |
-| 3 | Google TPUs | JAX Pallas, redesigned for TPU | Planned |
+| Stage | Hardware | Written in | Folder | Status |
+| --- | --- | --- | --- | --- |
+| 1 | NVIDIA GPUs | CUDA C++ | `kernels/cuda` | In progress |
+| 2 | AMD MI300X | HIP, ported from the CUDA code | `kernels/rocm` | Planned |
+| 3 | Google TPUs | JAX Pallas, redesigned for TPU | `kernels/tpu` | Planned |
 
 ## Kernels
 

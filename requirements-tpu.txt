@@ -1,0 +1,4 @@
+# For kernels/tpu only. Needs Python 3.12 or newer. The Pallas API changes often, so JAX is pinned.
+# On a TPU machine:  pip install "jax[tpu]==0.12.2" pytest
+jax==0.12.2
+pytest

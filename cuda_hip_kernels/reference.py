@@ -1,7 +1,7 @@
 """PyTorch reference implementations.
 
 These are the ground truth for tests and the "torch" baseline in benchmarks.
-They follow the same contracts as the comments at the top of each kernels/*.cu file.
+They follow the same contracts as the comments at the top of each kernels/cuda/*.cu and kernels/rocm/*.hip file.
 """
 
 import torch
@@ -23,13 +23,13 @@ def fp8_quant(x: torch.Tensor, scale: torch.Tensor, out_dtype: torch.dtype) -> t
 
 
 def kv_cache_write(key, value, key_cache, value_cache, slot_mapping) -> None:
-    block_size = key_cache.shape[1]
+    page_size = key_cache.shape[1]
     valid = slot_mapping >= 0
     slots = slot_mapping[valid]
-    blocks = slots // block_size
-    offsets = slots % block_size
-    key_cache[blocks, offsets] = key[valid]
-    value_cache[blocks, offsets] = value[valid]
+    pages = slots // page_size
+    offsets = slots % page_size
+    key_cache[pages, offsets] = key[valid]
+    value_cache[pages, offsets] = value[valid]
 
 
 def fused_add_rmsnorm_quant(x, residual, weight, scale, eps: float, out_dtype: torch.dtype):

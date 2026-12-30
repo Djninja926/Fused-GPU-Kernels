@@ -49,3 +49,27 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 5. Learn reductions, then `rmsnorm` v0. Then `fp8_quant` v0 and `kv_cache_write` v0.
 6. Run `python bench/bench.py --kernel all --label v0-baseline --compile`.
 7. Later, in order: optimize, fuse, port to HIP, then TPU.
+
+## 2026-12-29: All four v0 kernels written, one folder per vendor
+
+**Done**
+
+* Wrote `residual_add`, `rmsnorm` and `fp8_quant` v0. Wrote `kv_cache_write` v0, which passed review but has not been compiled or run yet.
+* Added a small-value RMSNorm test that catches `eps` outside the square root.
+* Split `kernels/` into `cuda`, `rocm` and `tpu`. The ROCm and TPU files are stubs with contracts and no kernels.
+* Added a JAX reference and tests for the TPU kernels.
+
+**Results**
+
+* Colab, PyTorch 2.14.1, CUDA 13.0: 49 tests passed (16 residual add, 17 RMSNorm, 16 FP8). Correctness only, no benchmarks yet.
+* TPU tests on a laptop CPU: 27 skipped with the stubs, 27 passed with the reference standing in for the kernels. Deliberately wrong kernels failed.
+
+**Problems**
+
+* The CUDA files have not been rebuilt since the move. The ROCm stubs have never been compiled.
+
+**Next steps (in order)**
+
+1. Run all tests on Colab, which checks `kv_cache_write` v0 and the new folder layout.
+2. Rent an RTX 4090, check `ncu`, run `python bench/bench.py --kernel all --label v0-baseline --compile`, tag the v0 kernels.
+3. Optimize one kernel at a time, then write the fused kernel.
