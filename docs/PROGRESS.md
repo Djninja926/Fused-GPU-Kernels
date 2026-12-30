@@ -399,3 +399,18 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Write `kv_cache_write` in HIP.
 2. Write the fused kernel in HIP, then rent an MI300X to test all five.
+
+## 2026-12-30: HIP KV cache write written
+
+**Done**
+
+* Wrote the HIP version of `kv_cache_write`, with the same algorithm as CUDA v1. Only the type names changed, because the kernel copies numbers without doing any math.
+
+**Results**
+
+* None yet. Reviewed by reading only. Not compiled or run on an AMD GPU.
+
+**Next steps (in order)**
+
+1. Write the fused kernel in HIP.
+2. Rent an MI300X to test and benchmark all five.

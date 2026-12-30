@@ -11,6 +11,7 @@
 //   key_cache, value_cache: BF16 [num_pages, page_size, num_kv_heads, head_size], written in place
 //   slot_mapping:           INT64 [num_tokens]
 //   Copies groups of 8 BF16 numbers (16 bytes), so num_kv_heads * head_size must be a multiple of 8.
+
 __global__ void kv_cache_write_kernel(__nv_bfloat16* key_cache, __nv_bfloat16* value_cache, const __nv_bfloat16* key, const __nv_bfloat16* value, const int64_t* slot_mapping, int groups_per_token) {
   int64_t token = blockIdx.x; // one block per token
   int64_t row_start = token * groups_per_token;
