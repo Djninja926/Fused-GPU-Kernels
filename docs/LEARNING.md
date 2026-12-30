@@ -237,3 +237,23 @@ Format:
 - The slow spot: vLLM uses 256 threads per block from 256 tokens up. At 512 tokens x 4096 it takes 73.73 us, the same as my v0 with 256 threads. So the block size very likely explains it.
 - With 8192 numbers per token, 1024 threads (v1) was at least as fast as 256 (v0) at every size.
 - Measured once.
+
+## fused_add_rmsnorm_quant v2: block size from the row length (NVIDIA L4)
+
+- Change: one thread per group of 8 numbers, in whole warps, 1024 at most. Rows of 4096 numbers get 512 threads per block instead of 1024. Rows of 8192 still get 1024.
+- Rows of 4096 numbers (us). v0 was measured once, v1 three times, v2 twice, vLLM three times:
+
+| Tokens | v0 (256 threads) | v1 (1024 threads) | v2 (512 threads) | vLLM 0.36.0 |
+| --- | --- | --- | --- | --- |
+| 1 | 8.19 | 7.17 | 7.17 | 7.17 |
+| 16 | 10.24 | 9.22 | 9.22 | 9.15 to 9.22 |
+| 128 | 21.50 | 20.48 to 21.50 | 19.46 to 20.48 | 23.55 to 25.60 |
+| 512 | 73.73 | 78.85 to 80.90 | 77.82 to 78.85 | 73.73 to 74.75 |
+| 2048 | 269.31 | 266.24 | 266.24 | 268.29 |
+| 4096 | 517.12 | 514.05 to 530.43 | 515.07 to 516.10 | 512.00 to 513.02 |
+| 8192 | 1022.98 | 1026.05 to 1032.19 | 1025.02 to 1026.05 | 1015.81 to 1017.86 |
+| 16384 | 2024.45 | 2049.02 to 2053.12 | 2032.64 | 2014.21 to 2015.23 |
+
+- Mostly a null result. The goal was about 73.7 us at 512 tokens, and v2 is still 4 to 7% slower than vLLM there. The other gains over v1 are 1% or less, or about one timer step (1 us).
+- Rows of 8192 numbers did not change, as expected.
+- What it taught me: idle threads were not the main cost. v2 removed them and 512 tokens hardly got faster, while 256 threads per block did fix it. Why 256 is better at that size is not known yet.

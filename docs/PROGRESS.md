@@ -322,3 +322,23 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. Test and benchmark v2 on Colab, then tag it.
 2. Rent an H100 for the final NVIDIA numbers.
 3. Write the HIP version of `residual_add`.
+
+## 2026-12-30: Fused kernel v2 measured
+
+**Done**
+
+* Ran v2 on Colab. 87 tests passed, 1 skipped. Tagged `fused_add_rmsnorm_quant-v2`.
+
+**Results** (NVIDIA L4)
+
+* Mostly a null result. 512 tokens x 4096 went from 78.8 to 80.9 us (v1) to 77.8 to 78.8 us (v2). The goal was about 73.7 us, so v2 is still 4 to 7% slower than vLLM at that size.
+* No size got slower beyond the variation between runs. Rows of 8192 numbers did not change, as expected.
+
+**Problems**
+
+* Idle threads were not the main cause of the slow spot. 256 threads per block is faster there, and the reason is not known yet.
+
+**Next steps (in order)**
+
+1. Rent an H100 for the final NVIDIA numbers, and compare block sizes there before changing the kernel again.
+2. Write the HIP version of `residual_add`.
