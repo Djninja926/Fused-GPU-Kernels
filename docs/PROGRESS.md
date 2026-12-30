@@ -185,3 +185,18 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. `rmsnorm-v2`: warp-shuffle reduction.
 2. Write the fused kernel.
+
+## 2026-12-30: RMSNorm v2
+
+**Done**
+
+* `rmsnorm` v2: warp-shuffle reduction. 52 tests passed and 16 skipped on Colab. Tagged `rmsnorm-v2`.
+
+**Results** (NVIDIA L4)
+
+* Mostly no change. 128 tokens x 8192: 22.5 to 20.5 us (1.10x). 1 token and 16384 tokens: the same as v1.
+
+**Next steps (in order)**
+
+1. Write the fused kernel.
+2. Profile the kernels with `ncu` on Colab.

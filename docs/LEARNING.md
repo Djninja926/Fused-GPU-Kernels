@@ -102,3 +102,20 @@ Format:
 - Null result: at most 1 or 2 timer steps (about 1 us each) at small sizes, and within about 1.5% at large sizes. Keeping 256 for both.
 - Why: idle threads cost little here. Memory is probably the limit rather than the number of working threads.
 - Block size does not explain why `fp8_quant` v1 is slower than v0 at 16384 tokens (1635 us for v0).
+
+## rmsnorm v2: warp-shuffle reduction, 2026-12-30, NVIDIA L4
+- Change: each warp adds up its 32 partial sums with `__shfl_xor_sync` (5 swaps). Shared memory holds 8 warp sums instead of 256 thread sums, so thread 0 adds 8 numbers instead of 256.
+- Result (hidden 8192):
+
+| Tokens | v1 (us) | v2 (us) | Speedup | % of peak, v1 to v2 |
+| --- | --- | --- | --- | --- |
+| 1 | 10.24 | 10.24 | 1.00x | 1.6 to 1.6 |
+| 16 | 11.26 | 11.26 | 1.00x | 16.0 to 16.0 |
+| 128 | 22.53 | 20.48 | 1.10x | 62.3 to 68.5 |
+| 512 | 88.06 | 88.06 | 1.00x | 63.6 to 63.6 |
+| 2048 | 294.91 | 295.94 | 1.00x | 75.9 to 75.6 |
+| 16384 | 2269.18 | 2271.23 | 1.00x | 78.9 to 78.8 |
+
+- Mostly a null result. Of 16 shapes, only two improved by more than 1%: 128 tokens x 8192 (2 timer steps of about 1 us) and 16 tokens x 4096 (1 timer step). Each was measured once, so they could be noise.
+- The prediction of 1 to 2 us on small inputs was wrong. A likely reason (estimate, not profiled): 256 adds in a row take roughly 0.5 us, which is less than one timer step.
+- Nsight Compute: not profiled yet.
