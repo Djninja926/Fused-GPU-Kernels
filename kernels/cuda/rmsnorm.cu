@@ -9,7 +9,8 @@
 //   Accumulate the sum of squares in FP32.
 //   Loads and stores groups of 8 BF16 numbers (16 bytes), so H must be a multiple of 8.
 __global__ void rmsnorm_kernel(__nv_bfloat16* out, const __nv_bfloat16* x, const __nv_bfloat16* weight, int hidden, float eps) {
-  __shared__ float partial_sums[256];
+  const int warp_size = 32;
+  __shared__ float partial_sums[8]; // one slot per warp: 256 threads per block / 32
   int num_groups = hidden / 8;
   int row_start = blockIdx.x * num_groups;
   const uint4* x_groups = reinterpret_cast<const uint4*>(x);
@@ -26,14 +27,22 @@ __global__ void rmsnorm_kernel(__nv_bfloat16* out, const __nv_bfloat16* x, const
     }
   }
 
-  partial_sums[threadIdx.x] = partial;
+  // swap and add in pairs: afterwards all 32 threads hold their warp's sum
+  for (int offset = warp_size / 2; offset > 0; offset /= 2) {
+    partial += __shfl_xor_sync(0xffffffff, partial, offset);
+  }
+
+  // the first thread of each warp saves the warp's sum
+  if (threadIdx.x % warp_size == 0) {
+    partial_sums[threadIdx.x / warp_size] = partial;
+  }
   __syncthreads();
 
-  // if thread 0 sum up the results
+  // thread 0 adds the warp sums and computes the rms
   __shared__ float rms;
   if (threadIdx.x == 0) {
     float total_sum = 0;
-    for (int i = 0; i < blockDim.x; i++) total_sum += partial_sums[i];
+    for (int i = 0; i < blockDim.x / warp_size; i++) total_sum += partial_sums[i];
     rms = sqrtf(total_sum / hidden + eps);
   }
   __syncthreads(); // wait till rms is fully calculated
