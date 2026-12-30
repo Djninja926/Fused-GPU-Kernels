@@ -169,3 +169,19 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. Measure 64, 128, 256 and 512 threads per block for `kv_cache_write` and `fp8_quant`, then pick a block size for each.
 2. RMSNorm with a warp-shuffle reduction.
 3. Write the fused kernel.
+
+## 2026-12-30: Block size test
+
+**Done**
+
+* Measured `kv_cache_write` and `fp8_quant` with 64, 128, 256 and 512 threads per block.
+
+**Results** (NVIDIA L4)
+
+* Almost no difference. Keeping 256 threads per block. Worth repeating on the H100.
+* The `fp8_quant` v1 slowdown at 16384 tokens stays at every block size, so its cause is still unknown.
+
+**Next steps (in order)**
+
+1. `rmsnorm-v2`: warp-shuffle reduction.
+2. Write the fused kernel.

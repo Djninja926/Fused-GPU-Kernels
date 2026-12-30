@@ -85,3 +85,20 @@ Format:
 - Why: fewer loads one after another per thread, as in RMSNorm. Large inputs are limited by memory bandwidth.
 - Noise: PyTorch's times moved by up to 7% between the runs. The slots are random in each run.
 - Nsight Compute: not profiled yet.
+
+## Threads per block for kv_cache_write and fp8_quant, 2026-12-30, NVIDIA L4
+- Change: measured both v1 kernels with 64, 128, 256 and 512 threads per block. No kernel code changed.
+- Result (us):
+
+| Kernel | Tokens | 64 | 128 | 256 | 512 |
+| --- | --- | --- | --- | --- | --- |
+| `kv_cache_write` | 128 | 10.24 | 8.19 | 9.22 | 9.22 |
+| `kv_cache_write` | 2048 | 94.21 | 93.18 | 94.21 | 94.21 |
+| `kv_cache_write` | 16384 | 621.57 | 618.50 | 619.52 | 612.35 |
+| `fp8_quant` (hidden 8192) | 128 | 19.46 | 20.48 | 21.50 | 21.50 |
+| `fp8_quant` (hidden 8192) | 2048 | 227.33 | 227.33 | 228.35 | 227.33 |
+| `fp8_quant` (hidden 8192) | 16384 | 1736.70 | 1727.49 | 1735.68 | 1736.70 |
+
+- Null result: at most 1 or 2 timer steps (about 1 us each) at small sizes, and within about 1.5% at large sizes. Keeping 256 for both.
+- Why: idle threads cost little here. Memory is probably the limit rather than the number of working threads.
+- Block size does not explain why `fp8_quant` v1 is slower than v0 at 16384 tokens (1635 us for v0).
