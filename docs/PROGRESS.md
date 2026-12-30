@@ -369,3 +369,18 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Write the HIP version of `rmsnorm`, with the shuffle changed for 64-thread wavefronts.
 2. Write the other three HIP kernels, then rent an MI300X to test them all.
+
+## 2026-12-30: HIP RMSNorm written
+
+**Done**
+
+* Wrote the HIP version of `rmsnorm`, based on CUDA v2. Changed for the MI300X: wavefronts of 64 threads, 6 swap steps instead of 5, a 64-bit shuffle mask, and 4 partial sums per block instead of 8.
+
+**Results**
+
+* None yet. Reviewed by reading only. Not compiled or run on an AMD GPU.
+
+**Next steps (in order)**
+
+1. Write the HIP version of `fp8_quant`, which uses a different FP8 type on the MI300X.
+2. Write `kv_cache_write` and the fused kernel in HIP, then rent an MI300X to test them all.
