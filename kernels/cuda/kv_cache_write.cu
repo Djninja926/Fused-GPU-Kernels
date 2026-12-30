@@ -10,14 +10,22 @@
 //   key, value:             BF16 [num_tokens, num_kv_heads, head_size], contiguous
 //   key_cache, value_cache: BF16 [num_pages, page_size, num_kv_heads, head_size], written in place
 //   slot_mapping:           INT64 [num_tokens]
-__global__ void kv_cache_write_kernel(__nv_bfloat16* key_cache, __nv_bfloat16* value_cache, const __nv_bfloat16* key, const __nv_bfloat16* value, const int64_t* slot_mapping, int num_per_token) {
-  int64_t blockIndx = blockIdx.x;
-  int64_t row_start = blockIndx * num_per_token;
-  for (int i = threadIdx.x; i < num_per_token; i += blockDim.x) {
-    int64_t mapping = slot_mapping[blockIndx];
-    if (mapping >= 0) {
-      key_cache[mapping * num_per_token + i] = key[row_start + i];
-      value_cache[mapping * num_per_token + i] = value[row_start + i];
+//   Copies groups of 8 BF16 numbers (16 bytes), so num_kv_heads * head_size must be a multiple of 8.
+__global__ void kv_cache_write_kernel(__nv_bfloat16* key_cache, __nv_bfloat16* value_cache, const __nv_bfloat16* key, const __nv_bfloat16* value, const int64_t* slot_mapping, int groups_per_token) {
+  int64_t token = blockIdx.x; // one block per token
+  int64_t row_start = token * groups_per_token;
+
+  uint4* key_cache_groups = reinterpret_cast<uint4*>(key_cache);
+  uint4* value_cache_groups = reinterpret_cast<uint4*>(value_cache);
+
+  const uint4* key_groups = reinterpret_cast<const uint4*>(key);
+  const uint4* value_groups = reinterpret_cast<const uint4*>(value);
+
+  for (int i = threadIdx.x; i < groups_per_token; i += blockDim.x) { // i is a group index within the token
+    int64_t slot = slot_mapping[token];
+    if (slot >= 0) {
+      key_cache_groups[slot * groups_per_token + i] = key_groups[row_start + i];
+      value_cache_groups[slot * groups_per_token + i] = value_groups[row_start + i];
     }
   }
 }
@@ -45,6 +53,8 @@ void kv_cache_write(const torch::Tensor& key, const torch::Tensor& value, torch:
   const int num_tokens = key.size(0);
   const int threads_per_block = 256;
   const int num_per_token = key.size(1) * key.size(2);
-  kv_cache_write_kernel<<<num_tokens, threads_per_block, 0, stream>>>(reinterpret_cast<__nv_bfloat16*>(key_cache.data_ptr<at::BFloat16>()), reinterpret_cast<__nv_bfloat16*>(value_cache.data_ptr<at::BFloat16>()), reinterpret_cast<const __nv_bfloat16*>(key.data_ptr<at::BFloat16>()), reinterpret_cast<const __nv_bfloat16*>(value.data_ptr<at::BFloat16>()), slot_mapping.data_ptr<int64_t>(), num_per_token);
+  TORCH_CHECK(num_per_token % 8 == 0, "numbers per token must be a multiple of 8");
+  const int groups_per_token = num_per_token / 8;
+  kv_cache_write_kernel<<<num_tokens, threads_per_block, 0, stream>>>(reinterpret_cast<__nv_bfloat16*>(key_cache.data_ptr<at::BFloat16>()), reinterpret_cast<__nv_bfloat16*>(value_cache.data_ptr<at::BFloat16>()), reinterpret_cast<const __nv_bfloat16*>(key.data_ptr<at::BFloat16>()), reinterpret_cast<const __nv_bfloat16*>(value.data_ptr<at::BFloat16>()), slot_mapping.data_ptr<int64_t>(), groups_per_token);
   C10_CUDA_KERNEL_LAUNCH_CHECK();
 }
