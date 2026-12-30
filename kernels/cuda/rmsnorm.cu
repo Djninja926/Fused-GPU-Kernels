@@ -7,15 +7,23 @@
 //   weight: BF16 [H]
 //   out:    BF16 [num_tokens, H], preallocated by the wrapper
 //   Accumulate the sum of squares in FP32.
-//
+//   Loads and stores groups of 8 BF16 numbers (16 bytes), so H must be a multiple of 8.
 __global__ void rmsnorm_kernel(__nv_bfloat16* out, const __nv_bfloat16* x, const __nv_bfloat16* weight, int hidden, float eps) {
   __shared__ float partial_sums[256];
-  int row_start = blockIdx.x * hidden;
+  int num_groups = hidden / 8;
+  int row_start = blockIdx.x * num_groups;
+  const uint4* x_groups = reinterpret_cast<const uint4*>(x);
+  const uint4* weight_groups = reinterpret_cast<const uint4*>(weight);
+  uint4* out_groups = reinterpret_cast<uint4*>(out);
 
   float partial = 0;
-  for (int j = threadIdx.x; j < hidden; j += blockDim.x) { // starts at thread index and jumps/shifts by block size until out of range of array
-    float x_input = __bfloat162float(x[row_start + j]);
-    partial += (x_input * x_input);
+  for (int j = threadIdx.x; j < num_groups; j += blockDim.x) { // j is a group index: start at the thread index, jump by the block size
+    uint4 x_group = x_groups[row_start + j];
+    const __nv_bfloat16* x_nums = reinterpret_cast<const __nv_bfloat16*>(&x_group);
+    for (int k = 0; k < 8; k++) {
+      float value = __bfloat162float(x_nums[k]);
+      partial += (value * value);
+    }
   }
 
   partial_sums[threadIdx.x] = partial;
@@ -30,8 +38,18 @@ __global__ void rmsnorm_kernel(__nv_bfloat16* out, const __nv_bfloat16* x, const
   }
   __syncthreads(); // wait till rms is fully calculated
 
-  for (int j = threadIdx.x; j < hidden; j += blockDim.x) { // starts at thread index and jumps/shifts by block size until out of range of array
-    out[row_start + j] = __float2bfloat16( (__bfloat162float(x[row_start + j]) / rms) * __bfloat162float(weight[j]));
+  for (int j = threadIdx.x; j < num_groups; j += blockDim.x) { // j is a group index: start at the thread index, jump by the block size
+    uint4 out_group;
+    uint4 x_group = x_groups[row_start + j];
+    uint4 weight_group = weight_groups[j];
+    __nv_bfloat16* out_nums = reinterpret_cast<__nv_bfloat16*>(&out_group);
+    __nv_bfloat16* x_nums = reinterpret_cast<__nv_bfloat16*>(&x_group);
+    __nv_bfloat16* weight_nums = reinterpret_cast<__nv_bfloat16*>(&weight_group);
+
+    for (int k = 0; k < 8; k++) {
+      out_nums[k] = __float2bfloat16((__bfloat162float(x_nums[k]) / rms) * __bfloat162float(weight_nums[k]));
+    }
+    out_groups[row_start + j] = out_group;
   }
 }
 
@@ -51,6 +69,8 @@ torch::Tensor rmsnorm(const torch::Tensor& x, const torch::Tensor& weight, doubl
   const int64_t num_tokens = x.size(0);
   const int64_t hidden = x.size(1);
   int threads_per_block = 256;
+
+  TORCH_CHECK(hidden % 8 == 0, "hidden must be a multiple of 8");
   rmsnorm_kernel<<<num_tokens, threads_per_block, 0, stream>>>(reinterpret_cast<__nv_bfloat16*>(out.data_ptr<at::BFloat16>()), reinterpret_cast<const __nv_bfloat16*>(x.data_ptr<at::BFloat16>()), reinterpret_cast<const __nv_bfloat16*>(weight.data_ptr<at::BFloat16>()), hidden, eps);
   C10_CUDA_KERNEL_LAUNCH_CHECK();
 
