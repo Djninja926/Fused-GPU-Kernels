@@ -98,3 +98,20 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. `rmsnorm-v1`: load and store 8 BF16 numbers at a time.
 2. Continue optimizing one change at a time, then write the fused kernel.
+
+## 2026-12-30: RMSNorm v1
+
+**Done**
+
+* `rmsnorm-v1`: loads and stores 8 BF16 numbers at a time. Passes on Colab (52 passed), tagged.
+* The benchmark now labels these kernels `mine` instead of `ours`. Existing rows in `results.csv` were renamed to match; no measurements changed.
+
+**Results** (NVIDIA L4, hidden size 8192)
+
+* 1 token: 31.7 to 10.2 us (3.10x). 128 tokens: 44.0 to 22.5 us (1.95x). 16384 tokens: no real change. Full table in `docs/LEARNING.md`.
+
+**Next steps (in order)**
+
+1. `residual_add-v1`: the same change. It is slower than PyTorch at 128 tokens (38.9 vs 34.8 us at hidden 8192).
+2. Then `fp8_quant` and `kv_cache_write`, one at a time.
+3. Come back to RMSNorm with a warp-shuffle reduction, then write the fused kernel.

@@ -95,7 +95,7 @@ def cases(kernel: str, tokens: int, hidden: int, use_compile: bool):
         x = torch.randn(tokens, hidden, device=dev, dtype=torch.bfloat16)
         r = torch.randn_like(x)
         nbytes = 3 * tokens * hidden * BF16
-        yield "ours", lambda: chk.residual_add(x, r), nbytes
+        yield "mine", lambda: chk.residual_add(x, r), nbytes
         yield "torch", lambda: ref.residual_add(x, r), nbytes
         if maybe_compile:
             f = maybe_compile(ref.residual_add)
@@ -105,7 +105,7 @@ def cases(kernel: str, tokens: int, hidden: int, use_compile: bool):
         x = torch.randn(tokens, hidden, device=dev, dtype=torch.bfloat16)
         w = torch.randn(hidden, device=dev, dtype=torch.bfloat16)
         nbytes = 2 * tokens * hidden * BF16 + hidden * BF16
-        yield "ours", lambda: chk.rmsnorm(x, w, EPS), nbytes
+        yield "mine", lambda: chk.rmsnorm(x, w, EPS), nbytes
         yield "torch", lambda: ref.rmsnorm(x, w, EPS), nbytes
         if maybe_compile:
             f = maybe_compile(ref.rmsnorm)
@@ -115,7 +115,7 @@ def cases(kernel: str, tokens: int, hidden: int, use_compile: bool):
         x = torch.randn(tokens, hidden, device=dev, dtype=torch.bfloat16)
         s = torch.tensor([0.25], device=dev, dtype=torch.float32)
         nbytes = tokens * hidden * (BF16 + 1)
-        yield "ours", lambda: chk.fp8_quant(x, s), nbytes
+        yield "mine", lambda: chk.fp8_quant(x, s), nbytes
         yield "torch", lambda: ref.fp8_quant(x, s, fp8), nbytes
         if maybe_compile:
             f = maybe_compile(ref.fp8_quant)
@@ -130,7 +130,7 @@ def cases(kernel: str, tokens: int, hidden: int, use_compile: bool):
         vc = torch.zeros_like(kc)
         slots = torch.randperm(num_pages * PAGE_SIZE, device=dev)[:tokens]
         nbytes = 4 * tokens * KV_HEADS * HEAD_SIZE * BF16 + tokens * 8
-        yield "ours", lambda: chk.kv_cache_write(key, value, kc, vc, slots), nbytes
+        yield "mine", lambda: chk.kv_cache_write(key, value, kc, vc, slots), nbytes
         yield "torch", lambda: ref.kv_cache_write(key, value, kc, vc, slots), nbytes
 
     elif kernel == "fused_add_rmsnorm_quant":
@@ -140,7 +140,7 @@ def cases(kernel: str, tokens: int, hidden: int, use_compile: bool):
         s = torch.tensor([0.02], device=dev, dtype=torch.float32)
         # Minimum traffic: read x and residual, write residual and FP8 output.
         nbytes = 3 * tokens * hidden * BF16 + tokens * hidden + hidden * BF16
-        yield "ours", lambda: chk.fused_add_rmsnorm_quant(x, r, w, s, EPS), nbytes
+        yield "mine", lambda: chk.fused_add_rmsnorm_quant(x, r, w, s, EPS), nbytes
         # Baseline: the three-kernel chain, scored against the same minimum traffic.
         yield "torch unfused", lambda: ref.unfused_chain(x, r, w, s, EPS, fp8), nbytes
         if maybe_compile:
