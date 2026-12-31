@@ -16,7 +16,7 @@ __global__ void fp8_quant_kernel(uint8_t* out, const __hip_bfloat16* x, const fl
 
   if (i < num_groups) {
     uint2 out_group;
-    uint4 x_group = x_groups[i];
+    uint4 x_group = load_nontemporal(&x_groups[i]);
 
     uint8_t* out_nums = reinterpret_cast<uint8_t*>(&out_group);
     __hip_bfloat16* x_nums = reinterpret_cast<__hip_bfloat16*>(&x_group);

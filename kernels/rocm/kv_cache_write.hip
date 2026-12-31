@@ -25,8 +25,8 @@ __global__ void kv_cache_write_kernel(__hip_bfloat16* key_cache, __hip_bfloat16*
   for (int i = threadIdx.x; i < groups_per_token; i += blockDim.x) { // i is a group index within the token
     int64_t slot = slot_mapping[token];
     if (slot >= 0) {
-      key_cache_groups[slot * groups_per_token + i] = key_groups[row_start + i];
-      value_cache_groups[slot * groups_per_token + i] = value_groups[row_start + i];
+      key_cache_groups[slot * groups_per_token + i] = load_nontemporal(&key_groups[row_start + i]);
+      value_cache_groups[slot * groups_per_token + i] = load_nontemporal(&value_groups[row_start + i]);
     }
   }
 }

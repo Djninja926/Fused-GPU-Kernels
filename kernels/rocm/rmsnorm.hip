@@ -49,7 +49,7 @@ __global__ void rmsnorm_kernel(__hip_bfloat16* out, const __hip_bfloat16* x, con
 
   for (int j = threadIdx.x; j < num_groups; j += blockDim.x) { // j is a group index: start at the thread index, jump by the block size
     uint4 out_group;
-    uint4 x_group = x_groups[row_start + j];
+    uint4 x_group = load_nontemporal(&x_groups[row_start + j]);
     uint4 weight_group = weight_groups[j];
     __hip_bfloat16* out_nums = reinterpret_cast<__hip_bfloat16*>(&out_group);
     __hip_bfloat16* x_nums = reinterpret_cast<__hip_bfloat16*>(&x_group);
