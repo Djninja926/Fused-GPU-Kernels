@@ -1,7 +1,7 @@
 #pragma once
 
 // Shared includes and input checks for the HIP host wrappers. NVIDIA version: ../cuda/common.h
-// Kernels themselves should use raw pointers and plain types, not torch types.
+// The kernels only take raw pointers and plain types.
 
 #include <torch/extension.h>
 // PyTorch renames its headers for ROCm but keeps its at::cuda:: and C10_CUDA_ names,
@@ -29,6 +29,3 @@ __device__ inline uint4 load_nontemporal(const uint4* address) {
   __builtin_memcpy(&group, &bytes, sizeof(group));
   return group;
 }
-
-// Placeholder until the kernel is written. Tests treat this message as "not implemented".
-#define NOT_IMPLEMENTED(name) TORCH_CHECK(false, name ": not implemented yet")

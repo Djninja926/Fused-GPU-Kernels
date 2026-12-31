@@ -1,7 +1,7 @@
 #pragma once
 
 // Shared includes and input checks for the CUDA host wrappers. AMD version: ../rocm/common.h
-// Kernels themselves should use raw pointers and plain types, not torch types.
+// The kernels only take raw pointers and plain types.
 
 #include <torch/extension.h>
 #include <ATen/cuda/CUDAContext.h>
@@ -16,6 +16,3 @@
 #define CHECK_INPUT(x) \
   CHECK_CUDA(x);       \
   CHECK_CONTIGUOUS(x)
-
-// Placeholder until the kernel is written. Tests treat this message as "not implemented".
-#define NOT_IMPLEMENTED(name) TORCH_CHECK(false, name ": not implemented yet")

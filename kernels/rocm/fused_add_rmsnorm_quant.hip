@@ -10,8 +10,7 @@
 //   scale:    FP32, one element
 //   out:      FP8 E4M3 FNUZ [num_tokens, H], FP8_MAX = 240, as in fp8_quant.hip
 //
-//   Rounding note: the sum should be rounded to BF16 before the norm, exactly
-//   like the unfused chain, so results match the reference.
+//   The sum is rounded to BF16 before the norm, like in the separate kernels.
 //   Loads and stores groups of 8 numbers, so H must be a multiple of 8.
 
 __global__ void fused_add_rmsnorm_quant_kernel(uint8_t* out, const __hip_bfloat16* x, __hip_bfloat16* residual, const __hip_bfloat16* weight, const float* scale, int hidden, float eps) {

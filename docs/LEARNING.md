@@ -1,24 +1,58 @@
-# Learning log
+# Optimization log
 
-One entry per optimization step: what changed, before and after numbers, and why it helped or didn't. This is the raw material for the README write-up and for interview answers.
+What I changed in each version, what it did to the numbers, and why I think it did. Times are in microseconds (us). "Hidden" is the number of values per token. Apart from the memory traffic counts, these are timings without a profile, so most explanations are guesses that fit the numbers.
 
-Format:
+## Summary
 
-```
-## rmsnorm-v2 (warp-shuffle reduction), 2026-12-28, RTX 4090
-- Change: replaced the shared-memory tree reduction with __shfl_xor_sync within each warp.
-- Result: 4096 x 8192: 61% -> 78% of peak (612 -> 786 GB/s).
-- Why: fewer __syncthreads() and no shared-memory round trips.
-- Nsight Compute: memory throughput up, stall_barrier down.
-```
+CUDA. Speedups compare with the version before, at the best row length for each size. On the H100, older versions were timed once and the latest version three times.
 
-(The example above is a format example, not a real result.)
+| Version | Change | On the L4 | On the H100 |
+| --- | --- | --- | --- |
+| `residual_add` v1 | Read and write 8 numbers at a time | 1.15x faster at 128 tokens, no real change from 2048 up | 1.58x faster at 16384 tokens |
+| `rmsnorm` v1 | Read and write 8 numbers at a time | 3.1x faster at 1 token, up to 7% faster from 2048 up | 3.2x faster at 1 token, 1.94x at 16384 |
+| `rmsnorm` v2 | Sum within each warp using shuffles | No clear change | Up to 1.13x faster at 1 token, 1.05x at 16384 |
+| `fp8_quant` v1 | Read and write 8 numbers at a time | 1.19x faster at 128 tokens, about 6% slower at 16384 (cause not known yet) | 2.77x faster at 16384 tokens |
+| `kv_cache_write` v1 | Copy 8 numbers at a time | 1.43x faster at 512 tokens, up to 2% faster from 8192 up | 1.68x faster at 16384 tokens |
+| `fused_add_rmsnorm_quant` v0 | One kernel instead of three | Up to 1.86x faster than the three separate kernels | 1.90x faster than the three separate kernels at 16384 tokens |
+| `fused_add_rmsnorm_quant` v1 | 1024 threads per block instead of 256 | 1.37x faster at 1 token, slower at 512 tokens with 4096 numbers per token | 1.49x faster at 1 token, but up to 1.15x slower from 512 tokens up with 4096 numbers per token |
+| `fused_add_rmsnorm_quant` v2 | Block size chosen from the row length | Little change | Up to 1.16x faster than v1 with 4096 numbers per token, no change with 8192 |
 
----
+HIP. The first versions were ports of the tuned CUDA kernels. Speedups compare with the version before, from 2048 tokens up, and every version was timed three times.
 
-## rmsnorm-v1 (load and store 8 numbers at a time), 2026-12-30, NVIDIA L4
-- Change: each thread moves a `uint4` (8 BF16 numbers, 16 bytes) per memory access instead of 1 number. At hidden 8192, each loop runs 4 rounds instead of 32.
-- Result, hidden 8192:
+| Version | Change | On the MI300X |
+| --- | --- | --- |
+| `residual_add` v1 | 16 numbers per thread, taken as two neighbouring groups | Failed: takes 1.33x to 1.49x as long |
+| `residual_add` v2 | Groups one block apart, load everything before storing | 1.24x to 1.44x faster than v1, but still slower than v0 |
+| `residual_add` v3 | Nontemporal loads | 1.31x to 1.67x faster |
+| `rmsnorm` v1 | Multiply by 1/rms instead of dividing, 512 threads per block | 1.08x to 1.20x faster |
+| `rmsnorm` v2 | Nontemporal load in the second pass | No real change |
+| `fp8_quant` v1 | Multiply by 1/scale instead of dividing | At most 1.07x faster |
+| `fp8_quant` v2 | Nontemporal load | 1.27x to 1.40x faster |
+| `kv_cache_write` v1 | Nontemporal loads | 1.15x to 1.42x faster |
+| `fused_add_rmsnorm_quant` v1 | No division in the inner loop, at most 512 threads per block | 1.12x to 1.18x faster |
+| `fused_add_rmsnorm_quant` v2 | Nontemporal loads for data that is not read again | 1.07x to 1.16x faster |
+
+# NVIDIA L4
+
+The development GPU, on Google Colab (300 GB/s peak, PyTorch 2.14.1, CUDA 13.0). Its timer moves in steps of about 1 us, and most shapes were measured once.
+
+## v0 baseline
+
+One number per thread. 16384 tokens, hidden 8192 (1024 numbers per token for the KV cache).
+
+| Kernel | Time (us) | % of 300 GB/s peak | PyTorch eager (us) |
+| --- | --- | --- | --- |
+| `residual_add` | 3463 | 77.5 | 3405 |
+| `rmsnorm` | 2279 | 78.5 | 22753 |
+| `fp8_quant` | 1645 | 81.6 | 15409 |
+| `kv_cache_write` | 631 | 71.0 | 1394 |
+
+- PyTorch eager runs RMSNorm and FP8 as several separate operations, so those gaps say little about kernel quality.
+- `rmsnorm` with 1 token takes 31.7 us, against 6.1 for `residual_add`. Going from hidden 4096 to 8192 adds 12.3 us, so most of the time grows with the length of the loop.
+
+## rmsnorm v1: 8 numbers at a time
+
+Each thread moves a `uint4` (8 BF16 numbers, 16 bytes) per memory access. At hidden 8192 each loop runs 4 rounds instead of 32.
 
 | Tokens | v0 (us) | v1 (us) | Speedup | % of peak, v0 to v1 |
 | --- | --- | --- | --- | --- |
@@ -29,13 +63,11 @@ Format:
 | 2048 | 317.44 | 294.91 | 1.07x | 70.5 to 75.9 |
 | 16384 | 2279.42 | 2269.18 | no real change (0.4%) | 78.5 to 78.9 |
 
-- Why: with few tokens, each thread spends its time waiting for one load after another, so fewer rounds means less waiting. With many tokens, memory bandwidth is already the limit, and the same bytes still have to move.
-- Noise: the unchanged PyTorch baseline moved by up to 3% between the two runs at small sizes, and by about 1% or less from 2048 tokens up.
-- Nsight Compute: not profiled yet.
+With few tokens a thread mostly waits for one load after another, so fewer rounds means less waiting. With many tokens bandwidth is already the limit and the same bytes still have to move. PyTorch's own times moved by up to 3% between the two runs at small sizes, and about 1% from 2048 tokens up.
 
-## residual_add-v1 (load and store 8 numbers at a time), 2026-12-30, NVIDIA L4
-- Change: each thread adds a `uint4` (8 BF16 numbers) instead of 1 number, so the launch needs 8 times fewer blocks (4096 to 512 for 128 x 8192).
-- Result, hidden 8192:
+## residual_add v1: 8 numbers at a time
+
+The launch needs 8 times fewer blocks (4096 to 512 for 128 x 8192). Hidden 8192:
 
 | Tokens | v0 (us) | v1 (us) | PyTorch, same run (us) |
 | --- | --- | --- | --- |
@@ -46,13 +78,11 @@ Format:
 | 2048 | 452.61 | 452.61 | 452.61 |
 | 16384 | 3463.17 | 3478.53 | 3487.74 |
 
-- The only clear gain is at 128 tokens: 1.11x at hidden 8192 and 1.15x at hidden 4096. Everything else is within noise (the 16-token change is one 1 us timer step). v1 is within 1% of PyTorch at every size.
-- Why: probably fewer threads and blocks to launch for the same bytes. Not confirmed with a profile. There was no long chain of loads per thread to shorten, unlike RMSNorm, so the gain is much smaller. Large inputs are limited by memory bandwidth.
-- Nsight Compute: v1 not profiled yet.
+The only clear gain is at 128 tokens: 1.11x at hidden 8192 and 1.15x at 4096 (23.6 to 20.5 us). The 16-token change is one timer step. v1 is within 1% of PyTorch at every size. The gain is smaller than for `rmsnorm` because there was no chain of loads to shorten, and it probably comes from launching fewer blocks.
 
-## fp8_quant-v1 (load 8 BF16, store 8 FP8 at a time), 2026-12-30, NVIDIA L4
-- Change: each thread loads a `uint4` (16 bytes, 8 BF16 numbers) and stores a `uint2` (8 bytes, 8 FP8 numbers). The box size has to match the bytes it holds, because it also sets the distance between groups.
-- Result, hidden 8192:
+## fp8_quant v1: load 8 BF16, store 8 FP8
+
+Each thread loads a `uint4` (16 bytes) and stores a `uint2` (8 bytes). The output type has to match the bytes it holds, because it also sets the distance between groups. Hidden 8192:
 
 | Tokens | v0 (us) | v1 (us) | v0 time / v1 time | % of peak, v0 to v1 |
 | --- | --- | --- | --- | --- |
@@ -64,13 +94,11 @@ Format:
 | 8192 | 858.11 | 877.57 | 0.97x (slower) | 78.2 to 76.5 |
 | 16384 | 1644.54 | 1738.75 | 0.94x (slower) | 81.6 to 77.2 |
 
-- Mixed result: faster in the middle sizes, slower at the largest ones. Three more runs of each version in one session confirmed the slowdown. Median v0 and v1 times: 856.1 and 877.6 us at 8192 tokens (2.5% more time), 1635.3 and 1733.6 us at 16384 tokens (6.0% more time).
-- Why: the middle sizes probably gain from launching 8 times fewer blocks, as in residual_add. The slowdown at large sizes is not explained yet.
-- Nsight Compute: not profiled yet.
+Faster in the middle, slower at the top. I ran each version three more times in one session and the slowdown held: 856.1 against 877.6 us at 8192 tokens (2.5% more time) and 1635.3 against 1733.6 at 16384 (6.0%). I never found the cause, and it doesn't happen on the H100. I kept v1 because it's faster up to 4096 tokens.
 
-## kv_cache_write-v1 (copy 8 numbers at a time), 2026-12-30, NVIDIA L4
-- Change: each thread copies `uint4` groups (8 BF16 numbers). With 1024 numbers per token there are 128 groups, so the loop runs 1 round instead of 4, and 128 of the 256 threads in each block have nothing to do.
-- Result, 1024 numbers per token for K and for V:
+## kv_cache_write v1: 8 numbers at a time
+
+A token has 1024 numbers, so 128 groups. The loop runs 1 round instead of 4, and 128 of the 256 threads in each block have nothing to do.
 
 | Tokens | v0 (us) | v1 (us) | Speedup | % of peak, v0 to v1 |
 | --- | --- | --- | --- | --- |
@@ -82,13 +110,9 @@ Format:
 | 4096 | 187.39 | 175.10 | 1.07x | 59.7 to 63.9 |
 | 16384 | 630.78 | 614.40 | 1.02x | 71.0 to 72.9 |
 
-- Why: fewer loads one after another per thread, as in RMSNorm. Large inputs are limited by memory bandwidth.
-- Noise: PyTorch's times moved by up to 7% between the runs. The slots are random in each run.
-- Nsight Compute: not profiled yet.
+Same reason as `rmsnorm`. PyTorch's times moved by up to 7% between runs, and the slots are random each time.
 
-## Threads per block for kv_cache_write and fp8_quant, 2026-12-30, NVIDIA L4
-- Change: measured both v1 kernels with 64, 128, 256 and 512 threads per block. No kernel code changed.
-- Result (us):
+## Threads per block for kv_cache_write and fp8_quant
 
 | Kernel | Tokens | 64 | 128 | 256 | 512 |
 | --- | --- | --- | --- | --- | --- |
@@ -99,13 +123,11 @@ Format:
 | `fp8_quant` (hidden 8192) | 2048 | 227.33 | 227.33 | 228.35 | 227.33 |
 | `fp8_quant` (hidden 8192) | 16384 | 1736.70 | 1727.49 | 1735.68 | 1736.70 |
 
-- Null result: at most 1 or 2 timer steps (about 1 us each) at small sizes, and within about 1.5% at large sizes. Keeping 256 for both.
-- Why: idle threads cost little here. Memory is probably the limit rather than the number of working threads.
-- Block size does not explain why `fp8_quant` v1 is slower than v0 at 16384 tokens (1635 us for v0).
+No real difference: 1 or 2 timer steps at small sizes and about 1.5% at large ones. I kept 256. Idle threads cost little here. Block size also doesn't explain the `fp8_quant` slowdown, since v0 took 1635 us.
 
-## rmsnorm v2: warp-shuffle reduction, 2026-12-30, NVIDIA L4
-- Change: each warp adds up its 32 partial sums with `__shfl_xor_sync` (5 swaps). Shared memory holds 8 warp sums instead of 256 thread sums, so thread 0 adds 8 numbers instead of 256.
-- Result (hidden 8192):
+## rmsnorm v2: shuffle sum
+
+Each warp adds its 32 partial sums with `__shfl_xor_sync` in 5 swaps. Shared memory holds 8 warp sums instead of 256 thread sums. Hidden 8192:
 
 | Tokens | v1 (us) | v2 (us) | Speedup | % of peak, v1 to v2 |
 | --- | --- | --- | --- | --- |
@@ -116,13 +138,11 @@ Format:
 | 2048 | 294.91 | 295.94 | 1.00x | 75.9 to 75.6 |
 | 16384 | 2269.18 | 2271.23 | 1.00x | 78.9 to 78.8 |
 
-- Mostly a null result. Of 16 shapes, only two improved by more than 1%: 128 tokens x 8192 (2 timer steps of about 1 us) and 16 tokens x 4096 (1 timer step). Each was measured once, so they could be noise.
-- The prediction of 1 to 2 us on small inputs was wrong. A likely reason (estimate, not profiled): 256 adds in a row take roughly 0.5 us, which is less than one timer step.
-- Nsight Compute: not profiled yet.
+Mostly nothing. Of 16 shapes only two improved by more than 1%: 128 x 8192 by two timer steps and 16 x 4096 by one, which could be noise. I had predicted 1 to 2 us on small inputs. By my estimate, adding 256 numbers in a row takes about 0.5 us, less than the timer can show.
 
-## fused_add_rmsnorm_quant v0: three kernels in one, 2026-12-30, NVIDIA L4
-- Change: one kernel adds, normalizes and converts to FP8, instead of three kernels in a row. "Separate" below is my own residual_add v1, rmsnorm v2 and fp8_quant v1 called back to back.
-- Result (hidden 8192). % of peak uses the fused kernel's minimum traffic for both:
+## fused_add_rmsnorm_quant v0: three kernels in one
+
+"Separate" is my `residual_add` v1, `rmsnorm` v2 and `fp8_quant` v1 back to back. Both are scored against the fused kernel's minimum traffic. Hidden 8192:
 
 | Tokens | Separate (us) | Fused (us) | Speedup | % of peak, separate to fused |
 | --- | --- | --- | --- | --- |
@@ -135,24 +155,9 @@ Format:
 | 8192 | 3734.53 | 2024.45 | 1.84x | 41.9 to 77.4 |
 | 16384 | 7449.60 | 3993.60 | 1.86x | 42.0 to 78.4 |
 
-- Why: 7 bytes of memory traffic per number instead of 13, which predicts 1.86x when bandwidth is the limit.
-- Why less at 512 tokens: the data passed between the separate kernels (8 MiB per tensor) probably stays in the L2 cache, so they skip much of the traffic that fusion removes. Not profiled yet.
-- Against PyTorch eager (three steps): 3.1x at 1 token, 10.4x at 16384 tokens. `torch.compile` can fuse steps too and has not been measured, so this is not the fairest comparison.
-- Each shape was measured once.
+Fusing moves 7 bytes per number instead of 13, which predicts 1.86x when bandwidth is the limit. At 512 tokens the gain is smaller, probably because the data passed between the separate kernels (8 MiB per tensor) stays in the L2 cache. Against PyTorch eager it's 3.1x at 1 token and 10.4x at 16384, but most of that comes from fusing at all: `torch.compile` fuses too, and it ties on large inputs.
 
-## fused_add_rmsnorm_quant v0 against torch.compile, and its memory traffic, 2026-12-30, NVIDIA L4
-- Change: none to the kernel. Added a `torch.compile` baseline and counted the bytes moved with `ncu`.
-- Time (hidden 8192):
-
-| Tokens | Mine, fused (us) | torch.compile (us) | Faster |
-| --- | --- | --- | --- |
-| 1 | 11.26 | 7.17 | torch.compile, by 1.57x |
-| 128 | 39.94 | 35.84 | torch.compile, by 1.11x |
-| 2048 | 524.29 | 524.29 | tie |
-| 16384 | 3998.72 | 4030.46 | mine, by 0.8% (one run) |
-
-- `torch.compile` fuses the steps too. My kernel matches it on large inputs and loses on small ones. The 10.4x over PyTorch eager is mostly the gain from fusing at all.
-- Memory traffic (16384 tokens x 8192, from `ncu`):
+Memory traffic at 16384 x 8192, counted with `ncu`:
 
 | Kernel | Read (MB) | Expected | Write (MB) | Expected |
 | --- | --- | --- | --- | --- |
@@ -162,13 +167,11 @@ Format:
 | three kernels together | 1197.7 | 1073.7 | 699.6 | 671.1 |
 | fused | 608.8 | 536.9 | 438.3 | 402.7 |
 
-- The fused kernel moves 1047 MB instead of 1897 MB, 1.81x less.
-- Its second loop reads the residual from the cache. Reading it from GPU memory again would have taken about 805 MB of reads.
-- Reads are 10 to 13% above the expected bytes in every kernel. Error correction (ECC), which is on for this L4, is a possible cause. Not confirmed.
+The fused kernel moves 1047 MB instead of 1897, or 1.81x less. Its second loop gets the residual from the cache; reading it from memory again would have meant about 805 MB of reads. Reads are 10 to 13% above the expected bytes in every kernel. That could be ECC, which is on for this L4.
 
-## fused_add_rmsnorm_quant v1: 1024 threads per block, 2026-12-30, NVIDIA L4
-- Change: 1024 threads per block instead of 256, and 32 slots for the warp sums instead of 8. A row of 8192 numbers (1024 groups) now takes 1 trip per thread in each loop instead of 4.
-- Result:
+## fused_add_rmsnorm_quant v1: 1024 threads per block
+
+Up from 256, with 32 slots for the warp sums instead of 8. A row of 8192 numbers now takes 1 trip per thread in each loop instead of 4.
 
 | Tokens | Hidden 8192, v0 (us) | v1 (us) | Speedup | Hidden 4096, v0 (us) | v1 (us) | Speedup |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -179,14 +182,9 @@ Format:
 | 2048 | 520.19 | 519.17 | 1.00x | 269.31 | 266.24 | 1.01x |
 | 16384 | 3993.60 | 3963.87 | 1.01x | 2024.45 | 2049.02 | 0.99x |
 
-- Why: fewer memory trips one after another, which matters when there are few tokens. Large inputs are limited by bandwidth.
-- Slower at 512 tokens x 4096: these rows have only 512 groups, so half of each block's threads are idle but still take up room on the GPU. That is a likely cause, not a confirmed one. Measured once.
-- Idea for later: choose the block size from the row length (512 threads for 4096 numbers, 1024 for 8192).
-- `torch.compile` problem: at 1 token x 8192 it took 7.17 us in the previous run and 11.26 us in this one. PyTorch switches to generic code for any shape after it has seen a second shape, so the result depended on which shapes ran before. The benchmark now compiles each shape from a clean state. The `torch.compile` times measured before this fix may be too slow, so do not use them for claims.
+Fewer trips in a row helps when there are few tokens. Rows of 4096 numbers have only 512 groups, so half of each block is idle, which looked like the reason for the slowdown at 512 tokens (v2 showed that it wasn't).
 
-## fused_add_rmsnorm_quant v1 against torch.compile, fair rerun, 2026-12-30, NVIDIA L4
-- Change: none to the kernel. The benchmark now compiles each shape from a clean state. These are the `torch.compile` numbers to use.
-- Result (us):
+Against `torch.compile`:
 
 | Tokens | Hidden 8192, mine | torch.compile | Hidden 4096, mine | torch.compile |
 | --- | --- | --- | --- | --- |
@@ -199,14 +197,13 @@ Format:
 | 8192 | 2002.94 | 2028.58 | 1027.10 | 1014.78 |
 | 16384 | 3953.66 | 4083.71 | 2049.02 | 1999.87 |
 
-- From 512 tokens up it is a tie: within 5%, and each side wins some shapes.
-- Up to 128 tokens `torch.compile` is ahead by 1 to 2 us. The timer moves in steps of about 1 us, so most of these gaps are a single step.
-- At 16384 tokens x 8192, the fused kernel is 1.88x faster than my three separate kernels and 10.5x faster than PyTorch eager. The eager speedup depends on the shape (2.7x to 10.5x).
-- Measured once.
+From 512 tokens up it's a tie, within 5% either way. Up to 128 tokens `torch.compile` is 1 to 2 us ahead, often a single timer step. At 16384 x 8192 the fused kernel is 1.88x faster than the separate kernels and 10.5x faster than eager (2.7x to 10.5x depending on the shape).
 
-## fused_add_rmsnorm_quant v1 and kv_cache_write v1 against vLLM 0.36.0, 2026-12-30, NVIDIA L4
-- Change: none to my kernels. All 19 tests that compare vLLM's results with mine passed.
-- Fused kernel (us):
+My first `torch.compile` numbers were wrong. PyTorch switches to generic code once it has seen a second shape, so the result depended on what ran before: 1 token x 8192 took 7.17 us in one run and 11.26 in the next. The benchmark now compiles each shape from a clean state. `torch.compile` rows in the L4 CSV from before that fix shouldn't be used.
+
+## Against vLLM 0.36.0
+
+Fused v1:
 
 | Tokens | Hidden 8192, mine | vLLM | Hidden 4096, mine | vLLM |
 | --- | --- | --- | --- | --- |
@@ -219,7 +216,7 @@ Format:
 | 8192 | 2014.21 | 2011.14 | 1032.19 | 1016.83 |
 | 16384 | 3948.54 | 3987.46 | 2053.12 | 2014.21 |
 
-- KV cache write (us):
+`kv_cache_write` v1:
 
 | Tokens | Mine | vLLM |
 | --- | --- | --- |
@@ -232,16 +229,13 @@ Format:
 | 8192 | 329.73 | 329.73 |
 | 16384 | 618.50 | 610.30 |
 
-- Fused: a tie at most sizes. Mine is 3 to 9% faster at 128 tokens (both row lengths) and at 512 tokens x 8192. It is 7% slower at 512 tokens x 4096, and up to 2% slower elsewhere.
-- KV cache write: 12% faster at 512 tokens, within about 1% from 2048 tokens up. The gaps at 1 and 128 tokens are a single timer step (about 1 us).
-- The slow spot: vLLM uses 256 threads per block from 256 tokens up. At 512 tokens x 4096 it takes 73.73 us, the same as my v0 with 256 threads. So the block size very likely explains it.
-- With 8192 numbers per token, 1024 threads (v1) was at least as fast as 256 (v0) at every size.
-- Measured once.
+- Fused: a tie at most sizes. Mine is 3 to 9% faster at 128 tokens and at 512 x 8192, 7% slower at 512 x 4096, and up to 2% slower elsewhere.
+- KV cache: 12% faster at 512 tokens and within about 1% from 2048 up. The gaps at 1 and 128 tokens are one timer step.
+- vLLM uses 256 threads per block from 256 tokens up. At 512 x 4096 it takes 73.73 us, exactly what my v0 took with 256 threads, so block size very likely explains the slow spot. With 8192 numbers per token, 1024 threads was at least as fast as 256 at every size.
 
-## fused_add_rmsnorm_quant v2: block size from the row length (NVIDIA L4)
+## fused_add_rmsnorm_quant v2: block size from the row length
 
-- Change: one thread per group of 8 numbers, in whole warps, 1024 at most. Rows of 4096 numbers get 512 threads per block instead of 1024. Rows of 8192 still get 1024.
-- Rows of 4096 numbers (us). v0 was measured once, v1 three times, v2 twice, vLLM three times:
+One thread per group, in whole warps, 1024 at most. Rows of 4096 numbers get 512 threads and rows of 8192 still get 1024. v0 was measured once, v1 three times, v2 twice and vLLM three times. Hidden 4096:
 
 | Tokens | v0 (256 threads) | v1 (1024 threads) | v2 (512 threads) | vLLM 0.36.0 |
 | --- | --- | --- | --- | --- |
@@ -254,13 +248,20 @@ Format:
 | 8192 | 1022.98 | 1026.05 to 1032.19 | 1025.02 to 1026.05 | 1015.81 to 1017.86 |
 | 16384 | 2024.45 | 2049.02 to 2053.12 | 2032.64 | 2014.21 to 2015.23 |
 
-- Mostly a null result. The goal was about 73.7 us at 512 tokens, and v2 is still 4 to 7% slower than vLLM there. The other gains over v1 are 1% or less, or about one timer step (1 us).
-- Rows of 8192 numbers did not change, as expected.
-- What it taught me: idle threads were not the main cost. v2 removed them and 512 tokens hardly got faster, while 256 threads per block did fix it. Why 256 is better at that size is not known yet.
+I was aiming for about 73.7 us at 512 tokens and got 77.8 to 78.8, still 4 to 7% slower than vLLM. Other gains over v1 are 1% or one timer step. So idle threads weren't the main cost: v2 removed them and that size barely moved, while 256 threads per block does fix it. I don't know why 256 is better there.
 
-## 2026-12-30: The same kernels on an H100
+Final L4 times for the fused kernel, hidden 8192 ([chart](../results/NVIDIA_L4/fused.png)):
 
-PyTorch 2.14.1, CUDA 13.0, 3350 GB/s peak. Latest versions: median of three runs, which differed by at most 6.5%. Older versions: one run. Speedup over v0 at 16384 tokens:
+| Tokens | Fused | Three separate kernels | PyTorch eager | `torch.compile` | vLLM 0.36.0 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 8.2 | 13.3 | 34.8 | 7.2 | 8.2 |
+| 128 | 37.9 | 50.2 | 128.0 | 36.9 | 41.0 |
+| 2048 | 513.0 | 785.4 | 5175.3 | 514.0 | 517.1 |
+| 16384 | 3945.5 | 7454.7 | 41589.8 | 4080.6 | 3993.6 |
+
+# NVIDIA H100
+
+H100 SXM, 3350 GB/s peak, PyTorch 2.14.1, CUDA 13.0. The latest versions are the median of three runs, which differed by at most 6.5%. Older versions were run once. At 16384 tokens:
 
 | Kernel | Shape | v0 (us) | Latest (us) | H100 speedup |
 | --- | --- | --- | --- | --- |
@@ -270,15 +271,18 @@ PyTorch 2.14.1, CUDA 13.0, 3350 GB/s peak. Latest versions: median of three runs
 | `kv_cache_write` | 8 heads of 128 numbers | 87.6 | 52.1 | 1.68x |
 | `fused_add_rmsnorm_quant` | 8192 numbers per token | 324.4 | 315.0 | 1.03x |
 
-- Moving 8 numbers at a time matters much more here. The L4's memory is slow enough that even v0 kept it busy at large sizes. The H100 has about 11 times the bandwidth, so v0's one-number-at-a-time work became the limit.
-- `fp8_quant` v1 was about 6% slower than v0 on the L4 at 16384 tokens. That does not happen on the H100.
-- Fused v2 was almost a null result on the L4. On the H100 it is 1.12x to 1.16x faster than v1 with rows of 4096 numbers, from 512 tokens up. v1's 1024 threads had made those rows slower than v0, so against v0 the gain at 16384 tokens is only 1.01x.
-- `kv_cache_write` is 2.73x faster than vLLM 0.36.0 at 16384 tokens (52.1 against 142.4 us), but they tie on the L4. Both use one block per token and 16-byte copies. Likely reasons, not tested: vLLM launches 512 threads per block when only 128 have work, so fewer blocks fit on the GPU at once, and every thread does slow 64-bit division. vLLM's development branch changed both.
-- Open problem: `rmsnorm` with rows of 8192 numbers reaches only 70.0% of peak at 16384 tokens. `torch.compile` takes 180.7 us against 229.1. Cause not known.
+- Moving 8 numbers at a time matters much more here. The L4's memory is slow enough that even v0 kept it busy. The H100 has about 11 times the bandwidth, so handling one number at a time became the limit.
+- Fused v2 did almost nothing on the L4, but here it's 1.12x to 1.16x faster than v1 with rows of 4096 numbers, from 512 tokens up. v1's 1024 threads had made those rows slower than v0, so against v0 the gain at 16384 tokens is only 1.01x.
+- `kv_cache_write` is 2.73x faster than vLLM 0.36.0 at 16384 tokens (52.1 against 142.4 us), though the two tie on the L4. Both use one block per token and 16-byte copies. vLLM launches 512 threads per block when only 128 have work, so fewer blocks fit on the GPU at once, and every thread does a slow 64-bit division. Those are my guesses for the gap. vLLM's development branch has changed both.
+- `rmsnorm` with rows of 8192 numbers only reaches 70.0% of peak at 16384 tokens. `torch.compile` takes 180.7 us against my 229.1, and I don't know why.
 
-## 2026-12-30: First MI300X results (HIP v0)
+# AMD MI300X
 
-AMD Instinct MI300X, PyTorch 2.14.0, ROCm 10.2, 5300 GB/s peak. Median of three runs, which differed by at most 6.6%. At 16384 tokens (8192 numbers per token, or 8 heads of 128 for the KV cache):
+5300 GB/s peak, PyTorch 2.14.0, ROCm 10.2. Everything is the median of three runs unless it says otherwise. The KV cache rows use 8 heads of 128 numbers.
+
+## v0: the CUDA kernels in HIP
+
+16384 tokens, hidden 8192. Runs differed by at most 6.6%.
 
 | Kernel | Time (us) | Share of peak | PyTorch eager (us) | `torch.compile` (us) |
 | --- | --- | --- | --- | --- |
@@ -288,14 +292,13 @@ AMD Instinct MI300X, PyTorch 2.14.0, ROCm 10.2, 5300 GB/s peak. Median of three 
 | `kv_cache_write` | 54.6 | 46.5% | 287.7 | not timed |
 | `fused_add_rmsnorm_quant` | 356.9 | 49.7% | 2667.9 | 351.4 |
 
-- All five kernels were correct on the first run, but they use a much smaller share of peak than on the H100 (77 to 91%).
-- PyTorch's own add is up to 1.63x faster than my `residual_add` (4096 tokens, 8192 numbers per token: 50.0 against 81.9 us). So the MI300X can go faster than my kernel does.
-- A difference in PyTorch's code: on the MI300X each thread handles 16 numbers, while mine handles 8. Both use 256 threads per block. Whether that is the reason is not tested yet.
-- Fusing still helps: 1.65x faster than the three separate kernels, against 1.96x on the H100.
+- All five were correct on the first run, but they use much less of peak than on the H100 (77 to 91%).
+- PyTorch's add is up to 1.63x faster than mine (50.0 against 81.9 us at 4096 x 8192), so the chip can go faster than my kernel does.
+- Fusing is worth 1.65x here, against 1.96x on the H100.
 
-## 2026-12-30: Block sizes and vLLM on the MI300X (HIP v0)
+## Block sizes and vLLM
 
-Block size sweep: one run per size, so differences of a few percent can be noise. Time in us at 16384 tokens (8192 numbers per token, or 8 heads of 128 for the KV cache):
+One run per block size, so a few percent can be noise. 16384 tokens, hidden 8192:
 
 | Kernel | 64 threads | 128 | 256 | 512 | 1024 |
 | --- | --- | --- | --- | --- | --- |
@@ -305,14 +308,14 @@ Block size sweep: one run per size, so differences of a few percent can be noise
 | `kv_cache_write` | 55.2 | 54.8 | 53.3 | 55.2 | 56.6 |
 | `fused_add_rmsnorm_quant` | 391.4 | 360.8 | 346.2 | 336.1 | 356.6 |
 
-- Block size does not explain the low share of peak. For `residual_add`, `fp8_quant` and `kv_cache_write`, 256 threads is already the best or within about 5% of it.
-- `rmsnorm` and the fused kernel do best with 512 threads on large inputs with 8192 numbers per token. With few tokens, 1024 is faster, because one row is then the whole wait: 7.7 against 10.5 us for `rmsnorm` with 1 token of 8192 numbers (1024 against 256 threads).
-- vLLM 0.36.0 (AMD build, median of three runs): its fused kernel is faster than mine at every size, taking 3 to 14% less time (335.6 against 354.4 us at 16384 tokens and 8192 numbers per token). Even at vLLM's own 256 threads mine takes 346.2 us, so block size is not the whole gap. A difference in the code, not tested yet: vLLM multiplies by 1/rms and 1/scale, while mine divides twice for every number.
-- `kv_cache_write` against vLLM: 1.02x to 1.16x faster from 16 to 4096 tokens, tied at 8192, and 4% slower at 16384, which is within the 5% spread between runs. The 2.73x gap from the H100 does not appear here.
+- For `residual_add`, `fp8_quant` and `kv_cache_write`, 256 threads is the best or within about 5% of it, so block size isn't what holds them back.
+- `rmsnorm` and the fused kernel do best with 512 on large inputs. With few tokens 1024 is faster, because one row is the whole wait: 7.7 against 10.5 us for `rmsnorm` on 1 token of 8192 numbers.
+- vLLM's fused kernel beat v0 at every size, taking 3 to 14% less time (335.6 against 354.4 us at 16384 x 8192). At vLLM's own 256 threads mine still takes 346.2. One difference in the code: vLLM multiplies by 1/rms and 1/scale, while v0 divides twice per number.
+- `kv_cache_write` is 1.02x to 1.16x faster than vLLM's from 16 to 4096 tokens, tied at 8192 and 4% slower at 16384, inside the 5% spread between runs. The 2.73x gap from the H100 doesn't show up here.
 
-## 2026-12-30: HIP v1 on the MI300X
+## v1 of residual_add, rmsnorm and the fused kernel
 
-Median of three runs. My kernels differed by at most 4.3% between runs. At 16384 tokens and 8192 numbers per token:
+16384 tokens, hidden 8192. My kernels differed by at most 4.3% between runs.
 
 | Kernel | Change | v0 (us) | v1 (us) | v1 share of peak | Best other version (us) |
 | --- | --- | --- | --- | --- | --- |
@@ -320,33 +323,33 @@ Median of three runs. My kernels differed by at most 4.3% between runs. At 16384
 | `rmsnorm` | multiply by 1/rms, 512 threads instead of 256 | 212.0 | 178.1 | 56.8% | 172.5 (`torch.compile`) |
 | `fused_add_rmsnorm_quant` | multiply by 1/rms and 1/scale, at most 512 threads instead of 1024 | 356.9 | 317.6 | 55.8% | 334.6 (vLLM 0.36.0) |
 
-- Removing the division from the inner loop helps by itself. With rows of 4096 numbers, fused v0 already used 512 threads, so the division is the only difference there: v1 is 1.06x to 1.16x faster.
-- Fused v1 is now 1.01x to 1.10x faster than vLLM at every size except 1 token of 8192 numbers, where it is about 1% slower. Against `torch.compile` it is 1.04x to 1.23x faster from 2048 tokens up.
-- `rmsnorm` v1 is 1.09x to 1.38x faster than v0. From 2048 tokens up it is within 5% of `torch.compile`, usually slightly behind it.
-- `residual_add` v1 is a failed experiment: from 512 tokens up it takes 8 to 49% longer than v0. Doing twice the work per thread is not enough by itself.
-- Two likely reasons, not tested yet. PyTorch also gives each thread 16 numbers on this chip, but it does two things differently:
-  - Order: v1 loads a group, adds, stores it, and only then loads the next group, so each thread waits for memory twice in a row. PyTorch loads everything first, then adds, then stores.
-  - Layout: v1 gives each thread two neighbouring groups (2i and 2i + 1), so one load by a wavefront uses only every other 16 bytes. PyTorch jumps by the block size, so the threads of a wavefront read one solid stretch of memory.
-- The fused kernel is 2.16x faster than my three separate kernels here, but part of that comes from `residual_add` getting slower, so it should not be quoted.
+- Taking the division out of the inner loop helps by itself. With rows of 4096 numbers fused v0 already used 512 threads, so the division is the only difference there, and v1 is 1.06x to 1.16x faster.
+- Fused v1 is 1.01x to 1.10x faster than vLLM everywhere except 1 token of 8192 numbers, where it's about 1% slower. It's 1.04x to 1.23x faster than `torch.compile` from 2048 tokens up.
+- `rmsnorm` v1 is 1.09x to 1.38x faster than v0 and within 5% of `torch.compile` from 2048 tokens up, usually slightly behind.
+- `residual_add` v1 failed: from 512 tokens up it takes 8 to 49% longer than v0. PyTorch also gives each thread 16 numbers on this chip, but it does two things differently:
+  - v1 loads a group, adds, stores it, then loads the next, so each thread waits on memory twice in a row. PyTorch loads everything first.
+  - v1 gives each thread two neighbouring groups (2i and 2i + 1), so one load by a wavefront uses only every other 16 bytes. PyTorch jumps by the block size, so a wavefront reads one solid stretch.
 
-## 2026-12-30: HIP residual_add v2 and fp8_quant v1 on the MI300X
+Fused looks 2.16x faster than the separate kernels in these runs, but part of that is `residual_add` getting slower, so I don't quote it.
 
-Median of three runs. At 16384 tokens and 8192 numbers per token:
+## residual_add v2 and fp8_quant v1
+
+16384 tokens, hidden 8192:
 
 | Kernel | Change | Before (us) | After (us) | Share of peak | PyTorch eager (us) | `torch.compile` (us) |
 | --- | --- | --- | --- | --- | --- | --- |
 | `residual_add` v2 | jump by the block size, load both groups before storing | 361.8 (v1), 243.2 (v0) | 251.3 | 60.5% | 190.1 | 247.3 |
 | `fp8_quant` v1 | multiply by 1/scale instead of dividing | 142.7 | 141.3 | 53.8% | 898.9 | 150.0 |
 
-- `residual_add` v2 is up to 1.44x faster than v1, so the layout and the order of loads and stores do matter. I changed both at once, so I can't say which one mattered more.
-- It is still 2 to 8% slower than v0 from 512 tokens up. So 16 numbers per thread is not why PyTorch's add is fast.
-- v2 has the same shape as PyTorch's kernel (256 threads per block, two 16-byte loads per input per thread, everything loaded before storing), and PyTorch is still 1.3x to 1.7x faster from 512 tokens up. The difference left in PyTorch's code: on this chip it uses a special "nontemporal" load, which tells the cache that the data will not be needed again soon. `torch.compile`'s add is about as fast as mine. Whether the special load explains the gap is not tested yet.
-- `fp8_quant` v1 is up to 1.08x faster than v0 at 512 and 2048 tokens, but only about 1% faster at 16384, which is within the noise. Removing one division helps little when memory is the limit.
-- The fused kernel is 1.62x faster than my three separate kernels at 16384 tokens and 8192 numbers per token, measured with `rmsnorm` v1, `fp8_quant` v1 and `residual_add` v2.
+- `residual_add` v2 is up to 1.44x faster than v1, so layout and load order do matter. I changed both at once and can't say which mattered more. It's still 2 to 8% slower than v0 from 512 tokens up.
+- v2 now has the same shape as PyTorch's kernel (256 threads, two 16-byte loads per input per thread, everything loaded before storing), and PyTorch is still 1.3x to 1.7x faster. What's left is the load itself: PyTorch uses a nontemporal load on this chip.
+- An AI agent made the last fixes to `residual_add` v2 at my request (range checks and the second group's sum).
+- `fp8_quant` v1 is up to 1.08x faster at 512 and 2048 tokens and about 1% faster at 16384, which is noise.
+- Fusing is worth 1.62x with these versions at 16384 x 8192.
 
-## 2026-12-30: HIP residual_add v3, nontemporal loads
+## residual_add v3: nontemporal loads
 
-Median of three runs, all from the same session. The only change from v2 is the kind of load: a nontemporal load tells the cache that the data will not be needed again soon. Time in us with 8192 numbers per token:
+The only change from v2 is the kind of load. A nontemporal load tells the cache that the data won't be needed again soon. All from one session, hidden 8192:
 
 | Tokens | v0 | v0 with the new loads (experiment) | v3 | PyTorch eager | `torch.compile` |
 | --- | --- | --- | --- | --- | --- |
@@ -355,15 +358,14 @@ Median of three runs, all from the same session. The only change from v2 is the 
 | 4096 | 81.6 | 52.1 | 50.8 | 50.4 | 80.3 |
 | 16384 | 246.4 | 187.4 | 191.2 | 190.8 | 247.5 |
 
-- This was the missing piece. v3 is 1.20x to 1.61x faster than v0 from 512 tokens up, reaches 79.5% of peak (v0: 61.7%), and is within 4% of PyTorch's own add at every one of those sizes.
-- The loads do nearly all of the work. v0 with only the loads changed gets within 7% of v3, and is 2% faster than v3 at 16384 tokens and 8192 numbers per token. The two-groups-per-thread layout from v2 adds a little at medium sizes.
-- I know that the hint helps, but not exactly why. No hardware counters were measured.
-- Lesson: when a library is faster, read its code to the end. I copied PyTorch's thread layout twice before noticing that its load instruction was different.
-- A faster `residual_add` also makes the three separate kernels faster, so the fused kernel's lead over them drops from 1.72x to 1.65x at 16384 tokens and 8192 numbers per token, and to 1.25x at 2048 tokens.
+- v3 is 1.20x to 1.61x faster than v0 from 512 tokens up. It reaches 79.5% of peak (v0: 61.7%) and is within 4% of PyTorch's add at all of those sizes.
+- The loads do nearly all the work. v0 with only the loads changed is within 7% of v3, and 2% faster at 16384 x 8192. The two-group layout from v2 adds a little at medium sizes.
+- I copied PyTorch's thread layout twice before noticing that its load instruction was different. Next time I'll read the whole kernel first.
+- A faster `residual_add` also speeds up the separate kernels, so the fused kernel's lead drops from 1.72x to 1.65x at 16384 x 8192, and to 1.25x at 2048 tokens.
 
-## 2026-12-30: nontemporal loads in the other HIP kernels
+## Nontemporal loads in the other kernels
 
-Median of three runs. I used the new loads only for data that the kernel does not read again. Time in us at 16384 tokens and 8192 numbers per token (KV cache: 8 heads of 128 numbers):
+Only for data the kernel doesn't read again. 16384 tokens, hidden 8192:
 
 | Kernel | Before | After | Share of peak | PyTorch eager | `torch.compile` | vLLM 0.36.0 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -372,10 +374,8 @@ Median of three runs. I used the new loads only for data that the kernel does no
 | `rmsnorm` v2 | 179.5 | 175.6 | 57.7% | 1474.4 | 172.3 | none |
 | fused v2 | 325.0 | 282.1 | 62.8% | 2667.7 | 356.3 | 335.0 |
 
-- `fp8_quant` (1.27x to 1.40x) and `kv_cache_write` (1.15x to 1.42x) gain the most from 2048 tokens up. They read everything exactly once, so every load can use the hint.
-- The fused kernel is 1.07x to 1.16x faster from 2048 tokens up. It is now never slower than vLLM's at any size, and up to 1.27x faster.
-- `rmsnorm` did not really change (within about 4% either way). It reads `x` twice, and only the second read got the hint.
-- Experiment: use the hint on the first read too, even though the same data is read again. I expected this to be slower. That was only partly right:
-  - `rmsnorm` got up to 1.20x faster from 512 to 8192 tokens, but 16% slower at 16384 tokens and 8192 numbers per token (204.1 against 175.6 us).
-  - The fused kernel got up to 1.10x faster around 512 tokens, but 13% slower at 16384 tokens and 8192 numbers per token (318.6 against 282.1 us).
-- A possible reason is whether the data still fits in the chip's 256 MB cache. Not tested.
+- From 2048 tokens up, `fp8_quant` gains 1.27x to 1.40x and `kv_cache_write` 1.15x to 1.42x. They read everything once, so every load can use the hint.
+- The fused kernel gains 1.07x to 1.16x. It's now never slower than vLLM's, and up to 1.27x faster.
+- `rmsnorm` stays within about 4% either way. It reads `x` twice, and only the second read got the hint.
+
+I also tried the hint on the first read (labels `rocm-ntall-run1` to `run3`), expecting it to be slower because the same data is read again. That was only partly right. `rmsnorm` got up to 1.20x faster from 512 to 8192 tokens but 16% slower at 16384 x 8192 (204.1 against 175.6 us). The fused kernel got up to 1.10x faster around 512 tokens but 13% slower at 16384 x 8192 (318.6 against 282.1). It may depend on whether the data still fits in the 256 MB cache, which I haven't tested.

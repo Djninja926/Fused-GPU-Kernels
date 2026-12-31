@@ -6,9 +6,6 @@ Contract
 
 Tile shapes: the last two block dimensions must be multiples of 8 and 128, or equal
 the full array dimension. The tests include 7 tokens and hidden = 2056 (16 * 128 + 8).
-
-Your kernel goes here (you write it): the pl.kernel function, the pipeline body,
-the grid, the BlockSpecs and the buffering.
 """
 
 import jax.numpy as jnp

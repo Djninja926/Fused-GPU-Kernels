@@ -11,9 +11,6 @@ Contract
   key_cache, value_cache: BF16 [num_pages, page_size, num_kv_heads, head_size]
   slot_mapping:           INT32 [num_tokens]
   Returns the new (key_cache, value_cache). JAX arrays cannot be changed in place.
-
-Your kernel goes here (you write it): the pl.kernel function, the pipeline body,
-the grid, the BlockSpecs and the buffering.
 """
 
 import jax.numpy as jnp

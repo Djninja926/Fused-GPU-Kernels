@@ -1,7 +1,6 @@
 """Every kernel vs its PyTorch reference.
 
 Run on a GPU machine:  pytest tests -q
-Kernels that still say "not implemented yet" are reported as skipped.
 """
 
 import pytest
@@ -17,15 +16,6 @@ from cuda_hip_kernels import vllm_baseline
 DEVICE = "cuda"  # also correct on ROCm builds of PyTorch
 TOKENS = [1, 7, 128, 1000]
 HIDDEN = [2056, 4096, 4104, 5120, 8192]  # 2056 = 8 * 257 and 4104 = 8 * 513 catch tail handling bugs
-
-
-def run_or_skip(fn, *args):
-    try:
-        return fn(*args)
-    except RuntimeError as e:
-        if "not implemented yet" in str(e):
-            pytest.skip(str(e).splitlines()[0])
-        raise
 
 
 def fp8_steps(t: torch.Tensor) -> torch.Tensor:
@@ -55,7 +45,7 @@ def make(shape, dtype=torch.bfloat16):
 @pytest.mark.parametrize("hidden", HIDDEN)
 def test_residual_add(tokens, hidden):
     x, r = make((tokens, hidden)), make((tokens, hidden))
-    out = run_or_skip(chk.residual_add, x, r)
+    out = chk.residual_add(x, r)
     torch.testing.assert_close(out, ref.residual_add(x, r), atol=0, rtol=0)
 
 
@@ -63,14 +53,14 @@ def test_residual_add(tokens, hidden):
 @pytest.mark.parametrize("hidden", HIDDEN)
 def test_rmsnorm(tokens, hidden):
     x, w = make((tokens, hidden)), make((hidden,))
-    out = run_or_skip(chk.rmsnorm, x, w, 1e-6)
+    out = chk.rmsnorm(x, w, 1e-6)
     torch.testing.assert_close(out, ref.rmsnorm(x, w, 1e-6), atol=2e-2, rtol=2e-2)
 
 
 def test_rmsnorm_tiny_values():
     """Mean square (about 1e-8) is far below eps (1e-6), so eps must be inside the square root."""
     x, w = make((128, 4096)) * 1e-4, make((4096,))
-    out = run_or_skip(chk.rmsnorm, x, w, 1e-6)
+    out = chk.rmsnorm(x, w, 1e-6)
     torch.testing.assert_close(out, ref.rmsnorm(x, w, 1e-6), atol=0, rtol=2e-2)
 
 
@@ -79,7 +69,7 @@ def test_rmsnorm_tiny_values():
 def test_fp8_quant(tokens, hidden):
     x = make((tokens, hidden)) * 50
     scale = torch.tensor([0.25], device=DEVICE, dtype=torch.float32)
-    out = run_or_skip(chk.fp8_quant, x, scale)
+    out = chk.fp8_quant(x, scale)
     assert_fp8_close(out, ref.fp8_quant(x, scale, chk.fp8_dtype()))
 
 
@@ -94,7 +84,7 @@ def test_kv_cache_write(tokens):
     vc = torch.zeros_like(kc)
     kc_ref, vc_ref = kc.clone(), vc.clone()
 
-    run_or_skip(chk.kv_cache_write, key, value, kc, vc, slots)
+    chk.kv_cache_write(key, value, kc, vc, slots)
     ref.kv_cache_write(key, value, kc_ref, vc_ref, slots)
     assert torch.equal(kc, kc_ref)
     assert torch.equal(vc, vc_ref)
@@ -107,7 +97,7 @@ def test_fused_add_rmsnorm_quant(tokens, hidden):
     scale = torch.tensor([0.02], device=DEVICE, dtype=torch.float32)
     r_ref = r.clone()
 
-    out = run_or_skip(chk.fused_add_rmsnorm_quant, x, r, w, scale, 1e-6)
+    out = chk.fused_add_rmsnorm_quant(x, r, w, scale, 1e-6)
     expected = ref.fused_add_rmsnorm_quant(x, r_ref, w, scale, 1e-6, chk.fp8_dtype())
     torch.testing.assert_close(r, r_ref, atol=0, rtol=0)  # residual updated in place
     assert_fp8_close(out, expected)
@@ -132,7 +122,7 @@ def test_vllm_fused_matches_mine(vllm_kernels, tokens, hidden):
     scale = torch.tensor([0.02], device=DEVICE, dtype=torch.float32)
     r_vllm = r.clone()
 
-    out = run_or_skip(chk.fused_add_rmsnorm_quant, x, r, w, scale, 1e-6)
+    out = chk.fused_add_rmsnorm_quant(x, r, w, scale, 1e-6)
     out_vllm = vllm_kernels.fused_add_rmsnorm_quant(x, r_vllm, w, scale, 1e-6, chk.fp8_dtype())
     assert torch.equal(r, r_vllm)
     assert_fp8_close(out, out_vllm)
@@ -149,7 +139,7 @@ def test_vllm_kv_cache_write_matches_mine(vllm_kernels, tokens):
     vc = torch.zeros_like(kc)
     kc_vllm, vc_vllm = kc.clone(), vc.clone()
 
-    run_or_skip(chk.kv_cache_write, key, value, kc, vc, slots)
+    chk.kv_cache_write(key, value, kc, vc, slots)
     unused_scale = torch.ones(1, device=DEVICE, dtype=torch.float32)
     vllm_kernels.kv_cache_write(key, value, kc_vllm, vc_vllm, slots, unused_scale)
     assert torch.equal(kc, kc_vllm)

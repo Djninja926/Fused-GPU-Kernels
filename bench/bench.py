@@ -8,8 +8,7 @@ Usage (on a GPU machine):
     python bench/bench.py --kernel all --label baseline --compile
     python bench/bench.py --kernel kv_cache_write --label vllm --vllm   (see cuda_hip_kernels/vllm_baseline.py)
 
-Every run appends rows to results/<gpu>/results.csv with the git commit and label,
-so the history of each optimization step survives files being overwritten.
+Appends rows to results/<gpu>/results.csv with the git commit and label.
 """
 
 import argparse
@@ -212,12 +211,7 @@ def main():
             for hidden in hidden_list:
                 for tokens in args.tokens:
                     for impl, fn, nbytes in cases(kernel, tokens, hidden, args.compile, vllm_version):
-                        try:
-                            us = time_us(fn, args.warmup, args.iters, flush)
-                        except RuntimeError as e:
-                            if "not implemented yet" in str(e):
-                                continue
-                            raise
+                        us = time_us(fn, args.warmup, args.iters, flush)
                         gbps = nbytes / (us * 1e-6) / 1e9
                         pct = 100.0 * gbps / peak if peak else float("nan")
                         print(f"{kernel:<26}{impl:<15}{tokens:>7}{hidden:>7}{us:>10.2f}{gbps:>9.1f}{pct:>7.1f}")

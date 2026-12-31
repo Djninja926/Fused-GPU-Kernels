@@ -16,13 +16,13 @@ Instructions for any coding agent (Claude Code reads this through CLAUDE.md; Cod
 
 ## End of every session (or when I say "wrap up")
 
-1. Append a dated entry to `docs/PROGRESS.md`: what was done, results with real numbers, problems, next steps.
+1. Append a short dated entry to `docs/PROGRESS.md`: what was done, problems, next steps. Benchmark numbers and explanations go only in `docs/LEARNING.md`.
 2. Add any decision to `docs/DECISIONS.md` with its reason.
 3. Commit docs together with the work they describe.
 
 ## The most important rule
 
-I write the kernel code (`\_\_global\_\_` functions and their launch configuration) myself. That is the point of this project. Agents may: explain concepts with concrete examples, review my kernels, point out bugs or slow patterns, suggest what to try next, and write everything around the kernels (bindings, tests, benchmark, build, plots). Do not write or rewrite a kernel body unless I explicitly ask for that specific kernel.
+I write the kernel code (`__global__` functions and their launch configuration) myself. That is the point of this project. Agents may: explain concepts with concrete examples, review my kernels, point out bugs or slow patterns, suggest what to try next, and write everything around the kernels (bindings, tests, benchmark, build, plots). Do not write or rewrite a kernel body unless I explicitly ask for that specific kernel.
 
 The same rule covers TPU kernels: I write the `pl.kernel` function, the pipeline body, and the choices that shape it (grid, `BlockSpec`s, buffering).
 
@@ -30,7 +30,7 @@ The same rule covers TPU kernels: I write the `pl.kernel` function, the pipeline
 
 * `kernels/cuda/<kernel>.cu` (NVIDIA), `kernels/rocm/<kernel>.hip` (AMD), `kernels/tpu/<kernel>.py` (Google): one file per kernel and vendor. Overwritten as it improves; git tags keep old versions.
 * `kernels/cuda/common.h`, `kernels/rocm/common.h`: shared checks and includes. `kernels/bindings.cpp`: exposes the CUDA or HIP kernels to Python. `setup.py` picks the folder that matches the PyTorch build.
-* `cuda\_hip\_kernels/reference.py`: PyTorch reference for every kernel (ground truth for tests, baseline for benchmarks).
+* `cuda_hip_kernels/reference.py`: PyTorch reference for every kernel (ground truth for tests, baseline for benchmarks).
 * `tests/test_kernels.py`: every CUDA or HIP kernel vs its reference. `tests/test_tpu_kernels.py`: every TPU kernel vs `kernels/tpu/reference.py`, on a TPU or on any CPU through interpret mode.
 * `bench/bench.py`: shape sweep, appends results to `results/<gpu>/results.csv`.
 * `kernels/tpu/` is plain Python (`requirements-tpu.txt`), separate from the PyTorch extension. Its benchmark gets written when the TPU phase starts.
@@ -38,9 +38,9 @@ The same rule covers TPU kernels: I write the `pl.kernel` function, the pipeline
 
 ## Kernel style
 
-* Inside `\_\_global\_\_` functions use raw pointers and plain types (`\_\_nv\_bfloat16`, `float`), not torch types. Torch stays in the host wrappers. This keeps kernels portable to a plain CMake harness later.
+* Inside `__global__` functions use raw pointers and plain types (`__nv_bfloat16`, `float`), not torch types. Torch stays in the host wrappers. This keeps kernels portable to a plain CMake harness later.
 * Accumulate in FP32.
-* HIP kernels are written by hand in `kernels/rocm`, not converted by PyTorch. No `#ifdef USE\_ROCM` in the CUDA files. On MI300X (gfx942), PyTorch's FP8 type is `float8\_e4m3fnuz`, not `float8\_e4m3fn`.
+* HIP kernels are written by hand in `kernels/rocm`, not converted by PyTorch. No `#ifdef USE_ROCM` in the CUDA files. On MI300X (gfx942), PyTorch's FP8 type is `float8_e4m3fnuz`, not `float8_e4m3fn`.
 
 TPU kernels (JAX Pallas):
 
@@ -58,9 +58,9 @@ TPU kernels (JAX Pallas):
 
 ## Environment
 
-* Laptop: Windows, no GPU. Shell commands for Windows cmd; quote paths (the folder name has spaces and `\&`). Locally, only read and edit code.
+* Laptop: Windows, no GPU. Shell commands for Windows cmd; quote paths (the folder name has spaces and `&`). Locally, only read and edit code.
 * GPU machines: Linux, rented on vast.ai (NVIDIA) and an MI300X provider later. Clone to `~/Fused-GPU-Kernels`.
-* Build: `pip install -r requirements-dev.txt` then `pip install -e . --no-build-isolation`. Set `TORCH\_CUDA\_ARCH\_LIST` (e.g. `9.0` for H100, `8.9` for RTX 4090) or `PYTORCH\_ROCM\_ARCH=gfx942` for MI300X to keep builds fast.
+* Build: `pip install -r requirements-dev.txt` then `pip install -e . --no-build-isolation`. Set `TORCH_CUDA_ARCH_LIST` (e.g. `9.0` for H100, `8.9` for RTX 4090) or `PYTORCH_ROCM_ARCH=gfx942` for MI300X to keep builds fast.
 * Colab (included in my Google AI Pro plan): use an L4 GPU with `TORCH_CUDA_ARCH_LIST="8.9"` for building, tests, benchmarks and `ncu` profiling while developing (`ncu` confirmed working there 2026-12-30). Colab deletes files when a session ends, so save `results.csv` after each benchmark. The final NVIDIA numbers are the H100 ones, with the L4 as the development GPU (see `docs/DECISIONS.md`).
 * TPU machines: free Colab TPU first, a Google Cloud TPU v5e or v6e if Colab is not enough. Pallas interpret mode (`interpret=pltpu.InterpretParams()`) runs TPU kernels on a CPU, for correctness only, never for timing.
 * Profile: `ncu` (NVIDIA), `rocprofv3` or `rocprof-compute` (AMD), XProf (TPU).

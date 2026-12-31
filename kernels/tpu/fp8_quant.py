@@ -9,9 +9,6 @@ Contract (static per-tensor scale)
 
 FP8 is not in Pallas TPU's documented dtype list (checked 2026-12-27), so the output is
 uint8 and the bits have to be built by hand. Recheck when the TPU phase starts.
-
-Your kernel goes here (you write it): the pl.kernel function, the pipeline body,
-the grid, the BlockSpecs and the buffering.
 """
 
 import jax.numpy as jnp

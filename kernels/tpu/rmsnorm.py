@@ -6,9 +6,6 @@ Contract (per row t, hidden size H)
   x, out: BF16 [num_tokens, H]
   weight: BF16 [H]
   Accumulate the sum of squares in FP32.
-
-Your kernel goes here (you write it): the pl.kernel function, the pipeline body,
-the grid, the BlockSpecs and the buffering.
 """
 
 import jax.numpy as jnp

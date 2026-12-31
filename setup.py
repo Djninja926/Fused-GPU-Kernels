@@ -22,8 +22,7 @@ sources = ["kernels/bindings.cpp"] + [f"kernels/{folder}/{k}.{ext}" for k in KER
 # The "nvcc" key is passed to hipcc on ROCm builds.
 gpu_flags = ["-O3"]
 if not IS_ROCM:
-    # Keeps source line info in the binary so Nsight Compute can map
-    # metrics back to lines of your kernel. No effect on speed.
+    # Lets Nsight Compute map metrics to source lines. No effect on speed.
     gpu_flags.append("-lineinfo")
 
 setup(

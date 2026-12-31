@@ -8,9 +8,6 @@ Contract
   weight:      BF16 [H]
   scale:       FP32 [1]
   Returns (out, new_residual). out is uint8 with the raw FP8 E4M3 bits, as in fp8_quant.py.
-
-Your kernel goes here (you write it): the pl.kernel function, the pipeline body,
-the grid, the BlockSpecs and the buffering.
 """
 
 import jax.numpy as jnp
