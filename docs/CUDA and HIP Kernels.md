@@ -124,7 +124,7 @@ To look at an old version: `git show rmsnorm-v1:kernels/cuda/rmsnorm.cu`. The ch
 
 - [ ] Public repo with all kernels, tests and benchmarks; tags for every optimization step
 - [ ] Charts: achieved bandwidth vs token count for each step, on an NVIDIA GPU and MI300X
-- [ ] README write-up: what each optimization did and why, what transferred between NVIDIA and AMD and what didn't
+- [x] README write-up: what each optimization did and why, what transferred between NVIDIA and AMD and what didn't
 - [ ] TPU: Pallas versions of residual add, RMSNorm, FP8 quantize and the fused kernel, with tests and results against `jax.jit`
 - [ ] TPU: write-up of what changed between the GPU and TPU designs, with a % of peak chart across NVIDIA, AMD and Google
 - [ ] Resume lines with real numbers: NVIDIA and AMD after week 4, Google after week 6

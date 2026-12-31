@@ -360,3 +360,22 @@ Median of three runs, all from the same session. The only change from v2 is the 
 - I know that the hint helps, but not exactly why. No hardware counters were measured.
 - Lesson: when a library is faster, read its code to the end. I copied PyTorch's thread layout twice before noticing that its load instruction was different.
 - A faster `residual_add` also makes the three separate kernels faster, so the fused kernel's lead over them drops from 1.72x to 1.65x at 16384 tokens and 8192 numbers per token, and to 1.25x at 2048 tokens.
+
+## 2026-12-30: nontemporal loads in the other HIP kernels
+
+Median of three runs. I used the new loads only for data that the kernel does not read again. Time in us at 16384 tokens and 8192 numbers per token (KV cache: 8 heads of 128 numbers):
+
+| Kernel | Before | After | Share of peak | PyTorch eager | `torch.compile` | vLLM 0.36.0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `fp8_quant` v2 | 141.0 | 108.6 | 70.0% | 900.0 | 150.7 | none |
+| `kv_cache_write` v1 | 54.5 | 38.3 | 66.1% | 291.4 | not timed | 53.9 |
+| `rmsnorm` v2 | 179.5 | 175.6 | 57.7% | 1474.4 | 172.3 | none |
+| fused v2 | 325.0 | 282.1 | 62.8% | 2667.7 | 356.3 | 335.0 |
+
+- `fp8_quant` (1.27x to 1.40x) and `kv_cache_write` (1.15x to 1.42x) gain the most from 2048 tokens up. They read everything exactly once, so every load can use the hint.
+- The fused kernel is 1.07x to 1.16x faster from 2048 tokens up. It is now never slower than vLLM's at any size, and up to 1.27x faster.
+- `rmsnorm` did not really change (within about 4% either way). It reads `x` twice, and only the second read got the hint.
+- Experiment: use the hint on the first read too, even though the same data is read again. I expected this to be slower. That was only partly right:
+  - `rmsnorm` got up to 1.20x faster from 512 to 8192 tokens, but 16% slower at 16384 tokens and 8192 numbers per token (204.1 against 175.6 us).
+  - The fused kernel got up to 1.10x faster around 512 tokens, but 13% slower at 16384 tokens and 8192 numbers per token (318.6 against 282.1 us).
+- A possible reason is whether the data still fits in the chip's 256 MB cache. Not tested.

@@ -553,3 +553,27 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 
 1. Use the same loads in `fp8_quant`, `kv_cache_write`, `rmsnorm` and the fused kernel, only for data that is not read again soon.
 2. Add the AMD results to the README and wrap up the AMD phase.
+
+## 2026-12-30: Nontemporal loads everywhere, AMD phase done
+
+**Done**
+
+* Wrote, tested and benchmarked `fp8_quant` v2, `kv_cache_write` v1, `rmsnorm` v2 and `fused_add_rmsnorm_quant` v2 on the MI300X, all with nontemporal loads.
+* Tried the same loads on data that is read twice (labels `rocm-ntall-run1` to `run3`). Not kept, see `docs/DECISIONS.md`.
+* Added the AMD results, a chart and a "Moving from NVIDIA to AMD" section to the README.
+
+**Results** (16384 tokens, 8192 numbers per token)
+
+* 107 tests passed, 1 skipped.
+* Fused v2: 282.1 us, 1.84x faster than the three separate kernels, 9.4x faster than PyTorch eager, 1.26x faster than `torch.compile` and 1.18x faster than vLLM 0.36.0.
+* `kv_cache_write` v1: 38.3 us, 1.40x faster than vLLM 0.36.0.
+
+**Problems**
+
+* No hardware counters were measured on the MI300X, so there is no memory traffic number for AMD and no proof of why the new loads help.
+* `rmsnorm` is still the weakest kernel, at 57.7% of peak.
+
+**Next steps (in order)**
+
+1. Delete the rented MI300X.
+2. Start the TPU phase with `residual_add` in JAX Pallas.

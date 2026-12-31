@@ -2,12 +2,12 @@
 
 Hand-written kernels for LLM inference on three kinds of hardware: CUDA for NVIDIA GPUs, HIP for AMD GPUs, and JAX Pallas for Google TPUs. The goal is to fuse several small steps into one kernel, measure the result against each chip's memory bandwidth limit and learn about the process of writing and optimizing GPU/TPU kernels especially considering hardware constraints.
 
-**Status:** in progress (winter 2026-27). The NVIDIA kernels are done and measured (see [Results](#results-nvidia-h100)). The AMD versions pass all tests on an MI300X and are being tuned.
+**Status:** in progress (winter 2026-27). The NVIDIA and AMD kernels are done and measured (see the [H100](#results-nvidia-h100) and [MI300X](#results-amd-mi300x) results). The TPU versions come next.
 
 | Stage | Hardware | Written in | Folder | Status |
 | --- | --- | --- | --- | --- |
 | 1 | NVIDIA GPUs | CUDA C++ | `kernels/cuda` | Done, measured on an H100 and an L4 |
-| 2 | AMD MI300X | HIP, ported from the CUDA code | `kernels/rocm` | Tested on an MI300X, tuning in progress |
+| 2 | AMD MI300X | HIP, ported from the CUDA code | `kernels/rocm` | Done, measured on an MI300X |
 | 3 | Google TPUs | JAX Pallas, redesigned for TPU | `kernels/tpu` | Planned |
 
 ## Kernels
@@ -68,6 +68,42 @@ Measured on a rented H100 SXM (3350 GB/s peak memory bandwidth) with PyTorch 2.1
 
 **Weak spot:** `torch.compile` beats my `rmsnorm` at every size. The gap at 16384 tokens is small with 4096 numbers per token (94.1 against 97.7 microseconds) but large with 8192 (180.7 against 229.1). The cause is not known yet.
 
+## Results: AMD MI300X
+
+Measured on a rented MI300X (5300 GB/s peak) with PyTorch 2.14.0 and ROCm 10.2. Same method as the H100: the median of three benchmark runs.
+
+![Share of peak memory bandwidth by token count on the MI300X for the fused kernel, three separate kernels and PyTorch eager](results/AMD_Instinct_MI300X_VF/fused.png)
+
+**Fused kernel** (8192 numbers per token, time in microseconds, lower is better):
+
+| Tokens | Fused | Three separate kernels | PyTorch eager | `torch.compile` | vLLM 0.36.0 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 8.9 | 13.6 | 42.5 | 8.7 | 9.0 |
+| 128 | 10.1 | 16.5 | 74.1 | 10.8 | 10.7 |
+| 2048 | 46.8 | 64.5 | 339.1 | 61.8 | 56.4 |
+| 16384 | 282.1 | 519.5 | 2667.7 | 356.3 | 335.0 |
+
+- **Why fusing helps:** at 16384 tokens the fused kernel is 1.84x faster than the three separate kernels and 9.4x faster than PyTorch eager.
+- **Against `torch.compile`:** between 6% slower and 11% faster up to 512 tokens, then 1.16x to 1.39x faster from 2048 tokens up.
+- **Against vLLM's production kernel:** never slower, and up to 1.27x faster (at 4096 tokens).
+
+**Best share of peak bandwidth:** `residual_add` 79.5%, `fp8_quant` 70.0%, `kv_cache_write` 66.1%, `fused_add_rmsnorm_quant` 63.4%, `rmsnorm` 57.7%.
+
+**Single kernels:** `kv_cache_write` is 1.34x to 1.40x faster than vLLM 0.36.0's from 2048 tokens up, and about the same up to 128 tokens. `fp8_quant` is 1.38x to 1.60x faster than `torch.compile` from 2048 tokens up. `residual_add` ties PyTorch's own add.
+
+**Weak spots:** every kernel reaches a smaller share of peak than on the H100. `rmsnorm` is about level with `torch.compile` from 2048 tokens up (about 4% slower at worst), and up to 14% slower at small sizes with 8192 numbers per token.
+
+## Moving from NVIDIA to AMD
+
+**What carried over:** the overall design of every kernel, reading and writing 8 numbers at a time, summing with shuffles, and fusing three kernels into one.
+
+**What had to change:**
+
+- **Shuffles:** AMD runs threads in groups of 64 (wavefronts) instead of 32 (warps), so the shuffle sum needs one more step and a 64-bit mask.
+- **FP8 format:** the MI300X uses a different FP8 type (E4M3 FNUZ) with a largest value of 240 instead of 448.
+- **Block size:** 512 threads per block was best for `rmsnorm` and the fused kernel on large inputs. The CUDA versions use 256 for `rmsnorm` and up to 1024 for the fused kernel.
+- **Loads:** the biggest win on AMD was a "nontemporal" load, which tells the cache that the data will not be needed again soon. I found it by reading PyTorch's source after its add beat mine. It made `residual_add` up to 1.67x, `kv_cache_write` up to 1.42x and `fp8_quant` up to 1.40x faster than the version before. I measured that it helps, not why.
+
 ## Results: NVIDIA L4
 
 Measured on a Google Colab L4 (300 GB/s peak), the GPU used for development. Same settings, one benchmark run.
@@ -83,6 +119,8 @@ The fused kernel is within 2% of vLLM's from 2048 tokens up. The worst case is 5
 
 ## What each version changed
 
+### CUDA (NVIDIA)
+
 | Version | Change | On the L4 | On the H100 |
 | --- | --- | --- | --- |
 | `residual_add` v1 | Read and write 8 numbers at a time | 1.15x faster at 128 tokens, no real change from 2048 up | 1.58x faster at 16384 tokens |
@@ -96,7 +134,26 @@ The fused kernel is within 2% of vLLM's from 2048 tokens up. The worst case is 5
 
 Speedups compare with the version before, at the best row length for each size. On the H100, older versions were timed once and the latest version three times. Every measurement is in [the H100 results](results/NVIDIA_H100_80GB_HBM3/results.csv) and [the L4 results](results/NVIDIA_L4/results.csv), and [LEARNING.md](docs/LEARNING.md) explains each step.
 
-Coming next: results for the same kernels on an AMD MI300X, then the TPU kernels against `jax.jit`.
+### HIP (AMD)
+
+The first HIP versions were ports of the tuned CUDA kernels. Speedups compare with the version before, from 2048 tokens up.
+
+| Version | Change | On the MI300X |
+| --- | --- | --- |
+| `residual_add` v1 | 16 numbers per thread, taken as two neighbouring groups | Failed: takes 1.33x to 1.49x as long |
+| `residual_add` v2 | Groups one block apart, load everything before storing | 1.24x to 1.44x faster than v1, but still slower than v0 |
+| `residual_add` v3 | Nontemporal loads | 1.31x to 1.67x faster |
+| `rmsnorm` v1 | Multiply by 1/rms instead of dividing, 512 threads per block | 1.08x to 1.20x faster |
+| `rmsnorm` v2 | Nontemporal load in the second pass | No real change |
+| `fp8_quant` v1 | Multiply by 1/scale instead of dividing | At most 1.07x faster |
+| `fp8_quant` v2 | Nontemporal load | 1.27x to 1.40x faster |
+| `kv_cache_write` v1 | Nontemporal loads | 1.15x to 1.42x faster |
+| `fused_add_rmsnorm_quant` v1 | No division in the inner loop, at most 512 threads per block | 1.12x to 1.18x faster |
+| `fused_add_rmsnorm_quant` v2 | Nontemporal loads for data that is not read again | 1.07x to 1.16x faster |
+
+All HIP versions were timed three times. Every measurement is in [the MI300X results](results/AMD_Instinct_MI300X_VF/results.csv).
+
+Coming next: the TPU kernels against `jax.jit`.
 
 ## License
 

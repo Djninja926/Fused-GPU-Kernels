@@ -79,3 +79,11 @@ Newest at the bottom. Each entry: the decision, why, and what else was considere
 **Why.** The H100 run is finished, and its higher bandwidth shows differences between versions that the L4 hides. All comparisons (PyTorch, `torch.compile`, vLLM) ran on the same H100.
 
 **Cost.** The host blocked `ncu`, so there are no memory traffic numbers for the H100. The 1.81x traffic reduction was measured on the L4 and must be labeled that way.
+
+## 2026-12-30: Nontemporal loads only for data that is not read again
+
+**What.** On AMD, the first pass of `rmsnorm` and the first `residual` load of the fused kernel keep normal loads. The AMD phase ends with these versions.
+
+**Why.** Using the special loads there too makes small and medium inputs up to 1.20x faster, but the largest input 13 to 16% slower (16384 tokens, 8192 numbers per token). The large inputs are the ones the README leads with, and one simple rule is easier to explain.
+
+**Cost.** Some speed is left behind at 512 to 8192 tokens. Choosing the load by input size could get both, but it needs more tuning on a rented GPU.
