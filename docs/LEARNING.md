@@ -343,3 +343,20 @@ Median of three runs. At 16384 tokens and 8192 numbers per token:
 - v2 has the same shape as PyTorch's kernel (256 threads per block, two 16-byte loads per input per thread, everything loaded before storing), and PyTorch is still 1.3x to 1.7x faster from 512 tokens up. The difference left in PyTorch's code: on this chip it uses a special "nontemporal" load, which tells the cache that the data will not be needed again soon. `torch.compile`'s add is about as fast as mine. Whether the special load explains the gap is not tested yet.
 - `fp8_quant` v1 is up to 1.08x faster than v0 at 512 and 2048 tokens, but only about 1% faster at 16384, which is within the noise. Removing one division helps little when memory is the limit.
 - The fused kernel is 1.62x faster than my three separate kernels at 16384 tokens and 8192 numbers per token, measured with `rmsnorm` v1, `fp8_quant` v1 and `residual_add` v2.
+
+## 2026-12-30: HIP residual_add v3, nontemporal loads
+
+Median of three runs, all from the same session. The only change from v2 is the kind of load: a nontemporal load tells the cache that the data will not be needed again soon. Time in us with 8192 numbers per token:
+
+| Tokens | v0 | v0 with the new loads (experiment) | v3 | PyTorch eager | `torch.compile` |
+| --- | --- | --- | --- | --- | --- |
+| 512 | 13.6 | 10.3 | 10.0 | 9.8 | 13.7 |
+| 2048 | 43.4 | 29.8 | 27.9 | 27.3 | 44.5 |
+| 4096 | 81.6 | 52.1 | 50.8 | 50.4 | 80.3 |
+| 16384 | 246.4 | 187.4 | 191.2 | 190.8 | 247.5 |
+
+- This was the missing piece. v3 is 1.20x to 1.61x faster than v0 from 512 tokens up, reaches 79.5% of peak (v0: 61.7%), and is within 4% of PyTorch's own add at every one of those sizes.
+- The loads do nearly all of the work. v0 with only the loads changed gets within 7% of v3, and is 2% faster than v3 at 16384 tokens and 8192 numbers per token. The two-groups-per-thread layout from v2 adds a little at medium sizes.
+- I know that the hint helps, but not exactly why. No hardware counters were measured.
+- Lesson: when a library is faster, read its code to the end. I copied PyTorch's thread layout twice before noticing that its load instruction was different.
+- A faster `residual_add` also makes the three separate kernels faster, so the fused kernel's lead over them drops from 1.72x to 1.65x at 16384 tokens and 8192 numbers per token, and to 1.25x at 2048 tokens.

@@ -537,3 +537,19 @@ Newest entry at the bottom. Each entry: date, what was done, results (with numbe
 1. `residual_add` v3: v2 with PyTorch's "nontemporal" loads. If it does not beat v0, go back to v0.
 2. If it helps, use the same loads in the other HIP kernels.
 3. Add the AMD results to the README.
+
+## 2026-12-30: HIP residual_add v3
+
+**Done**
+
+* Wrote, tested and benchmarked `residual_add` v3 (nontemporal loads), and timed v0 with and without the new loads for comparison.
+
+**Results**
+
+* 107 tests passed, 1 skipped.
+* `residual_add` v3 is up to 1.61x faster than v0 and ties PyTorch's own add. It stays, so there is no return to v0.
+
+**Next steps (in order)**
+
+1. Use the same loads in `fp8_quant`, `kv_cache_write`, `rmsnorm` and the fused kernel, only for data that is not read again soon.
+2. Add the AMD results to the README and wrap up the AMD phase.
